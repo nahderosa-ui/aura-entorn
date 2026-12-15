@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-15T10:49+00:00",
+"gerado": "2026-12-15T11:49+00:00",
 "items": [
 {
 "d": "2026-12-15",
@@ -9,6 +9,16 @@
 "k": "431482",
 "m": "Tarragona",
 "tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-15",
+"t": "Usuaris del Centre Social El Roser de Reus recuperen aliments del camp i de l’arbrat urbà",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/reus/278291/usuaris-centre-social-roser-reus-recuperen-aliments-camp-i-l-arbrat-urba.html",
+"k": "431233",
+"m": "Reus",
+"tema": "territorio",
 "auto": 1
 },
 {

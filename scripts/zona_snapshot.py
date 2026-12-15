@@ -354,5 +354,27 @@ except (Exception, StopIteration) as ex:
     print('AVÍS pol·len:', ex)
     if ANTIC.get('pollen'): S['pollen'] = ANTIC['pollen']
 
+# ---------------------------------------------------------------- Mar: onades i temperatura de l'aigua (Open-Meteo Marine), 4 punts davant de la costa
+try:
+    PM = [('hospitalet', "l'Hospitalet de l'Infant i Miami Platja", 40.98, 0.92), ('cambrils', 'Cambrils i Salou', 41.04, 1.10),
+          ('tarragona', 'Tarragona i la Pineda', 41.10, 1.27), ('torredembarra', 'Torredembarra i Creixell', 41.12, 1.45)]
+    u = 'https://marine-api.open-meteo.com/v1/marine?' + urllib.parse.urlencode(dict(latitude=','.join(str(x[2]) for x in PM), longitude=','.join(str(x[3]) for x in PM),
+        hourly='wave_height,wave_direction,wave_period,sea_surface_temperature', forecast_hours=72, forecast_days=3, timezone='Europe/Madrid'))
+    MJ = json.loads(baixar(u)); MJ = MJ if isinstance(MJ, list) else [MJ]
+    mar = {'gerado': AGORA.isoformat(timespec='minutes'), 'h0z': '', 'punts': []}
+    for (pid, nom, la, lo), x in zip(PM, MJ):
+        H = x['hourly']; ara = AGORA.astimezone(MAD).strftime('%Y-%m-%dT%H:00')
+        i0 = H['time'].index(ara) if ara in H['time'] else 0
+        sl = slice(i0, i0 + 72)
+        mar['h0z'] = (dt.datetime.fromisoformat(H['time'][i0]) - dt.timedelta(seconds=x.get('utc_offset_seconds', 3600))).strftime('%Y-%m-%dT%H:%M:00Z')
+        sst = [v for v in H['sea_surface_temperature'][sl] if v is not None]
+        mar['punts'].append({'id': pid, 'nom': nom, 'lat': la, 'lng': lo, 'h': {'a': [r1(v) for v in H['wave_height'][sl]], 'd': [r0(v) for v in H['wave_direction'][sl]], 'p': [r1(v) for v in H['wave_period'][sl]]},
+                             'sst': r1(sst[0]) if sst else None})
+    S['mar'] = mar
+    print('mar', [(m['id'], m['h']['a'][:3], m['sst']) for m in mar['punts']])
+except Exception as ex:
+    print('AVÍS mar:', ex)
+    if ANTIC.get('mar'): S['mar'] = ANTIC['mar']
+
 json.dump(S, open(OUT / 'zona.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('bytes', (OUT / 'zona.json').stat().st_size)
