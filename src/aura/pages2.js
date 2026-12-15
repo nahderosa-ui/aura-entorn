@@ -278,13 +278,13 @@ function pgInfo() {
     '<li>' + ico('camp') + '<div><b>Camp</b> (no és un anell): previsió d\'Open-Meteo; finestres per tractar amb vent de 2 a 11 km/h, ratxes de menys de 25, sense pluja, entre 4 i 25 °C i humitat del 40% o més; balanç d\'aigua amb la pluja i l\'evapotranspiració del Meteocat.</div></li></ul>' +
     '<p class="m">75 o més = Bé · de 50 a 74 = Atenció · menys de 50 = Alerta. És una lectura orientativa d\'Aura, no un índex oficial.</p></div>' +
     '<div class="bloc"><h2>D\'on surten les dades</h2><div class="taula"><table><thead><tr><th>Dada</th><th>Font</th><th>Estat ara</th></tr></thead><tbody>' + F.map(([d, f, u, e]) => '<tr><td>' + esc(d) + '</td><td>' + (u ? enllac(u, esc(f)) : esc(f)) + '</td><td>' + e + '</td></tr>').join('') + '</tbody></table></div>' +
-    '<p><button class="btn" id="actualitza">Actualitza ara</button></p><p class="m">Publicada a internet o oberta com a fitxer, Aura consulta en directe el temps, el vent, la previsió, l\'aigua i els contractes; la resta (qualitat de l\'aire en temps real, satèl·lits i pol·len) ve de la còpia, que el servidor renova cada hora. Dins de Claude només mostra la còpia guardada.</p></div>' +
+    '<p><button class="btn" id="actualitza">Actualitza ara</button> <a class="btn" href="#/legal">Qui som, condicions i privacitat</a></p><p class="m">Publicada a internet o oberta com a fitxer, Aura consulta en directe el temps, el vent, la previsió, l\'aigua i els contractes; la resta (qualitat de l\'aire en temps real, satèl·lits i pol·len) ve de la còpia, que el servidor renova cada hora. Dins de Claude només mostra la còpia guardada.</p></div>' +
     '<div class="bloc"><h2>El que encara no sabem</h2><ul class="llista"><li>La qualitat de l\'aigua de l\'aixeta i la química dels rius no són dades obertes per municipi.</li><li>Els sòls contaminats no són públics: cal demanar-los a l\'Agència de Residus.</li><li>L\'estat de sequera no s\'actualitza a les dades obertes des del maig del 2025.</li><li>Els satèl·lits no veuen focs petits ni sota núvols.</li></ul></div></section>';
 }
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
 
 // ================================================================== Encaminador
-const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], noticies: [pgNoticies, postNoticies], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
+const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
 let rutaAnterior = '';
 function renderitzar(mateixa) {
   amagarTip();
@@ -302,7 +302,7 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
   document.title = r === 'inici' ? tit : tit + ' · Aura';
 }
 
@@ -317,5 +317,6 @@ $('#estat').addEventListener('click', () => anar('info'));
 window.addEventListener('hashchange', () => renderitzar());
 $('#temaBtn').addEventListener('click', () => { posarTema(fosc() ? 'light' : 'dark'); renderitzar(true); if (mapa) pintarMapa(); });
 pintarTema();
+$('#avisMapaX').addEventListener('click', () => { $('#avisMapa').hidden = true; });
 renderitzar();
 carregarEnDirecte();

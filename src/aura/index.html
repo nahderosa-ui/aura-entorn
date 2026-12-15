@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--__CSP__-->
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Aura · Com està l'entorn on vius?</title>
 <meta name="description" content="Aura: com estan avui l'aire, l'aigua, la calor, el foc i el vent del teu municipi del Baix Camp i el Tarragonès, i la previsió per al camp, amb dades oficials obertes.">
 <meta property="og:title" content="Aura · Com està l'entorn on vius?">
@@ -10,7 +12,7 @@
 <meta name="theme-color" content="#111214" id="metaTema">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('aura.tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-width='5'%3E%3Cpath stroke='%232fb391' d='M16 4.5A11.5 11.5 0 0 1 27.5 16'/%3E%3Cpath stroke='%233a8fe8' d='M27.5 16A11.5 11.5 0 0 1 16 27.5'/%3E%3Cpath stroke='%23ef7d3c' d='M16 27.5A11.5 11.5 0 0 1 4.5 16'/%3E%3Cpath stroke='%23e5484d' d='M4.5 16A11.5 11.5 0 0 1 16 4.5'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <style>
 /* VOICE: proper i tranquil, com un amic que entén de dades; respon una pregunta per pantalla
    IDEA: un anell per a l'entorn on vius: quatre anells diuen com està avui l'aire, l'aigua, la calor i el foc
@@ -98,7 +100,7 @@ button{cursor:pointer}
 </header>
 
 <main id="app" tabindex="-1"></main>
-<section id="pg-mapa" hidden><div id="mapaCap"></div><div class="mapa-caixa"><div id="map" role="region" aria-label="Mapa dels municipis"></div><div id="avisMapa" hidden><span id="avisMapaTxt"></span><button type="button" aria-label="Tanca l'avís" onclick="this.parentNode.hidden=true">×</button></div></div></section>
+<section id="pg-mapa" hidden><div id="mapaCap"></div><div class="mapa-caixa"><div id="map" role="region" aria-label="Mapa dels municipis"></div><div id="avisMapa" hidden><span id="avisMapaTxt"></span><button type="button" id="avisMapaX" aria-label="Tanca l'avís">×</button></div></div></section>
 <nav class="tabbar" id="tabbar" aria-label="Seccions"></nav>
 <div id="full" class="full" hidden></div>
 <div id="tip" class="tip" role="tooltip" hidden></div>
@@ -512,7 +514,7 @@ body.modal{overflow:hidden}
 </style>
 
 <script type="application/json" id="snapshot">__SNAPSHOT__</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 {
 /*__CODI__*/

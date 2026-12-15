@@ -43,7 +43,7 @@ function posarTema(t) { document.documentElement.dataset.theme = t; gravarLS('au
 function obrirMes() {
   const f = $('#full');
   f.innerHTML = '<div class="full-caixa" role="dialog" aria-modal="true" aria-labelledby="fullT"><div class="full-cap"><h2 id="fullT">Més</h2><button class="x" id="fullX" aria-label="Tanca">×</button></div><div class="mes-ll">' +
-    [['actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa', 'actua'], ['reporta', 'Reporta', 'Anota un problema que vegis, amb les fonts', 'reporta'], ['vent', 'D\'on ve l\'aire', 'El vent ara i els polígons petroquímics', 'vent'], ['info', 'Info', 'Com es calcula tot i d\'on surten les dades', 'info']]
+    [['actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa', 'actua'], ['reporta', 'Reporta', 'Anota un problema que vegis, amb les fonts', 'reporta'], ['vent', 'D\'on ve l\'aire', 'El vent ara i els polígons petroquímics', 'vent'], ['info', 'Info', 'Com es calcula tot i d\'on surten les dades', 'info'], ['legal', 'Qui som i avís legal', 'Condicions, privacitat i llicències', 'diari']]
       .map(([r, t, d, ic]) => '<a href="#/' + r + '">' + ico(ic) + '<span><b>' + t + '</b><small>' + d + '</small></span></a>').join('') +
     '<button type="button" id="mesTema">' + ico(fosc() ? 'sol' : 'lluna') + '<span><b>' + (fosc() ? 'Mode clar' : 'Mode fosc') + '</b><small>Canvia els colors d\'Aura</small></span></button></div></div>';
   f.hidden = false; document.body.classList.add('modal');
@@ -148,7 +148,7 @@ function pgInici() {
     (A ? '<div class="zona-ara"><p class="eyebrow">Ara mateix a la zona</p><div class="za">' + A.map(([ic, v, t]) => '<div style="--c:' + (COLORS_ANELL[ic] || 'var(--noticia)') + '">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>' : '') +
     '<h2 class="benv-h2">Què hi trobaràs</h2><div class="funcions">' + FUNCIONS.map(([r, ic, t, d, c]) => '<button type="button" class="funcio" data-r="' + r + '" style="--c:' + c + '">' + ico(ic) + '<b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div>' +
     '<p class="passos-l"><span><b>1</b>Mira com està avui</span><span><b>2</b>Compara-ho amb el normal</span><span><b>3</b>Mira qui en té cura i reporta</span></p>' +
-    '<p class="peu">50 municipis · Meteocat, ACA, Generalitat, Ministeri, NASA, Copernicus, Open-Meteo i premsa local · Prototip</p></section>';
+    '<p class="peu">50 municipis · Meteocat, ACA, Generalitat, Ministeri, NASA, Copernicus, Open-Meteo i premsa local · Prototip · <a href="#/legal">Qui som i avís legal</a></p></section>';
 }
 function postInici() {
   const desti = () => E.desti || 'avui';

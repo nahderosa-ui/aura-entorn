@@ -30,11 +30,17 @@ A més, quan s'obre la pàgina publicada, el navegador consulta en directe el te
 2. **Actions → Aura · actualitza i publica → Run workflow.**
 3. Al cap d'uns minuts la web és a `https://<usuari>.github.io/<repositori>/`.
 
+## Seguretat
+
+Vegeu [SECURITY.md](SECURITY.md).
+
 ## Fonts i llicències
 
 Cada dada mostra la seva font a la pàgina. Previsió: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Pol·len: Copernicus CAMS. Meteorologia: [Meteocat](https://www.meteo.cat/). Dades obertes de la [Generalitat de Catalunya](https://analisi.transparenciacatalunya.cat/).
 
 Aura és un prototip i una lectura orientativa, no un servei oficial d'avisos.
+
+Codi: llicència MIT (vegeu [LICENSE](LICENSE)). Textos propis: CC BY 4.0. Condicions completes, privacitat i fonts: pàgina «Qui som i avís legal» de la web.
 
 ---
 

@@ -1,0 +1,7 @@
+# Manté al dia les accions de GitHub fixades al seu commit (obre una proposta de canvi quan n'hi ha de noves)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

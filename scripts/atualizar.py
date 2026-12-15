@@ -55,6 +55,4 @@ for script, arg, imprescindible in (('noticies.py', str(R), False), ('build_snap
         print(r.stderr[-2000:])
         if imprescindible: raise SystemExit(1)
         print('AVÍS: es manté la còpia anterior de data/v12/zona.json')
-import shutil
-shutil.copyfile(R / 'aura-entorn-v2.html', R / 'index.html')
 print('index.html', (R / 'index.html').stat().st_size)

@@ -205,7 +205,7 @@ function postVent() {
     graficHores(ep, { n: hs.length, un: 'km/h', min: 10, etiqueta: 'Previsió de vent per a les properes 72 hores', bandes: b, fletxes: hs.map(x => x.v >= 2 ? x.dv : null), series: [{ nom: 'vent', color: 'var(--c-vent)', v: hs.map(x => x.v) }, { nom: 'ratxes', color: 'var(--t2)', puntejat: true, v: hs.map(x => x.r) }],
       marques: marquesDia(ts), titol: i => nomDia(isoLocal(ts[i])) + ', ' + horaH(ts[i]), extra: i => (hs[i].v >= 2 ? 'Ve ' + delRumb(rumb(hs[i].dv)[1]) + ' (' + rumb(hs[i].dv)[0] + ')' : 'calma') + (ventDelPoligon(k, hs[i].dv, hs[i].v).length ? ' · des d\'un polígon' : '') }); }
 }
-const fontPrev = P => font('Previsió d\'Open-Meteo amb models meteorològics oberts (' + (P && P.font === 'viu' ? 'consultada ara' : 'còpia de ' + (P && P.gerado ? horaCurta(new Date(P.gerado)) : '')) + '). Per a avisos oficials, consulta el Meteocat', 'https://www.meteo.cat/');
+const fontPrev = P => font('Weather data by Open-Meteo.com (CC BY 4.0), amb models meteorològics oberts (' + (P && P.font === 'viu' ? 'consultada ara' : 'còpia de ' + (P && P.gerado ? horaCurta(new Date(P.gerado)) : '')) + '). Per a avisos oficials, consulta el Meteocat', 'https://www.meteo.cat/');
 
 // ------------------------------------------------------------------ Pàgina: Al camp
 function balancAigua(k) {
@@ -278,7 +278,7 @@ function blocPollen(k) {
   else h += '<div class="taula"><table><thead><tr><th>Planta</th>' + x[tipus[0]].slice(off).map((_, i) => '<th>' + esc(nomDia(afegirDies(d0, off + i), true)) + '</th>').join('') + '</tr></thead><tbody>' +
     actius.map(t => '<tr><td>' + POL_T[t][0] + '</td>' + x[t].slice(off).map(v => { const [n, c] = nivellPol(v, POL_T[t][1], POL_T[t][2]); return '<td><span class="sw" style="background:' + c + '"></span> ' + n + ' <span class="m">' + nf(v) + '</span></td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>' +
     '<p class="m">Grans per metre cúbic (màxim del dia). Escala orientativa d\'Aura; si tens al·lèrgia, la Xarxa Aerobiològica de Catalunya en publica els nivells mesurats.</p>';
-  return h + font('Previsió de pol·len del servei europeu Copernicus (CAMS), via Open-Meteo', 'https://open-meteo.com/en/docs/air-quality-api') + '</div>';
+  return h + font('Previsió de pol·len del servei europeu Copernicus (CAMS), via Open-Meteo. ' + ATRIB_CAMS((POLLEN.gerado || '').slice(0, 4)), 'https://atmosphere.copernicus.eu/') + '</div>';
 }
 const UV = [[3, 'Baix', '#50CCAA', 'No cal protecció especial.'], [6, 'Moderat', '#F0E641', 'Al migdia, busca l\'ombra i porta gorra, ulleres i crema.'], [8, 'Alt', '#f18a59', 'Evita el sol de 12 a 16 h; gorra, ulleres i crema.'], [11, 'Molt alt', '#FF5050', 'Evita el sol del migdia; protecció màxima.'], [99, 'Extrem', '#960032', 'Evita el sol del migdia; protecció màxima.']];
 // Enllaç curt a la pàgina del vent des de l'Aire
@@ -344,4 +344,37 @@ function pgNoticies() {
 function postNoticies() {
   document.querySelectorAll('[data-ntot]').forEach(b => b.addEventListener('click', () => { E.fn.tot = b.dataset.ntot === '1'; renderitzar(true); }));
   document.querySelectorAll('[data-ntema]').forEach(b => b.addEventListener('click', () => { E.fn.tema = b.dataset.ntema; renderitzar(true); }));
+}
+
+// ------------------------------------------------------------------ Qui som, condicions i privacitat
+const REPO = 'https://github.com/nahderosa-ui/aura-entorn';
+const ATRIB_CAMS = any => 'Generated using Copernicus Atmosphere Monitoring Service information ' + any + '. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.';
+function pgLegal() {
+  const any = (POLLEN && POLLEN.gerado ? POLLEN.gerado : new Date().toISOString()).slice(0, 4);
+  const FONTS_L = [
+    ['Generalitat de Catalunya (dades obertes)', 'Aire hora a hora, contractes públics, embassaments, rius, sequera, incendis, Bombers, residus, inspeccions, nitrats i normals climàtiques', 'Llicència oberta d\'ús d\'informació – Catalunya o CC0, citant la font', 'https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/'],
+    ['Servei Meteorològic de Catalunya (Meteocat)', 'Estacions XEMA: temperatura, pluja, vent i evapotranspiració', 'Dades del Meteocat, mostrades citant-ne la font', 'https://www.meteo.cat/'],
+    ['Ministeri per a la Transició Ecològica', 'Índex de qualitat de l\'aire i previsió', 'Reutilització d\'informació del sector públic, citant la font', 'https://ica.miteco.es/'],
+    ['NASA FIRMS', 'Focus de calor detectats per satèl·lit', 'Dades obertes de la NASA, citant la font', 'https://firms.modaps.eosdis.nasa.gov/'],
+    ['Open-Meteo', 'Previsió del temps, evapotranspiració prevista i hores de fred', 'Weather data by Open-Meteo.com, CC BY 4.0; ús no comercial', 'https://open-meteo.com/'],
+    ['Copernicus (CAMS), via Open-Meteo', 'Previsió de pol·len', ATRIB_CAMS(any), 'https://atmosphere.copernicus.eu/'],
+    ['Institut Cartogràfic i Geològic de Catalunya', 'Mapa de fons i límits municipals', '© ICGC, citant la font', 'https://www.icgc.cat/'],
+    ['Premsa local i catalana', 'Titulars de notícies ambientals', 'Només el titular i l\'enllaç; el contingut és de cada mitjà', ''],
+    ['Leaflet', 'Biblioteca del mapa', 'Llicència BSD-2-Clause', 'https://leafletjs.com/']];
+  return '<section class="pg detall legal"><a class="enrere" href="#/info">' + ico('enrere') + 'Info</a><p class="eyebrow">' + ico('info') + 'Qui som i avís legal</p><h1>Qui som, condicions i privacitat</h1>' +
+    '<p class="sub">Aura és un projecte cívic personal, sense ànim de lucre i sense publicitat. Reuneix dades públiques obertes per explicar com està l\'entorn dels 50 municipis del Baix Camp i el Tarragonès.</p>' +
+    '<div class="bloc"><h2>Responsable i contacte</h2><p>Aura no té activitat econòmica: no ven res, no té publicitat ni patrocinis i no recull dades personals.</p>' +
+    '<p>Per a qualsevol consulta, error en les dades o petició de retirada d\'un contingut, escriu a les ' + enllac(REPO + '/issues', 'incidències del repositori del projecte') + '. Si és un problema de seguretat, fes servir la notificació privada de la pestanya ' + enllac(REPO + '/security', 'Security') + ' del mateix repositori.</p></div>' +
+    '<div class="bloc"><h2>No és un servei oficial</h2><p>Les dades provenen de fonts oficials i obertes, però poden tenir errors, retards o interrupcions. Els anells, els avisos per al camp i la relació entre el vent i els polígons petroquímics són lectures orientatives d\'Aura, no índexs oficials.</p>' +
+    '<p><b>Per a avisos i emergències, segueix sempre el Meteocat, Protecció Civil i el 112.</b> Aura no es fa responsable de les decisions preses a partir d\'aquesta informació.</p></div>' +
+    '<div class="bloc"><h2>Privacitat</h2><ul class="llista">' +
+    '<li>No fem servir galetes (cookies) ni eines d\'analítica, i no hi ha comptes d\'usuari.</li>' +
+    '<li>El municipi triat, el mode clar o fosc i els reports que escriguis es guarden només al teu navegador. No ens arriben mai. Els pots esborrar esborrant les dades d\'aquest lloc al navegador.</li>' +
+    '<li>Si toques «Fes servir la meva ubicació», el navegador calcula el municipi al teu dispositiu; la posició no s\'envia enlloc.</li>' +
+    '<li>Per mostrar la pàgina, el navegador es connecta a GitHub Pages (allotjament), jsDelivr (biblioteca del mapa), l\'Institut Cartogràfic i Geològic de Catalunya (mapa de fons), el portal de dades obertes de la Generalitat i Open-Meteo (dades en directe). Com en qualsevol web, aquests serveis reben la teva adreça IP i tenen la seva pròpia política de privacitat.</li></ul></div>' +
+    '<div class="bloc"><h2>Fonts i llicències</h2><div class="taula"><table><thead><tr><th>Font</th><th>Què en fem servir</th><th>Condicions</th></tr></thead><tbody>' +
+    FONTS_L.map(([f, d, c, u]) => '<tr><td>' + (u ? enllac(u, esc(f)) : esc(f)) + '</td><td>' + esc(d) + '</td><td>' + esc(c) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="m">Si ets titular d\'un contingut i vols que el retirem, escriu-nos i ho farem.</p></div>' +
+    '<div class="bloc"><h2>El codi i els textos</h2><p>El codi d\'Aura és lliure, amb llicència MIT, al ' + enllac(REPO, 'repositori del projecte') + '. Els textos propis (resums de notícies, explicacions i fitxes) es poden reutilitzar amb llicència CC BY 4.0, citant Aura.</p></div>' +
+    '<p class="peu-pg">Última actualització d\'aquest text: 15/12/2026.</p></section>';
 }
