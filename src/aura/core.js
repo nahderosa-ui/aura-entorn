@@ -42,7 +42,7 @@ const TEMES_ACCIO = [
 const NOM_TEMA = Object.fromEntries(TEMES_ACCIO.map(([k, n]) => [k, n]));
 const FORA = /ports de tortosa|poblet|montsià|oliveres monumentals|terres de l'ebre|santes creus/i;
 const LLOCS = [[/platja del tor[mn]\b/i, 'Vandellòs']];
-const TEMES_NOT = { agua: 'Aigua i rius', ar: 'Aire', costa: 'Costa', residuos: 'Residus', territorio: 'Territori i energia' };
+const TEMES_NOT = { ar: 'Aire', agua: 'Aigua i rius', industria: 'Indústria', residuos: 'Residus', costa: 'Costa', foc: 'Foc', clima: 'Temps i clima', territorio: 'Territori i energia' };
 const TEMES_FITXA = { aigua: 'Aigua, rius i rieres', aire: 'Aire', sol: 'Sòl', natura: 'Natura', industria: 'Indústria', foc: 'Foc', altre: 'Altre' };
 const NIVELLS = { oficial: 'Dada oficial', tecnic: 'Evidència tècnica', 'relat-verificat': 'Relat verificat', relat: 'Relat no verificat' };
 const COMPETENCIES = [
@@ -80,7 +80,7 @@ const senseArticle = n => n.replace(/^(l'|el |la |les |els )/i, '');
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const unitat = u => String(u || '').replace(/^u/i, 'µ').replace('m3', 'm³');
 const enllac = (url, txt) => { const u = urlSegura(url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt; };
-const fosc = () => matchMedia('(prefers-color-scheme: dark)').matches;
+const fosc = () => document.documentElement.dataset.theme !== 'light';
 const dataUTC = s => new Date(/Z$|[+-]\d\d:\d\d$/.test(s) ? s : s + 'Z');
 const horaCurta = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 const horaH = d => d.getHours() + '\u00a0h';
@@ -206,7 +206,16 @@ const llocDe = c => c.k ? perK.get(c.k).n : c.abast === 'comarcal' ? c.o.replace
 function aplicarContractes(compact, font, des) { E.contractes.llista = prepararContractes(compact); E.contractes.font = font; E.contractes.des = des; }
 
 // ================================================================== Notícies
-E.noticies = SNAP.noticias.map((n, i) => { const m = muniPerNom(n.m); return Object.assign({}, n, { i, k: m ? m.k : '', lat: n.lat ?? (m && m.lat), lng: n.lng ?? (m && m.lng), r: n.r_ca || n.r, lloc: n.m_ca || n.m }); }).sort((a, b) => b.d.localeCompare(a.d));
+// Seleccionades a mà (amb resum propi) + automàtiques dels RSS de la premsa local (només titular i enllaç)
+E.noticies = SNAP.noticias.map((n, i) => { const m = muniPerNom(n.m); return Object.assign({}, n, { i, k: m ? m.k : '', lat: n.lat ?? (m && m.lat), lng: n.lng ?? (m && m.lng), r: n.r_ca || n.r, lloc: n.m_ca || n.m }); })
+  .concat((SNAP.noticias_auto || []).map((n, i) => { const m = perK.get(n.k); return Object.assign({}, n, { i: 1000 + i, k: m ? n.k : '', lat: m ? m.lat : undefined, lng: m ? m.lng : undefined, r: n.t, lloc: m ? m.n : 'Camp de Tarragona', auto: true }); }))
+  .sort((a, b) => b.d.localeCompare(a.d) || (a.auto ? 1 : 0) - (b.auto ? 1 : 0));
+const noticiesDe = (k, tot) => E.noticies.filter(n => tot || !k || n.k === k);
+// Per a Avui: primer les del municipi, després les de l'àrea sense municipi, després la resta
+function noticiesPerAvui(k, n) {
+  const a = E.noticies.filter(x => x.k === k), b = E.noticies.filter(x => !x.k), c = E.noticies.filter(x => x.k && x.k !== k);
+  return a.concat(b, c).slice(0, n);
+}
 function cercaNoticies(nom, tema) {
   const temes = tema === 'foc' ? '(incendi OR foc OR crema OR "incendio")' : '(medi ambient OR contaminació OR abocament OR riera OR "medio ambiente" OR contaminación)';
   return 'https://news.google.com/search?q=' + encodeURIComponent((nom ? '"' + nom + '" ' : '"Camp de Tarragona" ') + temes) + '&hl=ca&gl=ES&ceid=ES:ca';

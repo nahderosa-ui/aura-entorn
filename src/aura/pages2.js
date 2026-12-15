@@ -101,7 +101,7 @@ function pintarMapa() {
   E.noticies.forEach(n => { if (!isFinite(n.lat)) return; const j = usats[n.k + n.lat] = (usats[n.k + n.lat] || 0) + 1;
     L.marker([n.lat + 0.004 * j, n.lng + 0.006 * j], { icon: L.divIcon({ className: 'fx', html: '<span class="nq"></span>', iconSize: [14, 14], iconAnchor: [7, 7] }), title: n.fonte + ': ' + n.r, bubblingMouseEvents: false })
       .bindTooltip('<b>' + esc(n.fonte) + ', ' + esc(fmtData(n.d)) + '</b><br>' + esc(n.r.slice(0, 120)) + (n.r.length > 120 ? '…' : ''), { className: 'mt', direction: 'top' })
-      .on('click', ev => { if (E.marcar) return marcarPunt(ev.latlng); E.sub = 'noticies'; E.filtre.tot = true; anar('actua'); }).addTo(capaNot); });
+      .on('click', ev => { if (E.marcar) return marcarPunt(ev.latlng); E.fn = { tot: !(n.k && n.k === E.muni), tema: '' }; anar('noticies'); }).addTo(capaNot); });
   capaFitxes.clearLayers();
   totesFitxes().forEach(f => { if (!isFinite(f.lat)) return; L.marker([f.lat, f.lng], { icon: L.divIcon({ className: 'fx', html: '<span class="nr' + (f.senseAccio ? ' sense' : '') + '"></span>', iconSize: [15, 15], iconAnchor: [8, 8] }), title: f.titol, bubblingMouseEvents: false })
     .on('click', ev => { if (E.marcar) return marcarPunt(ev.latlng); E.fitxa = f.id; anar('reporta'); }).addTo(capaFitxes); });
@@ -127,8 +127,10 @@ function targetaContracte(c, curt) {
   return '<div class="fitxa-c"><div class="t" title="' + esc(c.t) + '">' + esc(c.titol) + '</div><div class="m">' + (curt ? '' : esc(llocDe(c)) + ' · ') + esc(fmtData(c.d)) + (c.v ? ' · ' + esc(eur(c.v)) : '') + ' · <span class="tag">' + esc(NOM_TEMA[c.tema] || 'Altres') + '</span></div>' +
     '<div class="m">' + esc(c.o) + (c.q ? ' → ho fa ' + esc(c.q) : '') + '</div>' + (urlSegura(c.u) ? '<div class="acc">' + enllac(c.u, 'Anunci oficial ↗') + '</div>' : '') + '</div>';
 }
-function targetaNoticia(n) {
-  return '<div class="fitxa-c not"><div class="m"><span class="tag">' + esc(TEMES_NOT[n.tema] || n.tema) + '</span> ' + esc(n.fonte) + ' · ' + esc(fmtData(n.d)) + ' · ' + esc(n.lloc) + '</div><div class="t n">' + esc(n.r) + '</div><div class="acc">' + enllac(n.u, 'Llegeix-la a la font ↗') + '</div></div>';
+function targetaNoticia(n, compacta) {
+  return '<a class="fitxa-c not' + (compacta ? ' comp' : '') + '" href="' + esc(urlSegura(n.u)) + '" target="_blank" rel="noopener">' +
+    '<div class="m"><span class="tag">' + esc(TEMES_NOT[n.tema] || n.tema) + '</span>' + (n.auto ? '' : '<span class="tag sel">Resum d\'Aura</span>') + ' ' + esc(n.fonte) + ' · ' + esc(fmtData(n.d)) + ' · ' + esc(n.lloc) + '</div>' +
+    '<div class="t n">' + esc(n.r) + '</div><div class="acc">Llegeix-la a ' + esc(n.fonte) + ' ↗</div></a>';
 }
 function blocSenseAccio(m) {
   return '<div class="buit-bloc"><p><b>No hem trobat cap contracte ambiental ' + (m ? esc(aMuni(m.n)) + ' ' : '') + 'des del ' + esc(fmtData(E.contractes.des)) + '.</b></p><p class="m">No vol dir que no s\'hi faci res: hi pot haver obres d\'altres organismes o contractes sense codi ambiental. La premsa sol ser la millor pista.</p>' +
@@ -137,8 +139,8 @@ function blocSenseAccio(m) {
 function pgActua() {
   E.sub = E.sub || 'accions';
   const m = perK.get(E.muni), F = E.filtre;
-  let h = '<section class="pg"><p class="eyebrow">' + ico('actua') + 'Qui hi actua</p><h1>Què s\'està fent per l\'entorn' + (m && !F.tot ? ' ' + esc(deMuni(m.n)) : '') + '</h1><p class="sub">Contractes públics ambientals, notícies i qui és responsable de cada problema.</p>' +
-    '<div class="segment" role="tablist">' + [['accions', 'Accions en marxa'], ['noticies', 'Notícies'], ['resp', 'Qui és responsable']].map(([k, t]) => '<button role="tab" aria-selected="' + (E.sub === k) + '" data-sub="' + k + '">' + t + '</button>').join('') + '</div>';
+  let h = '<section class="pg"><p class="eyebrow">' + ico('actua') + 'Qui hi actua</p><h1>Què s\'està fent per l\'entorn' + (m && !F.tot ? ' ' + esc(deMuni(m.n)) : '') + '</h1><p class="sub">Contractes públics ambientals i qui és responsable de cada problema. Les notícies són a la secció <a href="#/noticies">Notícies</a>.</p>' +
+    '<div class="segment" role="tablist">' + [['accions', 'Accions en marxa'], ['resp', 'Qui és responsable']].map(([k, t]) => '<button role="tab" aria-selected="' + (E.sub === k) + '" data-sub="' + k + '">' + t + '</button>').join('') + '</div>';
   if (E.sub !== 'resp' && m) h += '<div class="abast"><button class="chip" aria-pressed="' + !F.tot + '" data-tot="0">' + ico('pin') + esc(m.n) + '</button><button class="chip" aria-pressed="' + F.tot + '" data-tot="1">Tot el Baix Camp i el Tarragonès</button></div>';
   if (E.sub === 'accions') {
     const base = E.contractes.llista.filter(c => (F.manut || compta(c)) && (F.tot || !m || c.k === E.muni));
@@ -148,10 +150,6 @@ function pgActua() {
       '<div class="chips">' + '<button class="chip" data-tema="" aria-pressed="' + !F.tema + '">Tots <small>' + base.length + '</small></button>' + temes.map(([k, n, c]) => '<button class="chip" data-tema="' + k + '" aria-pressed="' + (F.tema === k) + '">' + esc(n) + ' <small>' + c + '</small></button>').join('') + '</div>' +
       (llista.length ? '<div class="llista-c">' + llista.map(c => targetaContracte(c, !F.tot && m)).join('') + '</div>' : (!F.tot && m && !F.q && !F.tema ? blocSenseAccio(m) : '<div class="buit-bloc"><p>Cap contracte amb aquests filtres.</p></div>')) +
       '<p class="m">Contractes amb codi d\'activitat ambiental (CPV) publicats des del ' + esc(fmtData(E.contractes.des)) + '. Gairebé tots són contractes menors.</p>' + font('Plataforma de serveis de contractació pública', 'https://analisi.transparenciacatalunya.cat/d/ybgg-dgi6');
-  } else if (E.sub === 'noticies') {
-    const ll = E.noticies.filter(n => F.tot || !m || n.k === E.muni);
-    h += (ll.length ? '<div class="llista-c">' + ll.map(targetaNoticia).join('') + '</div>' : '<div class="buit-bloc"><p>No tenim cap notícia seleccionada ' + esc(deMuni(m.n)) + '.</p></div>') +
-      '<p><a class="btn" href="' + esc(cercaNoticies(!F.tot && m ? m.n : '')) + '" target="_blank" rel="noopener">Busca més notícies ↗</a></p><p class="m">Selecció feta a mà el ' + esc(fmtData(SNAP.noticiasData || SNAP.gerado)) + ', amb resum propi. Comprova sempre la font.</p>';
   } else {
     h += '<div class="resp">' + COMPETENCIES.map(c => '<div class="fitxa-c"><div class="t">' + esc(c.problema) + '</div><div class="m">' + (c.url ? enllac(c.url, esc(c.organisme) + ' ↗') : esc(c.organisme)) + '</div></div>').join('') + '</div><p class="m">Esborrany per validar amb un tècnic.</p>';
   }
@@ -286,12 +284,13 @@ function pgInfo() {
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
 
 // ================================================================== Encaminador
-const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], vent: [pgVent, postVent], camp: [pgCamp, postCamp], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
+const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], noticies: [pgNoticies, postNoticies], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
 let rutaAnterior = '';
 function renderitzar(mateixa) {
   amagarTip();
   let r = ruta();
-  if (['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'camp'].includes(r) && !E.muni) r = 'inici';
+  if (['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'camp', 'temps'].includes(r) && !E.muni) r = 'inici';
+  if (r === 'actua' && E.sub === 'noticies') E.sub = 'accions';
   pintarNav(); pintarEstat();
   const pm = $('#pg-mapa'), app = $('#app');
   if (r === 'mapa') { app.hidden = true; mostrarMapa(); rutaAnterior = r; document.title = 'Mapa · Aura'; return; }
@@ -303,7 +302,7 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
   document.title = r === 'inici' ? tit : tit + ' · Aura';
 }
 
@@ -316,6 +315,7 @@ recalcular();
 $('#muniBtn').addEventListener('click', obrirFull);
 $('#estat').addEventListener('click', () => anar('info'));
 window.addEventListener('hashchange', () => renderitzar());
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderitzar(true); if (mapa) pintarMapa(); });
+$('#temaBtn').addEventListener('click', () => { posarTema(fosc() ? 'light' : 'dark'); renderitzar(true); if (mapa) pintarMapa(); });
+pintarTema();
 renderitzar();
 carregarEnDirecte();

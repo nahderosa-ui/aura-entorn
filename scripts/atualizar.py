@@ -48,7 +48,7 @@ try:
     print('ar', len(ar), 'até', max(s['ultimo'] for s in ar), '| contratos', len(crows))
 except (Exception, SystemExit) as e:
     print('AVÍS: aire o contractes no actualitzats, es fa servir la còpia anterior:', e)
-for script, arg, imprescindible in (('build_snapshot.py', str(D), True), ('zona_snapshot.py', str(R), False), ('build_aura.py', str(R), True)):
+for script, arg, imprescindible in (('noticies.py', str(R), False), ('build_snapshot.py', str(D), True), ('zona_snapshot.py', str(R), False), ('build_aura.py', str(R), True)):
     r = subprocess.run([sys.executable, '-I', str(R / 'scripts' / script), arg], capture_output=True, text=True)
     print(script, 'ok' if r.returncode == 0 else 'ERRO', (r.stdout.strip().splitlines() or [''])[-1][:160])
     if r.returncode:

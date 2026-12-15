@@ -5,7 +5,10 @@ Aura reuneix dades oficials obertes dels 50 municipis del Baix Camp i el Tarrago
 - **Quatre anells**: aire, aigua, calor i foc.
 - **El vent**: d'on bufa ara, rosa dels vents de 24 hores, previsió de 72 hores i quan el vent porta aire dels polígons petroquímics cap al teu municipi.
 - **Al camp**: previsió de 7 dies, risc de glaçada, finestres per tractar, pluja i evapotranspiració, hores de fred, nitrats i cremes.
-- **Mapa**, **Qui hi actua** (contractes públics i notícies) i **Reporta** (reports guardats al navegador).
+- **El temps**: previsió de 7 dies comparada amb el normal, 48 hores hora a hora i índex UV.
+- **Notícies**: titulars ambientals de la premsa local (Diari de Tarragona, Tarragona Digital, La Vanguardia, Canal Reus, Ara i NacióDigital), recollits cada hora; només titular i enllaç.
+- **Mapa**, **Qui hi actua** (contractes públics i responsables) i **Reporta** (reports guardats al navegador).
+- Mode fosc per defecte, amb botó per passar al clar.
 
 És una pàgina estàtica (`index.html`), sense servidor ni claus.
 
@@ -13,7 +16,7 @@ Aura reuneix dades oficials obertes dels 50 municipis del Baix Camp i el Tarrago
 
 El flux de treball `.github/workflows/aura.yml` s'executa cada hora a GitHub Actions:
 
-1. `scripts/atualizar.py` baixa les dades (Generalitat, Meteocat, ACA, Ministeri, NASA FIRMS, Open-Meteo i Copernicus).
+1. `scripts/atualizar.py` baixa les dades (Generalitat, Meteocat, ACA, Ministeri, NASA FIRMS, Open-Meteo, Copernicus i els RSS de la premsa local).
 2. `scripts/build_aura.py` munta `index.html` amb les dades a dins.
 3. La pàgina es publica a GitHub Pages.
 

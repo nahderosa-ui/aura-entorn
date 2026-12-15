@@ -7,8 +7,8 @@
 <meta name="description" content="Aura: com estan avui l'aire, l'aigua, la calor, el foc i el vent del teu municipi del Baix Camp i el Tarragonès, i la previsió per al camp, amb dades oficials obertes.">
 <meta property="og:title" content="Aura · Com està l'entorn on vius?">
 <meta property="og:description" content="Aire, aigua, calor, foc, vent i camp dels 50 municipis del Baix Camp i el Tarragonès, amb dades oficials obertes.">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111214" id="metaTema">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aura.tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-width='5'%3E%3Cpath stroke='%232fb391' d='M16 4.5A11.5 11.5 0 0 1 27.5 16'/%3E%3Cpath stroke='%233a8fe8' d='M27.5 16A11.5 11.5 0 0 1 16 27.5'/%3E%3Cpath stroke='%23ef7d3c' d='M16 27.5A11.5 11.5 0 0 1 4.5 16'/%3E%3Cpath stroke='%23e5484d' d='M4.5 16A11.5 11.5 0 0 1 16 4.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -46,7 +46,7 @@ button{cursor:pointer}
 .aura-bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.30;transition:background 1.2s ease}
 .aura-bg i:first-child{left:-18vmax;top:-34vmax;background:radial-gradient(circle,var(--aura),transparent 62%);animation:respira 9s ease-in-out infinite}
 .aura-bg i:last-child{right:-24vmax;top:-30vmax;background:radial-gradient(circle,var(--aura2),transparent 62%);animation:respira 11s ease-in-out infinite reverse}
-@media (prefers-color-scheme:dark){.aura-bg i{opacity:.22}}
+:root[data-theme=dark] .aura-bg i{opacity:.22}
 @keyframes respira{0%,100%{transform:scale(.92) translate(0,0)}50%{transform:scale(1.06) translate(2vmax,1vmax)}}
 .top{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:10px 16px;padding:10px clamp(14px,3vw,28px);background:color-mix(in srgb,var(--fons) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--linia) 70%,transparent)}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tinta);font:700 21px/1 var(--arr);letter-spacing:-.02em}
@@ -72,20 +72,29 @@ button{cursor:pointer}
   .logo small{display:none}
   .estat{margin-left:auto}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:color-mix(in srgb,var(--sup) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--linia);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--t2);font-size:11px;font-weight:600;padding:4px 2px;border-radius:12px}
-  .tabbar a.on{color:var(--tinta)}
-  .tabbar a.on .ico{stroke-width:2.3}
+  .tabbar button{border:0;background:none;font:inherit}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--t2);font-size:11px;font-weight:600;padding:4px 2px;border-radius:12px}
+  .tabbar a.on,.tabbar button.on{color:var(--tinta)}
+  .tabbar a.on .ico,.tabbar button.on .ico{stroke-width:2.3}
   body{padding-bottom:76px}
   body.es-inici .tabbar{display:none}
   body.es-inici{padding-bottom:0}
 }
 @media(max-width:420px){.estat{font-size:0;gap:0}.estat .punt{width:10px;height:10px}}
+.tema-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--linia);background:var(--sup);display:grid;place-items:center;color:var(--t2);box-shadow:var(--ombra)}
+.tema-btn:hover{color:var(--tinta)}
+.tema-btn .ico{width:18px;height:18px}
+.nav a{white-space:nowrap}
+@media(max-width:1440px) and (min-width:861px){.nav a .ico{display:none}.nav a{padding:8px 10px}.logo small{display:none}}
+@media(max-width:1180px) and (min-width:861px){.estat{font-size:0;gap:0}.estat .punt{width:10px;height:10px}.nav{gap:0}.nav a{padding:8px 8px;font-size:14px}}
+@media(max-width:860px){.tema-btn{width:34px;height:34px}}
 </style>
 <header class="top">
   <a href="#/avui" class="logo" aria-label="Aura, inici"><span class="anell-logo" aria-hidden="true"></span>Aura<small>l'entorn on vius</small></a>
   <button class="muni-btn" id="muniBtn" type="button" aria-label="Canvia de municipi"></button>
   <nav class="nav" id="nav" aria-label="Seccions"></nav>
   <button class="estat" id="estat" type="button"></button>
+  <button class="tema-btn" id="temaBtn" type="button"></button>
 </header>
 
 <main id="app" tabindex="-1"></main>
@@ -302,9 +311,8 @@ details>summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;alig
 .compara b{text-align:right}
 
 /* Vent i camp */
-:root{--c-vent:#8b7cf6;--c-camp:#7ea32f;--c-petro:#b5651d}
-.eines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
-@media(max-width:760px){.eines{grid-template-columns:1fr}}
+:root{--c-vent:#8b7cf6;--c-camp:#7ea32f;--c-petro:#b5651d;--c-temps:#f2b51b}
+.eines{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:0 0 14px}
 a.bloc.eina{display:flex;align-items:center;gap:14px;margin:0;position:relative;overflow:hidden}
 .eina::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
 .eina>div:not(.eina-ico){display:flex;flex-direction:column;gap:2px;flex:1}
@@ -320,6 +328,9 @@ a.bloc.eina{display:flex;align-items:center;gap:14px;margin:0;position:relative;
 .mini3 span{display:inline-flex;align-items:center;gap:4px}
 .mini3 small{color:var(--t2);font-weight:500}
 .mini3 .ico{width:18px;height:18px;color:var(--t2)}
+.eina .mini3{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 14px}
+.eina .mini3>span{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
+.eina .mini3>span .ico{margin-bottom:2px}
 a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .eina-l>div{flex:1;display:flex;flex-direction:column;gap:2px}
 .bruix{display:block;flex:none}
@@ -372,6 +383,58 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .fv-m b{font-size:11px;font-weight:700;color:var(--tinta);text-shadow:0 0 3px var(--sup),0 0 3px var(--sup)}
 .fv-m .calma{width:12px;height:12px;border-radius:50%;border:3px solid var(--c-vent)}
 
+/* Benvinguda: zona ara, funcions i passos */
+.zona-ara{margin:26px auto 4px;max-width:900px}
+.zona-ara .eyebrow{justify-content:center;margin-bottom:10px}
+.za{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.za div{background:var(--sup);border:1px solid var(--linia);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--ombra)}
+.za .ico{color:var(--c);width:22px;height:22px}
+.za b{font:700 22px/1.2 var(--arr);margin-top:2px}
+.za span{font-size:12.5px;color:var(--t2);line-height:1.3}
+@media(max-width:760px){.za{grid-template-columns:repeat(2,1fr)}.za div:last-child{grid-column:span 2}}
+.benv-h2{font-size:22px;margin:34px 0 12px}
+.funcions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
+@media(max-width:860px){.funcions{grid-template-columns:repeat(2,1fr)}}
+.funcio{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--sup);border:1px solid var(--linia);border-radius:16px;padding:14px;box-shadow:var(--ombra);position:relative;overflow:hidden;transition:transform .18s,border-color .18s}
+.funcio::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.funcio:hover{transform:translateY(-2px);border-color:var(--eix)}
+.funcio .ico{color:var(--c);width:24px;height:24px}
+.funcio b{font:700 16px/1.2 var(--arr);margin-top:4px}
+.funcio span{font-size:13.5px;color:var(--t2);line-height:1.35}
+.passos-l{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--t2);margin:22px 0 0}
+.passos-l span{display:inline-flex;align-items:center;gap:7px}
+.passos-l b{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--tinta);color:var(--fons);font:700 12px var(--arr)}
+.benv-tria .btn.primari{align-self:center}
+/* Més (mòbil) */
+.mes-ll{display:flex;flex-direction:column;gap:8px}
+.mes-ll a,.mes-ll button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--sup);border:1px solid var(--linia);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--tinta);font:inherit;width:100%}
+.mes-ll .ico{color:var(--t2);width:22px;height:22px}
+.mes-ll span{display:flex;flex-direction:column}
+.mes-ll small{color:var(--t2);font-size:13px}
+/* Temps, camp i notícies */
+.eina-ico.petit{width:52px;height:52px}.eina-ico.petit .ico{width:26px;height:26px}
+.enllac-f{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.5px;margin-top:6px;color:var(--tinta);text-decoration:none}
+.enllac-f .ico{width:17px;height:17px}
+.avisos{list-style:none;padding:0;margin:6px 0}
+.avisos li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;margin:6px 0;font-weight:600;font-size:14.5px;background:color-mix(in srgb,var(--atencio) 12%,var(--sup))}
+.avisos li.alerta{background:color-mix(in srgb,var(--alerta) 12%,var(--sup))}
+.avisos .ico{flex:none}
+.franja.f48{grid-template-columns:repeat(48,1fr);gap:1px;height:22px;margin-top:4px}
+.peu-font{max-width:820px;margin:0 auto}
+a.fitxa-c{display:block;text-decoration:none;color:var(--tinta);transition:border-color .15s,transform .15s}
+a.fitxa-c:hover{border-color:var(--eix);transform:translateY(-1px)}
+a.fitxa-c .acc{color:var(--serie);font-weight:600}
+.fitxa-c.not{border-left:4px solid var(--noticia)}
+.tag.sel{background:color-mix(in srgb,var(--noticia) 18%,var(--sup));margin-left:4px}
+.nots3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+@media(max-width:860px){.nots3{grid-template-columns:1fr}}
+.fitxa-c.comp{padding:12px 14px;display:flex;flex-direction:column}
+.fitxa-c.comp .t{font-size:14.5px;font-weight:600;flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fitxa-c.comp .acc{font-size:13px}
+.nots-avui .bloc-cap{justify-content:flex-start}
+.mes-l{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-weight:650;font-size:14px;color:var(--tinta);text-decoration:none}
+.mes-l .ico{width:16px;height:16px}
+
 /* Llistes */
 .segment{display:inline-flex;background:var(--suau);border-radius:99px;padding:4px;gap:2px;margin:6px 0 12px;flex-wrap:wrap}
 .segment button{border:0;background:none;border-radius:99px;padding:8px 16px;font-weight:650;font-size:14.5px;color:var(--t2);min-height:40px}
@@ -419,7 +482,7 @@ body.modal{overflow:hidden}
 .leaflet-container{font:inherit;background:var(--suau)}
 .leaflet-container path.leaflet-interactive:focus{outline:none}
 .sensefons .leaflet-tile-pane{display:none}
-@media (prefers-color-scheme:dark){.gris .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+:root[data-theme=dark] .gris .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
 .leaflet-control-layers-toggle,.leaflet-touch .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:36px!important;padding:0 12px;display:flex!important;align-items:center;font-weight:650;font-size:13px;color:var(--tinta)!important;text-decoration:none}
 .leaflet-control-layers-toggle::after{content:"Capes"}
 .leaflet-control-layers,.leaflet-bar a,.leaflet-bar a:hover,.leaflet-popup-content-wrapper,.leaflet-popup-tip{background-color:var(--sup);color:var(--tinta)}

@@ -17,18 +17,40 @@ const ico = (n, cls) => '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24
 const COLORS_ANELL = { aire: '#50CCAA', aigua: '#3a8fe8', calor: '#f2894f', foc: '#e5484d' };
 
 // ================================================================== Navegació
-// [ruta, text, icona, text curt per a la barra del mòbil (buit = no hi surt)]
-const NAV = [['avui', 'Avui', 'avui', 'Avui'], ['vent', 'Vent', 'vent', 'Vent'], ['camp', 'Camp', 'camp', 'Camp'], ['mapa', 'Mapa', 'mapa', 'Mapa'], ['actua', 'Qui hi actua', 'actua', 'Actua'], ['reporta', 'Reporta', 'reporta', 'Reporta'], ['info', 'Info', 'info', '']];
+// [ruta, text, icona, text curt per a la barra del mòbil (buit = va a «Més»)]
+const NAV = [['avui', 'Avui', 'avui', 'Avui'], ['temps', 'El temps', 'sol', 'Temps'], ['camp', 'Camp', 'camp', 'Camp'], ['mapa', 'Mapa', 'mapa', 'Mapa'], ['noticies', 'Notícies', 'diari', 'Notícies'],
+  ['actua', 'Qui hi actua', 'actua', ''], ['reporta', 'Reporta', 'reporta', ''], ['info', 'Info', 'info', '']];
 const CLAU_MUNI = 'aura.municipi', CLAU_VIST = 'aura.benvinguda';
 function ruta() { const h = location.hash.replace(/^#\/?/, '').split('?')[0]; return h || (E.muni && lerLS(CLAU_VIST) ? 'avui' : 'inici'); }
 function anar(r) { if (location.hash === '#/' + r) renderitzar(); else location.hash = '#/' + r; }
 function pintarNav() {
-  const r = ruta(), base = ['aire', 'aigua', 'calor', 'foc', 'fons'].includes(r) ? 'avui' : r;
+  const r = ruta(), base = ['aire', 'aigua', 'calor', 'foc', 'fons'].includes(r) ? 'avui' : r === 'vent' ? 'temps' : r;
   const enllac = (id, txt, ic) => '<a href="#/' + id + '" class="' + (base === id ? 'on' : '') + '"' + (base === id ? ' aria-current="page"' : '') + '>' + ico(ic) + '<span>' + txt + '</span></a>';
-  $('#nav').innerHTML = NAV.map(([id, txt, ic]) => enllac(id, txt, ic)).join(''); $('#tabbar').innerHTML = NAV.filter(n => n[3]).map(([id, , ic, curt]) => enllac(id, curt, ic)).join('');
+  $('#nav').innerHTML = NAV.map(([id, txt, ic]) => enllac(id, txt, ic)).join('');
+  const mes = NAV.filter(n => !n[3]).some(n => n[0] === base);
+  $('#tabbar').innerHTML = NAV.filter(n => n[3]).map(([id, , ic, curt]) => enllac(id, curt, ic)).join('') + '<button type="button" id="mesBtn" class="' + (mes ? 'on' : '') + '" aria-haspopup="dialog">' + ico('punts') + '<span>Més</span></button>';
+  $('#mesBtn').addEventListener('click', obrirMes);
   const m = perK.get(E.muni);
   $('#muniBtn').innerHTML = ico('pin') + '<span>' + (m ? esc(m.n) : 'Tria municipi') + '</span>';
   document.body.classList.toggle('es-inici', r === 'inici');
+}
+function pintarTema() {
+  const b = $('#temaBtn'); if (!b) return; const f = fosc(), t = f ? 'Passa al mode clar' : 'Passa al mode fosc';
+  b.innerHTML = ico(f ? 'sol' : 'lluna'); b.setAttribute('aria-label', t); b.title = t;
+  const mt = $('#metaTema'); if (mt) mt.content = f ? '#111214' : '#faf9f6';
+}
+function posarTema(t) { document.documentElement.dataset.theme = t; gravarLS('aura.tema', t); pintarTema(); }
+function obrirMes() {
+  const f = $('#full');
+  f.innerHTML = '<div class="full-caixa" role="dialog" aria-modal="true" aria-labelledby="fullT"><div class="full-cap"><h2 id="fullT">Més</h2><button class="x" id="fullX" aria-label="Tanca">×</button></div><div class="mes-ll">' +
+    [['actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa', 'actua'], ['reporta', 'Reporta', 'Anota un problema que vegis, amb les fonts', 'reporta'], ['vent', 'D\'on ve l\'aire', 'El vent ara i els polígons petroquímics', 'vent'], ['info', 'Info', 'Com es calcula tot i d\'on surten les dades', 'info']]
+      .map(([r, t, d, ic]) => '<a href="#/' + r + '">' + ico(ic) + '<span><b>' + t + '</b><small>' + d + '</small></span></a>').join('') +
+    '<button type="button" id="mesTema">' + ico(fosc() ? 'sol' : 'lluna') + '<span><b>' + (fosc() ? 'Mode clar' : 'Mode fosc') + '</b><small>Canvia els colors d\'Aura</small></span></button></div></div>';
+  f.hidden = false; document.body.classList.add('modal');
+  f.querySelectorAll('.mes-ll a').forEach(a => a.addEventListener('click', tancarFull));
+  $('#mesTema').addEventListener('click', () => { posarTema(fosc() ? 'light' : 'dark'); tancarFull(); renderitzar(true); if (mapa) pintarMapa(); });
+  $('#fullX').addEventListener('click', tancarFull);
+  f.onclick = ev => { if (ev.target === f) tancarFull(); };
 }
 function pintarEstat() {
   const b = $('#estat'); if (!b) return;
@@ -73,7 +95,7 @@ function geolocalitzar(msgEl, enTriar) {
 }
 function triarMuni(k, desti) {
   if (!perK.has(k)) return;
-  E.muni = k; gravarLS(CLAU_MUNI, k); gravarLS(CLAU_VIST, '1'); tancarFull();
+  E.muni = k; E.desti = ''; E.fn = null; gravarLS(CLAU_MUNI, k); gravarLS(CLAU_VIST, '1'); tancarFull();
   if (mapa) pintarMapa();
   anar(desti || (['inici', ''].includes(ruta()) ? 'avui' : ruta()));
   if (!E.prev.viu[k]) carregarPrevisio(k, true).then(P => { if (P && E.muni === k && ['avui', 'vent', 'camp', 'calor'].includes(ruta())) renderitzar(true); });
@@ -94,23 +116,49 @@ function tancarFull() { const f = $('#full'); f.hidden = true; f.innerHTML = '';
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#full').hidden) tancarFull(); });
 
 // ================================================================== Pàgina: Benvinguda
+const FUNCIONS = [
+  ['avui', 'avui', 'Avui', 'Quatre anells: aire, aigua, calor i foc, comparats amb el que és normal.', 'var(--c-aire)'],
+  ['temps', 'sol', 'El temps', 'Previsió de 7 dies, hora a hora, i l\'índex UV.', 'var(--c-temps)'],
+  ['vent', 'vent', 'D\'on ve l\'aire', 'El vent ara i quan bufa des dels polígons petroquímics.', 'var(--c-vent)'],
+  ['camp', 'camp', 'Al camp', 'Gelades, quan es pot tractar, reg i hores de fred.', 'var(--c-camp)'],
+  ['mapa', 'mapa', 'Mapa', 'Els 50 municipis pintats per aire, aigua, calor, foc, vent o gelades.', 'var(--c-aigua)'],
+  ['noticies', 'diari', 'Notícies', 'El que diu la premsa local sobre l\'entorn, recollit cada hora.', 'var(--noticia)'],
+  ['actua', 'actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa.', 'var(--c-calor)'],
+  ['reporta', 'reporta', 'Reporta', 'Anota un problema que vegis i deixa-hi les fonts.', 'var(--c-foc)']];
+const CAL_MUNI = ['avui', 'temps', 'vent', 'camp'];
+// Com està ara tota l'àrea (mediana dels 50 municipis)
+function resumArea() {
+  if (!Z || !Object.keys(E.ind).length) return null;
+  const I = MUNIS.map(m => E.ind[m.k]).filter(Boolean), med = v => { const a = v.filter(x => x !== null && x !== undefined && isFinite(x)).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+  const nA = I.filter(x => x.aire).length, bo = I.filter(x => x.aire && x.aire.cat <= 2).length, plM = med(I.map(x => x.pluja ? x.pluja.pct : null)), anM = med(I.map(x => x.calor ? x.calor.a7 : null));
+  const focs = (Z.foc_sat || []).filter(x => !x.ind && !x.persist).length, set = isoLocal(new Date(Date.now() - 7 * 864e5)), nots = E.noticies.filter(n => n.d >= set).length;
+  return [['aire', nA ? bo + '/' + nA : '–', 'municipis amb l\'aire bo'], ['aigua', plM !== null ? nf(plM) + '%' : '–', 'de la pluja normal (30 dies)'], ['calor', anM !== null ? signe(anM) + ' °C' : '–', 'respecte al normal (7 dies)'],
+    ['foc', focs ? String(focs) : 'Cap', focs ? pl(focs, 'possible incendi', 'possibles incendis') + ' (7 dies)' : 'incendi vist pels satèl·lits'], ['diari', String(nots), pl(nots, 'notícia', 'notícies') + ' aquesta setmana']];
+}
 function pgInici() {
   posarAura('');
+  const m = perK.get(E.muni), A = resumArea();
   return '<section class="benv">' +
     '<div class="benv-aura" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><span class="nucli"></span></div>' +
-    '<p class="eyebrow">Camp de Tarragona · dades oficials obertes</p>' +
+    '<p class="eyebrow">Baix Camp i Tarragonès · dades oficials obertes</p>' +
     '<h1>Com està l\'entorn on vius?</h1>' +
-    '<p class="sub">Aura mira cada dia <b>l\'aire</b>, <b>l\'aigua</b>, <b>la calor</b> i <b>el foc</b> del teu municipi, ho compara amb el que és normal i t\'ho explica en deu segons. I també <b>el vent</b> i <b>el temps per al camp</b>.</p>' +
-    '<div class="benv-tria">' + cercadorHTML('cercaInici') + ('geolocation' in navigator ? '<button class="btn" id="geoInici">' + ico('loc') + 'Fes servir la meva ubicació</button>' : '') + '<p class="m" id="geoIniciMsg" role="status"></p></div>' +
-    '<ol class="passos">' +
-    '<li><span class="n">1</span><b>Mira</b><span>Quatre anells et diuen com està avui el teu entorn.</span></li>' +
-    '<li><span class="n">2</span><b>Compara</b><span>Sempre amb el normal del lloc i amb la font oficial al costat.</span></li>' +
-    '<li><span class="n">3</span><b>Actua</b><span>Mira qui és responsable, què s\'hi fa i reporta el que vegis.</span></li></ol>' +
-    '<p class="peu">50 municipis del Baix Camp i el Tarragonès · Meteocat, ACA, Generalitat, Ministeri, NASA, Copernicus i Open-Meteo · Prototip</p></section>';
+    '<p class="sub">Aura reuneix en una pantalla les dades oficials sobre l\'aire que respires, l\'aigua, la calor, el foc i el vent del teu municipi. Et diu en deu segons si tot va bé, ho compara amb el que és normal i t\'explica qui s\'hi ocupa.</p>' +
+    '<div class="benv-tria">' + (m ? '<a class="btn primari gran" href="#/avui">' + ico('pin') + 'Mira com està ' + esc(m.n) + '</a><p class="m">o tria un altre municipi:</p>' : '') + cercadorHTML('cercaInici') +
+    ('geolocation' in navigator ? '<button class="btn" id="geoInici">' + ico('loc') + 'Fes servir la meva ubicació</button>' : '') + '<p class="m" id="geoIniciMsg" role="status"></p></div>' +
+    (A ? '<div class="zona-ara"><p class="eyebrow">Ara mateix a la zona</p><div class="za">' + A.map(([ic, v, t]) => '<div style="--c:' + (COLORS_ANELL[ic] || 'var(--noticia)') + '">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>' : '') +
+    '<h2 class="benv-h2">Què hi trobaràs</h2><div class="funcions">' + FUNCIONS.map(([r, ic, t, d, c]) => '<button type="button" class="funcio" data-r="' + r + '" style="--c:' + c + '">' + ico(ic) + '<b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div>' +
+    '<p class="passos-l"><span><b>1</b>Mira com està avui</span><span><b>2</b>Compara-ho amb el normal</span><span><b>3</b>Mira qui en té cura i reporta</span></p>' +
+    '<p class="peu">50 municipis · Meteocat, ACA, Generalitat, Ministeri, NASA, Copernicus, Open-Meteo i premsa local · Prototip</p></section>';
 }
 function postInici() {
-  lligarCercador('cercaInici', k => triarMuni(k, 'avui'), GRANS.map(muniPerNom).filter(Boolean));
-  if ($('#geoInici')) $('#geoInici').addEventListener('click', () => geolocalitzar($('#geoIniciMsg'), k => triarMuni(k, 'avui')));
+  const desti = () => E.desti || 'avui';
+  lligarCercador('cercaInici', k => triarMuni(k, desti()), GRANS.map(muniPerNom).filter(Boolean));
+  if ($('#geoInici')) $('#geoInici').addEventListener('click', () => geolocalitzar($('#geoIniciMsg'), k => triarMuni(k, desti())));
+  document.querySelectorAll('.funcio').forEach(b => b.addEventListener('click', () => {
+    const r = b.dataset.r;
+    if (CAL_MUNI.includes(r) && !E.muni) { E.desti = r; const i = $('#cercaInici'); i.scrollIntoView({ block: 'center', behavior: movimentReduit() ? 'auto' : 'smooth' }); i.focus({ preventScroll: true }); $('#geoIniciMsg').textContent = 'Primer, tria el teu municipi.'; return; }
+    gravarLS(CLAU_VIST, '1'); anar(r);
+  }));
 }
 
 // ================================================================== Pàgina: Avui
@@ -148,11 +196,12 @@ function pgAvui() {
     '<button class="hero-mapa" id="heroMapa" aria-label="Canvia de municipi">' + minimapa(220, 150, { k: E.muni, etiqueta: 'Situació de ' + m.n }) + '<span>' + ico('pin') + 'Canvia</span></button></div>' +
     '<div class="anells">' + A.map(targetaAnell).join('') + '</div>' + einesAvui(E.muni) +
     (cur ? '<div class="curiositat"><b>Sabies que…?</b> ' + esc(cur) + '</div>' : '') +
+    blocNoticiesAvui(E.muni) +
     '<div class="dues">' +
     '<a class="bloc fons-bloc" href="#/fons"><div class="bloc-cap">' + ico('fons') + '<h2>L\'entorn a llarg termini</h2></div><p class="m">El que no canvia d\'un dia per l\'altre.</p><ul class="estats">' +
     fons.map(([t, v, e]) => '<li><span class="punt" style="background:' + ESTAT[e][1] + '"></span><span>' + esc(t) + '</span><b>' + esc(v) + '</b></li>').join('') + '</ul><span class="tanell-mes">Veure-ho tot ' + ico('fletxa') + '</span></a>' +
-    '<a class="bloc" href="#/actua"><div class="bloc-cap">' + ico('actua') + '<h2>Què s\'hi fa</h2></div><p class="m">Contractes públics ambientals i notícies ' + esc(deMuni(m.n)) + '.</p>' +
-    '<div class="xifres"><div><b data-compte="' + accions.length + '">0</b><span>' + pl(accions.length, 'acció en marxa', 'accions en marxa') + '</span></div><div><b data-compte="' + nots.length + '">0</b><span>' + pl(nots.length, 'notícia', 'notícies') + '</span></div></div>' +
+    '<a class="bloc" href="#/actua"><div class="bloc-cap">' + ico('actua') + '<h2>Què s\'hi fa</h2></div><p class="m">Contractes públics ambientals ' + esc(deMuni(m.n)) + ' dels últims dos anys.</p>' +
+    '<div class="xifres"><div><b data-compte="' + accions.length + '">0</b><span>' + pl(accions.length, 'acció en marxa', 'accions en marxa') + '</span></div></div>' +
     (accions.length ? '<p class="ultima">Última: ' + esc(accions[0].titol.slice(0, 90)) + (accions[0].titol.length > 90 ? '…' : '') + '</p>' : '<p class="ultima">No hem trobat cap contracte ambiental en dos anys. Mira què en diu la premsa.</p>') +
     '<span class="tanell-mes">Veure-ho ' + ico('fletxa') + '</span></a></div>' +
     '<p class="peu-pg">Els anells són una lectura orientativa d\'Aura feta amb dades oficials. <a href="#/info">Com es calculen</a>.</p></section>';

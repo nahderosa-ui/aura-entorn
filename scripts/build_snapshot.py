@@ -73,8 +73,14 @@ for n in noticias:
     chave = n['m'].split(' (')[0] if n['m'] not in ('Tarragona',) else 'Tarragona-' + n['tema']
     n['r_ca'] = CA[chave]
     n['m_ca'] = 'Alcover (Alt Camp, riu amunt)' if n['m'].startswith('Alcover') else n['m']
-snap = {'noticiasData': '2026-12-11', 'gerado': raw['gerado'], 'municipios': munis, 'base': base, 'ar': ar, 'contratos': out, 'noticias': noticias}
+import os
+auto = []
+if os.path.exists(D + '/noticies_auto.json'):
+    na = json.load(open(D + '/noticies_auto.json'))
+    auto = [{k: x[k] for k in ('d', 't', 'fonte', 'u', 'k', 'm', 'tema')} for x in na.get('items', [])]
+snap = {'noticiasData': '2026-12-11', 'gerado': raw['gerado'], 'municipios': munis, 'base': base, 'ar': ar, 'contratos': out, 'noticias': noticias, 'noticias_auto': auto,
+        'noticiasAutoData': na.get('gerado', '') if auto else ''}
 s = json.dumps(snap, ensure_ascii=False, separators=(',', ':'))
 open(D + '/snapshot.json', 'w').write(s)
-print('bytes', len(s), '| munis', len(munis), '| ar', len(ar), '| contratos', len(out), '| noticias', len(noticias))
+print('bytes', len(s), '| munis', len(munis), '| ar', len(ar), '| contratos', len(out), '| noticias', len(noticias), '+ auto', len(auto))
 print('ar ini/len', [(a['nome'][:12], a['ini'], max(len(v['v']) for v in a['series'].values())) for a in ar][:4])

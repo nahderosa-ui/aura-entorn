@@ -7,9 +7,12 @@ Object.assign(ICO, {
   nuvol: '<path d="M7 18.5h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.4 3.5 3.5 0 0 0 7 18.5z"/>',
   pluja: '<path d="M7 14.5h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 7.4 3.5 3.5 0 0 0 7 14.5z"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>',
   gel: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.8 4.8l2.2 2 2.2-2M9.8 19.2l2.2-2 2.2 2"/>',
-  gota: '<path d="M12 3c4 5 6 8.2 6 11a6 6 0 0 1-12 0c0-2.8 2-6 6-11z"/>'
+  gota: '<path d="M12 3c4 5 6 8.2 6 11a6 6 0 0 1-12 0c0-2.8 2-6 6-11z"/>',
+  lluna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  diari: '<path d="M5 5h11v14H6.5A1.5 1.5 0 0 1 5 17.5z"/><path d="M16 9h3v8.5a1.5 1.5 0 0 1-3 0"/><path d="M8 9h5M8 12h5M8 15h3"/>',
+  punts: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'
 });
-Object.assign(COLORS_ANELL, { vent: '#8b7cf6', camp: '#7ea32f' });
+Object.assign(COLORS_ANELL, { vent: '#8b7cf6', camp: '#7ea32f', temps: '#f2b51b', diari: '#8a6df0' });
 const DIES_C = ['dg.', 'dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.'];
 const dataDe = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 function nomDia(iso, curt) {
@@ -35,6 +38,10 @@ const CEL_TXT = { gel: 'risc de glaçada', pluja: 'pluja', nuvol: 'ennuvolat', s
 
 // ------------------------------------------------------------------ Gràfic per hores o dies (mateixa unitat, un sol eix)
 // Escala amb 2 a 4 divisions rodones (0, 10, 20, 30…)
+function escalaLliure(min, max) {
+  for (const st of [1, 2, 5, 10]) { const lo = Math.floor((min - 0.5) / st) * st, hi = Math.ceil((max + 0.5) / st) * st; if ((hi - lo) / st <= 5) return { lo, ym: hi, ticks: Array.from({ length: (hi - lo) / st + 1 }, (_, i) => lo + i * st) }; }
+  return { lo: Math.floor(min), ym: Math.ceil(max), ticks: [Math.floor(min), Math.ceil(max)] };
+}
 function escala(max) {
   const e = Math.pow(10, Math.floor(Math.log10(Math.max(max, 1e-9)))) / 10;
   for (const f of [1, 2, 5, 10, 20, 50, 100]) { const st = f * e; if (Math.ceil(max * 1.02 / st) <= 4) { const ym = Math.max(st, Math.ceil(max * 1.02 / st) * st); return { ym, ticks: Array.from({ length: Math.round(ym / st) + 1 }, (_, i) => +(i * st).toFixed(6)) }; } }
@@ -42,11 +49,11 @@ function escala(max) {
 }
 function graficHores(el, o) {
   const W = Math.max(300, Math.round(el.clientWidth || 400)), fl = !!o.fletxes, H = (o.alt || 160) + (fl ? 18 : 0), L = 32, R = 10, T = 10, B = fl ? 40 : 22, n = o.n, iw = W - L - R, ih = H - T - B;
-  const tots = o.series.flatMap(s => s.v).filter(v => v !== null && isFinite(v)), E_ = escala(Math.max(o.min || 1, ...tots));
-  const ym = E_.ym, pas = iw / Math.max(1, n - 1), x = i => L + i * pas, y = v => T + ih - v / ym * ih;
+  const tots = o.series.flatMap(s => s.v).filter(v => v !== null && isFinite(v)), E_ = o.lliure ? escalaLliure(Math.min(...tots), Math.max(...tots)) : escala(Math.max(o.min || 1, ...tots));
+  const lo = E_.lo || 0, ym = E_.ym, pas = iw / Math.max(1, n - 1), x = i => L + i * pas, y = v => T + ih - (v - lo) / (ym - lo) * ih;
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.etiqueta) + '">';
   (o.bandes || []).forEach(([a, b, col]) => { s += '<rect x="' + Math.max(L, x(a) - pas / 2).toFixed(1) + '" y="' + T + '" width="' + Math.max(2, Math.min(W - R, x(b) + pas / 2) - Math.max(L, x(a) - pas / 2)).toFixed(1) + '" height="' + ih + '" fill="' + col + '" opacity=".16" rx="3"/>'; });
-  E_.ticks.forEach(v => { const yy = y(v); s += '<line class="' + (v ? 'grid' : 'base') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (L - 6) + '" y="' + (yy + 3.5) + '" text-anchor="end">' + esc(nf(v)) + '</text>'; });
+  E_.ticks.forEach((v, j) => { const yy = y(v); s += '<line class="' + (j ? 'grid' : 'base') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (L - 6) + '" y="' + (yy + 3.5) + '" text-anchor="end">' + esc(nf(v)) + '</text>'; });
   let ultX = -99; (o.marques || []).forEach(([i, t], j) => { const xx = x(i); if (j || i > 0) s += '<line class="grid" x1="' + xx + '" x2="' + xx + '" y1="' + T + '" y2="' + (T + ih) + '"/>'; if (xx < W - R - 24 && xx - ultX >= 38) { s += '<text x="' + (xx + 3) + '" y="' + (H - 6) + '">' + esc(t) + '</text>'; ultX = xx; } });
   if (fl) o.fletxes.forEach((d, i) => { if (d === null || d === undefined || i % (o.cadaFletxa || 3)) return; s += '<g transform="translate(' + x(i).toFixed(1) + ' ' + (T + ih + 14) + ') rotate(' + ((d + 180) % 360) + ')"><path class="fv" d="M0 -6 L3.6 3 L0 1.2 L-3.6 3 Z"/></g>'; });
   o.series.forEach(se => { let d = '', ll = false; se.v.forEach((v, i) => { if (v === null || !isFinite(v)) { ll = false; return; } d += (ll ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); ll = true; });
@@ -125,14 +132,28 @@ function resumCamp(k) {
 function finestres(hs) {
   return trams(hs, (h, i) => h.t.getHours() >= 7 && h.t.getHours() < 20 && condTractar(h, hs.slice(i + 1, i + 3))[0] === 'bona').filter(t => t[2].length >= 2);
 }
+function resumTemps(k) {
+  const P = previsio(k), ds = diesPrev(P), C = (E.ind[k] || {}).calor; if (!ds.length) return null;
+  const h = horesPrev(P, 1)[0], ara = C && C.ara && Date.now() - C.ara.hora < 3 * 36e5 ? C.ara.t : h ? h.temp : null;
+  return { ara, d0: ds[0], ds, P };
+}
+function avisosCamp(ds) {
+  const out = [];
+  ds.forEach(d => { if (d.tn !== null && d.tn <= 0) out.push(['gel', 'Glaçada ' + nomDia(d.d) + ': mínima de ' + nf(d.tn, 1) + ' °C', 'alerta']); else if (d.tn !== null && d.tn <= 2) out.push(['gel', 'Possible gebrada ' + nomDia(d.d) + ': mínima de ' + nf(d.tn, 1) + ' °C', 'atencio']);
+    if (d.r >= 50) out.push(['vent', 'Ratxes fortes ' + nomDia(d.d) + ': fins a ' + nf(d.r) + ' km/h', d.r >= 70 ? 'alerta' : 'atencio']);
+    if (d.p >= 10) out.push(['pluja', 'Pluja ' + nomDia(d.d) + ': uns ' + nf(d.p) + ' l/m² (' + d.pp + '%)', d.p >= 30 ? 'alerta' : 'atencio']); });
+  return out;
+}
 function einesAvui(k) {
-  const V = resumVent(k), C = resumCamp(k);
-  if (!V && !C) return '';
+  const T = resumTemps(k), V = resumVent(k), C = resumCamp(k);
+  if (!T && !V && !C) return '';
   let h = '<div class="eines">';
-  if (V) h += '<a class="bloc eina" href="#/vent" style="--c:' + COLORS_ANELL.vent + '">' + bruixola(V.V.dir, V.V.v, 76, true) + '<div><p class="eyebrow">' + ico('vent') + 'El vent ara</p><b class="eina-gran">' + esc(V.nom) + '</b><span class="m">' + esc(V.det) + '</span>' +
+  if (T) { const d = T.d0; h += '<a class="bloc eina" href="#/temps" style="--c:' + COLORS_ANELL.temps + '"><div class="eina-ico">' + ico(celDe(d)) + '</div><div><p class="eyebrow">' + ico('sol') + 'El temps</p><b class="eina-gran">' + (T.ara !== null ? nf(T.ara) + ' °C · ' : '') + esc(CEL_TXT[celDe(d)]) + '</b>' +
+    '<span class="m">Avui ' + nf(d.tx) + '° / ' + nf(d.tn) + '°' + (d.pp >= 30 ? ' · ' + d.pp + '% de pluja' : '') + '</span><span class="mini3">' + T.ds.slice(1, 4).map(x => '<span>' + ico(celDe(x)) + '<small>' + esc(nomDia(x.d, true)) + '</small>' + nf(x.tx) + '°/' + nf(x.tn) + '°</span>').join('') + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>'; }
+  if (V) h += '<a class="bloc eina" href="#/vent" style="--c:' + COLORS_ANELL.vent + '">' + bruixola(V.V.dir, V.V.v, 76, true) + '<div><p class="eyebrow">' + ico('vent') + 'D\'on ve l\'aire</p><b class="eina-gran">' + esc(V.nom) + '</b><span class="m">' + esc(V.det) + '</span>' +
     '<span class="eina-nota' + (V.pol.length ? ' av' : '') + '">' + esc(V.nota) + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>';
-  if (C) h += '<a class="bloc eina" href="#/camp" style="--c:' + COLORS_ANELL.camp + '"><div class="eina-ico">' + ico('camp') + '</div><div><p class="eyebrow">' + ico('camp') + 'Al camp</p><b class="eina-gran">' + esc(C.text) + '</b>' +
-    '<span class="mini3">' + C.ds.slice(0, 3).map(d => '<span>' + ico(celDe(d)) + '<small>' + esc(nomDia(d.d, true)) + '</small>' + nf(d.tx) + '°/' + nf(d.tn) + '°</span>').join('') + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>';
+  if (C) { const av = avisosCamp(C.ds); h += '<a class="bloc eina" href="#/camp" style="--c:' + COLORS_ANELL.camp + '"><div class="eina-ico">' + ico('camp') + '</div><div><p class="eyebrow">' + ico('camp') + 'Al camp</p><b class="eina-gran">' + esc(C.text) + '</b>' +
+    '<span class="m">' + esc(av.length ? av.length + ' ' + pl(av.length, 'avís', 'avisos') + ' en 7 dies: ' + av[0][1].toLowerCase() : 'Sense gelades, ratxes fortes ni pluja forta en 7 dies') + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>'; }
   return h + '</div>';
 }
 
@@ -198,14 +219,11 @@ function balancAigua(k) {
 function pgCamp() {
   const k = E.muni, m = perK.get(k), I = E.ind[k] || {}, P = previsio(k), ds = diesPrev(P), hs = horesPrev(P, 72), C = resumCamp(k);
   if (!P) return '<section class="pg detall"><a class="enrere" href="#/avui">' + ico('enrere') + 'Avui</a><h1>Sense previsió</h1><p>Aquest fitxer no porta la previsió per al camp.</p></section>';
-  let h = '<section class="pg detall">' + capEina('camp', 'Al camp', esc(C ? C.text : 'Previsió per al camp'), 'Previsió per ' + esc(aMuni(m.n)) + ' i dades de les estacions del Meteocat. Orientatiu: el teu tècnic i les etiquetes dels productes manen.', '<div class="cap-ico">' + ico('camp') + '</div>');
-  // 7 dies
-  h += '<div class="bloc"><h2>Els propers ' + ds.length + ' dies</h2><div class="dies7">' + ds.map(d => { const cel = celDe(d), g = d.tn !== null && d.tn <= 0, gb = !g && d.tn !== null && d.tn <= 2;
-    return '<div class="dia' + (g ? ' gel' : '') + '" data-tip="' + esc(majus(nomDia(d.d)) + ' ' + fmtDM(d.d) + ': ' + CEL_TXT[cel] + '; màxima ' + nf(d.tx, 1) + ' °C, mínima ' + nf(d.tn, 1) + ' °C; pluja ' + nf(d.p, 1) + ' l/m² (probabilitat ' + d.pp + '%); ratxes fins a ' + nf(d.r) + ' km/h; evapotranspiració ' + nf(d.et0, 1) + ' mm') + '">' +
-      '<b class="dn">' + esc(nomDia(d.d, true)) + '</b>' + ico(cel, 'cel') + '<span class="tt"><b>' + nf(d.tx) + '°</b> ' + nf(d.tn) + '°</span>' +
-      '<span class="pp' + (d.pp >= 50 ? ' on' : '') + '">' + ico('gota') + (d.p >= 0.1 ? nf(d.p, d.p < 10 ? 1 : 0) : '0') + '\u00a0mm</span><small class="ppp">' + d.pp + '% de pluja</small><span class="rx">' + ico('vent') + nf(d.r) + '\u00a0km/h</span>' +
-      (g ? '<span class="et gel">glaçada</span>' : gb ? '<span class="et">gebrada?</span>' : '<span class="et buit"></span>') + '</div>'; }).join('') + '</div>' +
-    '<p class="m">Temperatura màxima i mínima, pluja prevista i probabilitat, i ratxes màximes en km/h. Amb mínimes de 2 °C o menys hi pot haver gebrada a les zones baixes.</p>' + fontPrev(P) + '</div>';
+  let h = '<section class="pg detall">' + capEina('camp', 'Al camp', esc(C ? C.text : 'Previsió per al camp'), 'Eines per a la pagesia ' + esc(aMuni(m.n)) + ': quan tractar, gelades, aigua del sòl i hores de fred. Orientatiu: el teu tècnic i les etiquetes dels productes manen.', '<div class="cap-ico">' + ico('camp') + '</div>');
+  // Avisos per al camp (la previsió completa és a El temps)
+  const av = avisosCamp(ds);
+  h += '<div class="bloc"><h2>Avisos per al camp, propers ' + ds.length + ' dies</h2>' + (av.length ? '<ul class="avisos">' + av.map(([ic, t, e]) => '<li class="' + e + '">' + ico(ic) + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' : '<p class="be-txt">Cap glaçada, ratxa forta ni pluja forta prevista.</p>') +
+    '<p class="m">Glaçada amb mínimes de 0 °C o menys; possible gebrada a les zones baixes fins a 2 °C; ratxes de 50 km/h o més; pluja de 10 l/m² o més.</p><a class="enllac-f" href="#/temps">' + ico('sol') + 'Previsió completa a El temps ' + ico('fletxa') + '</a>' + fontPrev(P) + '</div>';
   // Finestres per tractar
   if (hs.length) {
     const fin = finestres(hs);
@@ -263,18 +281,67 @@ function blocPollen(k) {
   return h + font('Previsió de pol·len del servei europeu Copernicus (CAMS), via Open-Meteo', 'https://open-meteo.com/en/docs/air-quality-api') + '</div>';
 }
 const UV = [[3, 'Baix', '#50CCAA', 'No cal protecció especial.'], [6, 'Moderat', '#F0E641', 'Al migdia, busca l\'ombra i porta gorra, ulleres i crema.'], [8, 'Alt', '#f18a59', 'Evita el sol de 12 a 16 h; gorra, ulleres i crema.'], [11, 'Molt alt', '#FF5050', 'Evita el sol del migdia; protecció màxima.'], [99, 'Extrem', '#960032', 'Evita el sol del migdia; protecció màxima.']];
-function blocCalorPrev(k) {
-  const P = previsio(k), ds = diesPrev(P); if (!ds.length) return '';
-  const m = perK.get(k), u = ds[0].uv, cat = u === null ? null : UV.find(([l]) => u < l);
-  let h = '<div class="bloc"><h2>Els propers dies</h2><div class="dies7">' + ds.map(d => { const nx = normalDia(k, d.d, 'tx'), nn = normalDia(k, d.d, 'tn'), ax = nx === null ? null : d.tx - nx;
-    return '<div class="dia" data-tip="' + esc(majus(nomDia(d.d)) + ': màxima ' + nf(d.tx, 1) + ' °C' + (nx !== null ? ' (normal ' + nf(nx, 1) + ')' : '') + ', mínima ' + nf(d.tn, 1) + ' °C' + (nn !== null ? ' (normal ' + nf(nn, 1) + ')' : '')) + '"><b class="dn">' + esc(nomDia(d.d, true)) + '</b>' + ico(celDe(d), 'cel') +
-      '<span class="tt"><b>' + nf(d.tx) + '°</b> ' + nf(d.tn) + '°</span>' + (ax !== null ? '<span class="an ' + (ax >= 1 ? 'q' : ax <= -1 ? 'f' : '') + '">' + signe(ax, 0) + '°</span>' : '') + '</div>'; }).join('') + '</div>' +
-    '<p class="m">Sota cada dia, la diferència de la màxima prevista amb la normal 1991–2020 ' + esc(deMuni(m.n)) + '.</p>';
-  if (cat) h += '<div class="uv"><span class="uv-n" style="background:' + cat[2] + '">' + nf(u) + '</span><div><b>Índex UV d\'avui: ' + cat[1].toLowerCase() + '</b><p class="m" style="margin:2px 0 0">' + cat[3] + '</p></div></div>';
-  return h + fontPrev(P) + '</div>';
-}
 // Enllaç curt a la pàgina del vent des de l'Aire
 function blocVentAire(k) {
   const R = resumVent(k); if (!R) return '';
   return '<a class="bloc eina-l" href="#/vent" style="--c:' + COLORS_ANELL.vent + '">' + bruixola(R.V.dir, R.V.v, 58, true) + '<div><b>' + esc(R.pol.length ? 'Ara el vent porta aire del ' + R.pol[0].nom + ' cap aquí' : R.nota) + '</b><span class="m">' + esc(R.nom + ' · ' + R.det) + '</span></div><span class="tanell-mes">El vent ' + ico('fletxa') + '</span></a>';
+}
+
+// ------------------------------------------------------------------ Pàgina: El temps
+function blocCalorPrev(k) {
+  const T = resumTemps(k); if (!T) return '';
+  return '<a class="bloc eina-l" href="#/temps" style="--c:' + COLORS_ANELL.temps + '"><div class="eina-ico petit">' + ico(celDe(T.d0)) + '</div><div><b>Previsió dels propers 7 dies</b><span class="m">Màximes i mínimes comparades amb el normal, pluja i índex UV.</span></div><span class="tanell-mes">El temps ' + ico('fletxa') + '</span></a>';
+}
+function pgTemps() {
+  const k = E.muni, m = perK.get(k), T = resumTemps(k), I = E.ind[k] || {}, C = I.calor;
+  if (!T) return '<section class="pg detall"><a class="enrere" href="#/avui">' + ico('enrere') + 'Avui</a><h1>Sense previsió</h1><p>Aquest fitxer no porta la previsió del temps.</p></section>';
+  const d = T.d0, cel = celDe(d), u = d.uv, cat = u === null ? null : UV.find(([l]) => u < l);
+  let h = '<section class="pg detall">' + capEina('temps', 'El temps ' + aMuni(m.n), (T.ara !== null ? '<b style="color:var(--tinta)">' + nf(T.ara) + ' °C</b> ara, ' : '') + esc(CEL_TXT[cel]),
+    'Avui, màxima de ' + nf(d.tx) + ' °C i mínima de ' + nf(d.tn) + ' °C' + (d.pp >= 20 ? '; ' + d.pp + '% de probabilitat de pluja' + (d.p >= 0.5 ? ' (uns ' + nf(d.p) + ' l/m²)' : '') : '; no s\'espera pluja') + '.' + (C && C.ara ? ' Temperatura mesurada a l\'estació del Meteocat de ' + esc(nomEst(C.est.nome)) + ' a les ' + esc(horaHM(C.ara.hora)) + '.' : ''),
+    '<div class="cap-ico">' + ico(cel) + '</div>');
+  const hs = horesPrev(T.P, 48);
+  if (hs.length) h += '<div class="bloc"><h2>Les properes 48 hores</h2><div class="graf" id="gTemp"></div>' +
+    '<div class="franja f48" role="img" aria-label="Probabilitat de pluja hora a hora">' + hs.map(x => '<i style="background-color:color-mix(in srgb,var(--c-aigua) ' + Math.round(Math.max(6, x.pp)) + '%,var(--suau))" data-tip="' + esc(nomDia(isoLocal(x.t)) + ', ' + horaH(x.t) + ': ' + x.pp + '% de pluja' + (x.p >= 0.1 ? ', ' + nf(x.p, 1) + ' l/m²' : '')) + '"></i>').join('') + '</div>' +
+    '<div class="franja-d">' + marquesDia(hs.map(x => x.t)).map(([i, t]) => '<span style="left:' + (i / hs.length * 100).toFixed(1) + '%">' + esc(t) + '</span>').join('') + '</div>' +
+    '<p class="llegenda-g"><span><i class="lg" style="background:var(--c-calor)"></i>temperatura</span><span><i class="lg" style="background:var(--c-aigua)"></i>probabilitat de pluja (com més blau, més probable)</span></p></div>';
+  h += '<div class="bloc"><h2>Els propers ' + T.ds.length + ' dies</h2><div class="dies7">' + T.ds.map(x => { const nx = normalDia(k, x.d, 'tx'), ax = nx === null ? null : x.tx - nx, g = x.tn !== null && x.tn <= 0;
+    return '<div class="dia' + (g ? ' gel' : '') + '" data-tip="' + esc(majus(nomDia(x.d)) + ' ' + fmtDM(x.d) + ': ' + CEL_TXT[celDe(x)] + '; màxima ' + nf(x.tx, 1) + ' °C' + (nx !== null ? ' (normal ' + nf(nx, 1) + ')' : '') + ', mínima ' + nf(x.tn, 1) + ' °C; pluja ' + nf(x.p, 1) + ' l/m² (' + x.pp + '%); ratxes fins a ' + nf(x.r) + ' km/h; UV ' + nf(x.uv || 0)) + '">' +
+      '<b class="dn">' + esc(nomDia(x.d, true)) + '</b>' + ico(celDe(x), 'cel') + '<span class="tt"><b>' + nf(x.tx) + '°</b> ' + nf(x.tn) + '°</span>' + (ax !== null ? '<span class="an ' + (ax >= 1 ? 'q' : ax <= -1 ? 'f' : '') + '">' + signe(ax, 0) + '°</span>' : '') +
+      '<span class="pp' + (x.pp >= 50 ? ' on' : '') + '">' + ico('gota') + (x.p >= 0.1 ? nf(x.p, x.p < 10 ? 1 : 0) : '0') + ' mm</span><small class="ppp">' + x.pp + '% de pluja</small><span class="rx">' + ico('vent') + nf(x.r) + ' km/h</span></div>'; }).join('') + '</div>' +
+    '<p class="m">Sota la temperatura, la diferència de la màxima prevista amb la normal 1991–2020 ' + esc(deMuni(m.n)) + '. Ratxes màximes de vent en km/h.</p></div>';
+  if (cat) h += '<div class="bloc"><h2>Índex UV d\'avui</h2><div class="uv"><span class="uv-n" style="background:' + cat[2] + '">' + nf(u) + '</span><div><b>' + cat[1] + '</b><p class="m" style="margin:2px 0 0">' + cat[3] + '</p></div></div></div>';
+  h += blocVentAire(k);
+  return h + '<div class="peu-font">' + fontPrev(T.P) + '</div></section>';
+}
+function postTemps() {
+  const el = $('#gTemp'), T = resumTemps(E.muni); if (!el || !T) return;
+  const hs = horesPrev(T.P, 48), ts = hs.map(x => x.t);
+  graficHores(el, { n: hs.length, un: '°C', lliure: true, alt: 150, etiqueta: 'Temperatura prevista les properes 48 hores', series: [{ nom: 'temperatura', color: 'var(--c-calor)', v: hs.map(x => x.temp) }],
+    marques: marquesDia(ts), titol: i => nomDia(isoLocal(ts[i])) + ', ' + horaH(ts[i]), extra: i => hs[i].pp + '% de pluja · vent ' + nf(hs[i].v) + ' km/h' + (hs[i].v >= 2 ? ' ' + delRumb(rumb(hs[i].dv)[1]) : '') });
+}
+
+// ------------------------------------------------------------------ Notícies
+function blocNoticiesAvui(k) {
+  const m = perK.get(k), ll = noticiesPerAvui(k, 3); if (!ll.length) return '';
+  const n = noticiesDe(k).length;
+  return '<div class="bloc nots-avui"><div class="bloc-cap">' + ico('diari') + '<h2>Notícies</h2><a class="mes-l" href="#/noticies">Totes ' + ico('fletxa') + '</a></div>' +
+    '<p class="m">' + (n ? n + ' ' + pl(n, 'notícia', 'notícies') + ' ' + esc(deMuni(m.n)) + ' i les més recents de la zona.' : 'Les més recents del Baix Camp i el Tarragonès.') + '</p><div class="nots3">' + ll.map(x => targetaNoticia(x, true)).join('') + '</div></div>';
+}
+function pgNoticies() {
+  const m = perK.get(E.muni);
+  if (!E.fn) E.fn = { tot: !m || !noticiesDe(E.muni).length, tema: '' };
+  const F = E.fn, tot = F.tot || !m, base = noticiesDe(E.muni, tot), temes = Object.keys(TEMES_NOT).map(t => [t, base.filter(n => n.tema === t).length]).filter(x => x[1]);
+  if (F.tema && !temes.some(x => x[0] === F.tema)) F.tema = '';
+  const ll = base.filter(n => !F.tema || n.tema === F.tema);
+  let h = '<section class="pg"><p class="eyebrow">' + ico('diari') + 'Notícies</p><h1>Què en diu la premsa' + (!tot ? ' ' + esc(deMuni(m.n)) : '') + '</h1>' +
+    '<p class="sub">Notícies sobre l\'entorn de la premsa local, recollides automàticament cada hora, i una selecció que Aura ha resumit a mà.</p>';
+  if (m) h += '<div class="abast"><button class="chip" aria-pressed="' + !tot + '" data-ntot="0">' + ico('pin') + esc(m.n) + ' <small>' + noticiesDe(E.muni).length + '</small></button><button class="chip" aria-pressed="' + tot + '" data-ntot="1">Tot el Baix Camp i el Tarragonès <small>' + E.noticies.length + '</small></button></div>';
+  h += '<div class="chips"><button class="chip" data-ntema="" aria-pressed="' + !F.tema + '">Tots els temes <small>' + base.length + '</small></button>' + temes.map(([t, c]) => '<button class="chip" data-ntema="' + t + '" aria-pressed="' + (F.tema === t) + '">' + esc(TEMES_NOT[t]) + ' <small>' + c + '</small></button>').join('') + '</div>';
+  h += ll.length ? '<div class="llista-c">' + ll.map(n => targetaNoticia(n)).join('') + '</div>' : '<div class="buit-bloc"><p>No hi ha cap notícia ' + (!tot ? esc(deMuni(m.n)) + ' ' : '') + 'en els últims mesos.</p><p class="m">Mira les de tot el Baix Camp i el Tarragonès o busca-les a la premsa.</p></div>';
+  return h + '<p><a class="btn" href="' + esc(cercaNoticies(!tot ? m.n : '')) + '" target="_blank" rel="noopener">Busca més notícies' + (!tot ? ' ' + esc(deMuni(m.n)) : '') + ' ↗</a></p>' +
+    '<p class="m">Titulars del Diari de Tarragona, Tarragona Digital, La Vanguardia, Canal Reus, l\'Ara i NacióDigital que parlen de temes ambientals' + (SNAP.noticiasAutoData ? ' (última recollida: ' + esc(horaCurta(new Date(SNAP.noticiasAutoData))) + ')' : '') + '. Aura no en copia el text: cada notícia s\'obre a la seva font. El tema i el municipi els assigna un filtre de paraules i pot equivocar-se.</p></section>';
+}
+function postNoticies() {
+  document.querySelectorAll('[data-ntot]').forEach(b => b.addEventListener('click', () => { E.fn.tot = b.dataset.ntot === '1'; renderitzar(true); }));
+  document.querySelectorAll('[data-ntema]').forEach(b => b.addEventListener('click', () => { E.fn.tema = b.dataset.ntema; renderitzar(true); }));
 }
