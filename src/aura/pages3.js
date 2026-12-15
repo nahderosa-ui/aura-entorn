@@ -145,14 +145,17 @@ function avisosCamp(ds) {
     if (d.p >= 10) out.push(['pluja', 'Pluja ' + nomDia(d.d) + ': uns ' + nf(d.p) + ' l/m² (' + d.pp + '%)', d.p >= 30 ? 'alerta' : 'atencio']); });
   return out;
 }
+// El vent dins l'anell de l'aire: d'on ve l'aire que respires
+function ventAnell(k) {
+  const R = resumVent(k); if (!R) return '';
+  return '<div class="tanell-vent' + (R.pol.length ? ' av' : '') + '">' + bruixola(R.V.dir, R.V.v, 30, true) + '<span><b>Vent: ' + esc(R.nom.toLowerCase()) + '</b>' + esc(R.nota) + '</span></div>';
+}
 function einesAvui(k) {
-  const T = resumTemps(k), V = resumVent(k), C = resumCamp(k);
-  if (!T && !V && !C) return '';
+  const T = resumTemps(k), C = resumCamp(k);
+  if (!T && !C) return '';
   let h = '<div class="eines">';
   if (T) { const d = T.d0; h += '<a class="bloc eina" href="#/temps" style="--c:' + COLORS_ANELL.temps + '"><div class="eina-ico">' + ico(celDe(d)) + '</div><div><p class="eyebrow">' + ico('sol') + 'El temps</p><b class="eina-gran">' + (T.ara !== null ? nf(T.ara) + ' °C · ' : '') + esc(CEL_TXT[celDe(d)]) + '</b>' +
     '<span class="m">Avui ' + nf(d.tx) + '° / ' + nf(d.tn) + '°' + (d.pp >= 30 ? ' · ' + d.pp + '% de pluja' : '') + '</span><span class="mini3">' + T.ds.slice(1, 4).map(x => '<span>' + ico(celDe(x)) + '<small>' + esc(nomDia(x.d, true)) + '</small>' + nf(x.tx) + '°/' + nf(x.tn) + '°</span>').join('') + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>'; }
-  if (V) h += '<a class="bloc eina" href="#/vent" style="--c:' + COLORS_ANELL.vent + '">' + bruixola(V.V.dir, V.V.v, 76, true) + '<div><p class="eyebrow">' + ico('vent') + 'D\'on ve l\'aire</p><b class="eina-gran">' + esc(V.nom) + '</b><span class="m">' + esc(V.det) + '</span>' +
-    '<span class="eina-nota' + (V.pol.length ? ' av' : '') + '">' + esc(V.nota) + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>';
   if (C) { const av = avisosCamp(C.ds); h += '<a class="bloc eina" href="#/camp" style="--c:' + COLORS_ANELL.camp + '"><div class="eina-ico">' + ico('camp') + '</div><div><p class="eyebrow">' + ico('camp') + 'Al camp</p><b class="eina-gran">' + esc(C.text) + '</b>' +
     '<span class="m">' + esc(av.length ? av.length + ' ' + pl(av.length, 'avís', 'avisos') + ' en 7 dies: ' + av[0][1].toLowerCase() : 'Sense gelades, ratxes fortes ni pluja forta en 7 dies') + '</span></div><span class="tanell-mes">' + ico('fletxa') + '</span></a>'; }
   return h + '</div>';
@@ -181,7 +184,7 @@ function pgVent() {
   else if (V) h += '<p class="be-txt">Ara el vent no porta aire dels polígons petroquímics cap ' + esc(aMuni(m.n)) + '.</p>';
   h += prox.length ? '<p>Previsió: el vent bufarà des d\'un polígon cap aquí <b>' + esc(prox.slice(0, 4).map(fmtTram).join(', ')) + '</b>' + (prox.length > 4 ? ' i ' + (prox.length - 4) + ' ' + pl(prox.length - 4, 'estona', 'estones') + ' més' : '') + '.</p>' : hs.length ? '<p class="m">Segons la previsió, en les properes 72 hores el vent no bufarà dels polígons cap ' + esc(aMuni(m.n)) + '.</p>' : '';
   h += '<div class="mm-gran">' + mapaVent(k, dir, vel || 0, 520, 340) + '</div><div class="llegenda-g"><span><i class="lg" style="background:var(--c-petro)"></i>polígons petroquímics</span><span><i class="lg" style="background:var(--c-vent)"></i>d\'on ve el vent ara</span></div>' +
-    '<p class="m">Aura considera que l\'aire ve d\'un polígon quan el vent bufa en la seva direcció (±30° a menys de 12 km, ±22,5° més lluny), a menys de 25 km i a més de 3 km/h. És una orientació, no una mesura de contaminació.</p></div>';
+    '<p class="m">Alè considera que l\'aire ve d\'un polígon quan el vent bufa en la seva direcció (±30° a menys de 12 km, ±22,5° més lluny), a menys de 25 km i a més de 3 km/h. És una orientació, no una mesura de contaminació.</p></div>';
   // Últimes 24 hores
   if (V && V.est.vent.length > 6) {
     const lim = Date.now() - 24 * 36e5, u = V.est.vent.filter(x => dataUTC(x[0]).getTime() >= lim);
@@ -232,7 +235,7 @@ function pgCamp() {
       '<div class="franja f72" role="img" aria-label="Condicions per tractar hora a hora les properes 72 hores">' + hs.map((x, i) => { const [c, t] = condTractar(x, hs.slice(i + 1, i + 3)); return '<i class="' + (x.t.getHours() < 7 || x.t.getHours() >= 20 ? 'nit' : '') + '" style="background-color:' + COND[c][1] + '" data-tip="' + esc(nomDia(isoLocal(x.t)) + ', ' + horaH(x.t) + ': ' + t + ' · vent ' + nf(x.v) + ' km/h, ratxes ' + nf(x.r) + ', ' + nf(x.temp) + ' °C, humitat ' + x.hr + '%, pluja ' + x.pp + '%') + '"></i>'; }).join('') + '</div>' +
       '<div class="franja-d">' + marquesDia(hs.map(x => x.t)).map(([i, t]) => '<span style="left:' + (i / hs.length * 100).toFixed(1) + '%">' + esc(t) + '</span>').join('') + '</div>' +
       '<p class="llegenda-g">' + Object.values(COND).map(([t, c]) => '<span><i class="lg" style="background:' + c + '"></i>' + t + '</span>').join('') + '<span><i class="lg nitlg"></i>de nit</span></p>' +
-      '<details><summary>Quins criteris fa servir Aura</summary><ul class="llista"><li><b>Bones</b>: vent entre 2 i 11 km/h, ratxes de menys de 25 km/h, sense pluja prevista en aquella hora ni les 2 següents, entre 4 i 25 °C i humitat del 40% o més.</li>' +
+      '<details><summary>Quins criteris fa servir Alè</summary><ul class="llista"><li><b>Bones</b>: vent entre 2 i 11 km/h, ratxes de menys de 25 km/h, sense pluja prevista en aquella hora ni les 2 següents, entre 4 i 25 °C i humitat del 40% o més.</li>' +
       '<li><b>Justes</b>: vent d\'11 a 15 km/h, o calma (pot haver-hi inversió tèrmica i la deriva es queda a prop), o aire sec.</li><li><b>No recomanable</b>: més de 15 km/h o ratxes de més de 25, pluja prevista, calor de més de 25 °C o fred de menys de 4 °C.</li></ul>' +
       '<p class="m">Són criteris generals de bones pràctiques per reduir la deriva. Segueix sempre l\'etiqueta del producte i els avisos de Sanitat Vegetal.</p></details></div>';
   }
@@ -249,7 +252,7 @@ function pgCamp() {
   }
   // Hores de fred
   if (P.fred !== undefined && P.fred_des) h += '<div class="bloc"><h2>Hores de fred</h2><div class="xifra"><b data-compte="' + P.fred + '">0</b><span>hores per sota de 7 °C des del ' + esc(fmtData(P.fred_des)) + '</span></div>' +
-    '<p class="m">L\'avellaner, l\'ametller i molts fruiters necessiten acumular fred a l\'hivern per brotar i florir bé; cada varietat en demana una quantitat diferent. Càlcul d\'Aura amb dades horàries del model, orientatiu.</p>' + font('Open-Meteo, temperatura horària', 'https://open-meteo.com/') + '</div>';
+    '<p class="m">L\'avellaner, l\'ametller i molts fruiters necessiten acumular fred a l\'hivern per brotar i florir bé; cada varietat en demana una quantitat diferent. Càlcul d\'Alè amb dades horàries del model, orientatiu.</p>' + font('Open-Meteo, temperatura horària', 'https://open-meteo.com/') + '</div>';
   h += blocLlunaCamp(k);
   // Normes i eines
   const nitr = I.nitr, mes = new Date().getMonth() + 1, dia = new Date().getDate(), focProhibit = (mes > 3 || (mes === 3 && dia >= 15)) && (mes < 10 || (mes === 10 && dia <= 15));
@@ -281,7 +284,7 @@ function blocPollen(k) {
   if (!actius.length) h += '<p class="be-txt">Ara no hi ha pol·len a l\'aire en quantitats que es notin.</p><p class="m">Previsió per ' + esc(nomDia(afegirDies(d0, off))) + ' i els dies següents de les plantes que més al·lèrgies fan: olivera, gramínies, artemísia, ambròsia, bedoll i vern.</p>';
   else h += '<div class="taula"><table><thead><tr><th>Planta</th>' + x[tipus[0]].slice(off).map((_, i) => '<th>' + esc(nomDia(afegirDies(d0, off + i), true)) + '</th>').join('') + '</tr></thead><tbody>' +
     actius.map(t => '<tr><td>' + POL_T[t][0] + '</td>' + x[t].slice(off).map(v => { const [n, c] = nivellPol(v, POL_T[t][1], POL_T[t][2]); return '<td><span class="sw" style="background:' + c + '"></span> ' + n + ' <span class="m">' + nf(v) + '</span></td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>' +
-    '<p class="m">Grans per metre cúbic (màxim del dia). Escala orientativa d\'Aura; si tens al·lèrgia, la Xarxa Aerobiològica de Catalunya en publica els nivells mesurats.</p>';
+    '<p class="m">Grans per metre cúbic (màxim del dia). Escala orientativa d\'Alè; si tens al·lèrgia, la Xarxa Aerobiològica de Catalunya en publica els nivells mesurats.</p>';
   return h + font('Previsió de pol·len del servei europeu Copernicus (CAMS), via Open-Meteo. ' + ATRIB_CAMS((POLLEN.gerado || '').slice(0, 4)), 'https://atmosphere.copernicus.eu/') + '</div>';
 }
 const UV = [[3, 'Baix', '#50CCAA', 'No cal protecció especial.'], [6, 'Moderat', '#F0E641', 'Al migdia, busca l\'ombra i porta gorra, ulleres i crema.'], [8, 'Alt', '#f18a59', 'Evita el sol de 12 a 16 h; gorra, ulleres i crema.'], [11, 'Molt alt', '#FF5050', 'Evita el sol del migdia; protecció màxima.'], [99, 'Extrem', '#960032', 'Evita el sol del migdia; protecció màxima.']];
@@ -339,12 +342,12 @@ function pgNoticies() {
   if (F.tema && !temes.some(x => x[0] === F.tema)) F.tema = '';
   const ll = base.filter(n => !F.tema || n.tema === F.tema);
   let h = '<section class="pg"><p class="eyebrow">' + ico('diari') + 'Notícies</p><h1>Què en diu la premsa' + (!tot ? ' ' + esc(deMuni(m.n)) : '') + '</h1>' +
-    '<p class="sub">Notícies sobre l\'entorn de la premsa local, recollides automàticament cada hora, i una selecció que Aura ha resumit a mà.</p>';
+    '<p class="sub">Notícies sobre l\'entorn de la premsa local, recollides automàticament cada hora, i una selecció que Alè ha resumit a mà.</p>';
   if (m) h += '<div class="abast"><button class="chip" aria-pressed="' + !tot + '" data-ntot="0">' + ico('pin') + esc(m.n) + ' <small>' + noticiesDe(E.muni).length + '</small></button><button class="chip" aria-pressed="' + tot + '" data-ntot="1">Tot el Baix Camp i el Tarragonès <small>' + E.noticies.length + '</small></button></div>';
   h += '<div class="chips"><button class="chip" data-ntema="" aria-pressed="' + !F.tema + '">Tots els temes <small>' + base.length + '</small></button>' + temes.map(([t, c]) => '<button class="chip" data-ntema="' + t + '" aria-pressed="' + (F.tema === t) + '">' + esc(TEMES_NOT[t]) + ' <small>' + c + '</small></button>').join('') + '</div>';
   h += ll.length ? '<div class="llista-c">' + ll.map(n => targetaNoticia(n)).join('') + '</div>' : '<div class="buit-bloc"><p>No hi ha cap notícia ' + (!tot ? esc(deMuni(m.n)) + ' ' : '') + 'en els últims mesos.</p><p class="m">Mira les de tot el Baix Camp i el Tarragonès o busca-les a la premsa.</p></div>';
   return h + '<p><a class="btn" href="' + esc(cercaNoticies(!tot ? m.n : '')) + '" target="_blank" rel="noopener">Busca més notícies' + (!tot ? ' ' + esc(deMuni(m.n)) : '') + ' ↗</a></p>' +
-    '<p class="m">Titulars del Diari de Tarragona, Tarragona Digital, La Vanguardia, Canal Reus, l\'Ara i NacióDigital que parlen de temes ambientals' + (SNAP.noticiasAutoData ? ' (última recollida: ' + esc(horaCurta(new Date(SNAP.noticiasAutoData))) + ')' : '') + '. Aura no en copia el text: cada notícia s\'obre a la seva font. El tema i el municipi els assigna un filtre de paraules i pot equivocar-se.</p></section>';
+    '<p class="m">Titulars del Diari de Tarragona, Tarragona Digital, La Vanguardia, Canal Reus, l\'Ara i NacióDigital que parlen de temes ambientals' + (SNAP.noticiasAutoData ? ' (última recollida: ' + esc(horaCurta(new Date(SNAP.noticiasAutoData))) + ')' : '') + '. Alè no en copia el text: cada notícia s\'obre a la seva font. El tema i el municipi els assigna un filtre de paraules i pot equivocar-se.</p></section>';
 }
 function postNoticies() {
   document.querySelectorAll('[data-ntot]').forEach(b => b.addEventListener('click', () => { E.fn.tot = b.dataset.ntot === '1'; renderitzar(true); }));
@@ -352,7 +355,8 @@ function postNoticies() {
 }
 
 // ------------------------------------------------------------------ Qui som, condicions i privacitat
-const REPO = 'https://github.com/nahderosa-ui/aura-entorn';
+// Repositori del projecte: es dedueix de l'adreça de GitHub Pages (així segueix bé si es canvia el nom del repositori)
+const REPO = (() => { const h = location.hostname, p = location.pathname.split('/').filter(Boolean)[0]; return /\.github\.io$/.test(h) && p ? 'https://github.com/' + h.split('.')[0] + '/' + p : 'https://github.com/nahderosa-ui/aura-entorn'; })();
 const ATRIB_CAMS = any => 'Generated using Copernicus Atmosphere Monitoring Service information ' + any + '. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.';
 function pgLegal() {
   const any = (POLLEN && POLLEN.gerado ? POLLEN.gerado : new Date().toISOString()).slice(0, 4);
@@ -364,16 +368,16 @@ function pgLegal() {
     ['Open-Meteo', 'Previsió del temps, evapotranspiració prevista i hores de fred', 'Weather data by Open-Meteo.com, CC BY 4.0; ús no comercial', 'https://open-meteo.com/'],
     ['Copernicus (CAMS), via Open-Meteo', 'Previsió de pol·len', ATRIB_CAMS(any), 'https://atmosphere.copernicus.eu/'],
     ['Open-Meteo Marine', 'Onades i temperatura del mar', 'CC BY 4.0; ús no comercial', 'https://open-meteo.com/en/docs/marine-weather-api'],
-    ['Càlcul propi d\'Aura', 'Fases, sortides i postes de la lluna i el sol; riscos de plagues a partir de la previsió', 'Lliure, com el codi', ''],
+    ['Càlcul propi d\'Alè', 'Fases, sortides i postes de la lluna i el sol; riscos de plagues a partir de la previsió', 'Lliure, com el codi', ''],
     ['Institut Cartogràfic i Geològic de Catalunya', 'Mapa de fons i límits municipals', '© ICGC, citant la font', 'https://www.icgc.cat/'],
     ['Premsa local i catalana', 'Titulars de notícies ambientals', 'Només el titular i l\'enllaç; el contingut és de cada mitjà', ''],
     ['Leaflet', 'Biblioteca del mapa', 'Llicència BSD-2-Clause', 'https://leafletjs.com/']];
   return '<section class="pg detall legal"><a class="enrere" href="#/info">' + ico('enrere') + 'Info</a><p class="eyebrow">' + ico('info') + 'Qui som i avís legal</p><h1>Qui som, condicions i privacitat</h1>' +
-    '<p class="sub">Aura és un projecte cívic personal, sense ànim de lucre i sense publicitat. Reuneix dades públiques obertes per explicar com està l\'entorn dels 50 municipis del Baix Camp i el Tarragonès.</p>' +
-    '<div class="bloc"><h2>Responsable i contacte</h2><p>Aura no té activitat econòmica: no ven res, no té publicitat ni patrocinis i no recull dades personals.</p>' +
+    '<p class="sub">Alè és un projecte cívic personal, sense ànim de lucre i sense publicitat. Reuneix dades públiques obertes per explicar com està l\'entorn dels 50 municipis del Baix Camp i el Tarragonès.</p>' +
+    '<div class="bloc"><h2>Responsable i contacte</h2><p>Alè no té activitat econòmica: no ven res, no té publicitat ni patrocinis i no recull dades personals.</p>' +
     '<p>Per a qualsevol consulta, error en les dades o petició de retirada d\'un contingut, escriu a les ' + enllac(REPO + '/issues', 'incidències del repositori del projecte') + '. Si és un problema de seguretat, fes servir la notificació privada de la pestanya ' + enllac(REPO + '/security', 'Security') + ' del mateix repositori.</p></div>' +
-    '<div class="bloc"><h2>No és un servei oficial</h2><p>Les dades provenen de fonts oficials i obertes, però poden tenir errors, retards o interrupcions. Els anells, els avisos per al camp i la relació entre el vent i els polígons petroquímics són lectures orientatives d\'Aura, no índexs oficials.</p>' +
-    '<p><b>Per a avisos i emergències, segueix sempre el Meteocat, Protecció Civil i el 112.</b> Aura no es fa responsable de les decisions preses a partir d\'aquesta informació.</p></div>' +
+    '<div class="bloc"><h2>No és un servei oficial</h2><p>Les dades provenen de fonts oficials i obertes, però poden tenir errors, retards o interrupcions. Els anells, els avisos per al camp i la relació entre el vent i els polígons petroquímics són lectures orientatives d\'Alè, no índexs oficials.</p>' +
+    '<p><b>Per a avisos i emergències, segueix sempre el Meteocat, Protecció Civil i el 112.</b> Alè no es fa responsable de les decisions preses a partir d\'aquesta informació.</p></div>' +
     '<div class="bloc"><h2>Privacitat</h2><ul class="llista">' +
     '<li>No fem servir galetes (cookies) ni eines d\'analítica, i no hi ha comptes d\'usuari.</li>' +
     '<li>El municipi triat, el mode clar o fosc i els reports que escriguis es guarden només al teu navegador. No ens arriben mai. Els pots esborrar esborrant les dades d\'aquest lloc al navegador.</li>' +
@@ -382,7 +386,7 @@ function pgLegal() {
     '<div class="bloc"><h2>Fonts i llicències</h2><div class="taula"><table><thead><tr><th>Font</th><th>Què en fem servir</th><th>Condicions</th></tr></thead><tbody>' +
     FONTS_L.map(([f, d, c, u]) => '<tr><td>' + (u ? enllac(u, esc(f)) : esc(f)) + '</td><td>' + esc(d) + '</td><td>' + esc(c) + '</td></tr>').join('') + '</tbody></table></div>' +
     '<p class="m">Si ets titular d\'un contingut i vols que el retirem, escriu-nos i ho farem.</p></div>' +
-    '<div class="bloc"><h2>El codi i els textos</h2><p>El codi d\'Aura és lliure, amb llicència MIT, al ' + enllac(REPO, 'repositori del projecte') + '. Els textos propis (resums de notícies, explicacions i fitxes) es poden reutilitzar amb llicència CC BY 4.0, citant Aura.</p></div>' +
+    '<div class="bloc"><h2>El codi i els textos</h2><p>El codi d\'Alè és lliure, amb llicència MIT, al ' + enllac(REPO, 'repositori del projecte') + '. Els textos propis (resums de notícies, explicacions i fitxes) es poden reutilitzar amb llicència CC BY 4.0, citant Alè.</p></div>' +
     '<p class="peu-pg">Última actualització d\'aquest text: 15/12/2026.</p></section>';
 }
 
@@ -404,7 +408,7 @@ function blocLluna(k) {
       ['lluna', 'Surt la lluna', A.lluna.surt ? hm(A.lluna.surt) : '<small>avui no surt</small>'], ['lluna', 'Es pon la lluna', A.lluna.pon ? hm(A.lluna.pon) : '<small>avui no es pon</small>']].map(([ic, t, v]) => '<div class="q"><span>' + t + '</span><b>' + v + '</b></div>').join('') + '</div>' +
     '<div class="tira-lluna" role="img" aria-label="La lluna els propers 15 dies">' + tira + '</div>' +
     '<ul class="fases">' + prox.map(x => '<li>' + llunaSVG([0, 0.5, 1, 0.5][x.q], x.q < 2, 18) + '<b>' + NOM_FASE[x.q] + '</b><span>' + esc(dataCurta(x.d)) + ', ' + hm(x.d) + '</span></li>').join('') + '</ul>' +
-    font('Càlcul astronòmic d\'Aura per a ' + perK.get(k).n + ' (precisió d\'uns minuts)', '') + '</div>';
+    font('Càlcul astronòmic d\'Alè per a ' + perK.get(k).n + ' (precisió d\'uns minuts)', '') + '</div>';
 }
 function blocLlunaCamp(k) {
   const F = faseLluna(new Date()), prox = ASTRO.fases(new Date(), 4), seg = prox.find(x => x.q === (F.creix ? 2 : 0));
@@ -487,7 +491,7 @@ function blocPlagues(k) {
   const ordre = { alt: 0, mitja: 1, info: 2, baix: 3 };
   actius.sort((a, b) => (a.ara ? 0 : 1) - (b.ara ? 0 : 1) || (a.r ? ordre[a.r[0]] : 2.5) - (b.r ? ordre[b.r[0]] : 2.5));
   const n = { tot: PLAGUES.filter(p => p.m.includes(mes) || p.m.includes(seg)).length };
-  return '<div class="bloc"><h2>Plagues i malalties d\'aquesta època</h2><p class="m">El que toca vigilar ' + esc(MESOS_DE[mes - 1]) + ' i ' + esc(MESOS_DE[seg - 1]) + ' als conreus del Camp de Tarragona. Quan el risc depèn del temps, Aura el calcula amb la previsió de 7 dies.</p>' +
+  return '<div class="bloc"><h2>Plagues i malalties d\'aquesta època</h2><p class="m">El que toca vigilar ' + esc(MESOS_DE[mes - 1]) + ' i ' + esc(MESOS_DE[seg - 1]) + ' als conreus del Camp de Tarragona. Quan el risc depèn del temps, Alè el calcula amb la previsió de 7 dies.</p>' +
     '<div class="chips">' + CULTIUS.map(([c, t]) => { const q = PLAGUES.filter(p => (p.m.includes(mes) || p.m.includes(seg)) && (!c || p.c === c)).length; return q ? '<button class="chip" data-fc="' + c + '" aria-pressed="' + (cf === c) + '">' + t + ' <small>' + q + '</small></button>' : ''; }).join('') + '</div>' +
     '<div class="plagues">' + actius.map(({ p, r, ara }) => '<div class="plaga' + (r ? ' ' + NIV[r[0]][1] : '') + '"><div class="plaga-cap"><span class="tag">' + esc((CULTIUS.find(c => c[0] === p.c) || ['', ''])[1]) + '</span>' + (r ? '<span class="niv ' + NIV[r[0]][1] + '">' + NIV[r[0]][0] + '</span>' : ara ? '' : '<span class="niv info">El mes que ve</span>') + '</div>' +
       '<b>' + esc(p.n) + '</b>' + (p.s ? ' <i class="m">' + esc(p.s) + '</i>' : '') + (r ? '<p class="per">' + esc(r[1]) + '</p>' : '') + '<p class="m">' + esc(p.q) + '</p>' +

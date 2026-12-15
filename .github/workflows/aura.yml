@@ -1,6 +1,6 @@
-# Aura · actualitza les dades oficials cada hora i publica la web a GitHub Pages.
+# Alè · actualitza les dades oficials cada hora i publica la web a GitHub Pages.
 # Cal activar-ho un cop: Settings → Pages → Build and deployment → Source: «GitHub Actions».
-name: Aura · actualitza i publica
+name: Alè · actualitza i publica
 
 on:
   schedule:

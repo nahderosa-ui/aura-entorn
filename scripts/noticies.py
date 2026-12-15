@@ -47,7 +47,7 @@ def patro_muni(n):
 PM = [(m['n'], codes[m['n']], patro_muni(m['n'])) for m in munis]
 
 def baixar(url):
-    r = subprocess.run(['curl', '-s', '-L', '-f', '--max-time', '40', '-A', 'Mozilla/5.0 (Aura; dades ambientals obertes)', url], capture_output=True)
+    r = subprocess.run(['curl', '-s', '-L', '-f', '--max-time', '40', '-A', 'Mozilla/5.0 (Ale; dades ambientals obertes)', url], capture_output=True)
     return r.stdout if r.returncode == 0 else b''
 
 def items(xml):

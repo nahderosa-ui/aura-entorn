@@ -45,7 +45,7 @@ function obrirMes() {
   f.innerHTML = '<div class="full-caixa" role="dialog" aria-modal="true" aria-labelledby="fullT"><div class="full-cap"><h2 id="fullT">Més</h2><button class="x" id="fullX" aria-label="Tanca">×</button></div><div class="mes-ll">' +
     [['actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa', 'actua'], ['reporta', 'Reporta', 'Anota un problema que vegis, amb les fonts', 'reporta'], ['vent', 'D\'on ve l\'aire', 'El vent ara i els polígons petroquímics', 'vent'], ['info', 'Info', 'Com es calcula tot i d\'on surten les dades', 'info'], ['legal', 'Qui som i avís legal', 'Condicions, privacitat i llicències', 'diari']]
       .map(([r, t, d, ic]) => '<a href="#/' + r + '">' + ico(ic) + '<span><b>' + t + '</b><small>' + d + '</small></span></a>').join('') +
-    '<button type="button" id="mesTema">' + ico(fosc() ? 'sol' : 'lluna') + '<span><b>' + (fosc() ? 'Mode clar' : 'Mode fosc') + '</b><small>Canvia els colors d\'Aura</small></span></button></div></div>';
+    '<button type="button" id="mesTema">' + ico(fosc() ? 'sol' : 'lluna') + '<span><b>' + (fosc() ? 'Mode clar' : 'Mode fosc') + '</b><small>Canvia els colors d\'Alè</small></span></button></div></div>';
   f.hidden = false; document.body.classList.add('modal');
   f.querySelectorAll('.mes-ll a').forEach(a => a.addEventListener('click', tancarFull));
   $('#mesTema').addEventListener('click', () => { posarTema(fosc() ? 'light' : 'dark'); tancarFull(); renderitzar(true); if (mapa) pintarMapa(); });
@@ -142,7 +142,7 @@ function pgInici() {
     '<div class="benv-aura" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><span class="nucli"></span></div>' +
     '<p class="eyebrow">Baix Camp i Tarragonès · dades oficials obertes</p>' +
     '<h1>Com està l\'entorn on vius?</h1>' +
-    '<p class="sub">Aura reuneix en una pantalla les dades oficials sobre l\'aire que respires, l\'aigua, la calor, el foc i el vent del teu municipi. Et diu en deu segons si tot va bé, ho compara amb el que és normal i t\'explica qui s\'hi ocupa.</p>' +
+    '<p class="sub">Alè reuneix en una pantalla les dades oficials sobre l\'aire que respires, l\'aigua, la calor, el foc i el vent del teu municipi. Et diu en deu segons si tot va bé, ho compara amb el que és normal i t\'explica qui s\'hi ocupa.</p><p class="nom-sig">«Alè» vol dir respiració: l\'aire que t\'envolta i que també és dins teu.</p>' +
     '<div class="benv-tria">' + (m ? '<a class="btn primari gran" href="#/avui">' + ico('pin') + 'Mira com està ' + esc(m.n) + '</a><p class="m">o tria un altre municipi:</p>' : '') + cercadorHTML('cercaInici') +
     ('geolocation' in navigator ? '<button class="btn" id="geoInici">' + ico('loc') + 'Fes servir la meva ubicació</button>' : '') + '<p class="m" id="geoIniciMsg" role="status"></p></div>' +
     (A ? '<div class="zona-ara"><p class="eyebrow">Ara mateix a la zona</p><div class="za">' + A.map(([ic, v, t]) => '<div style="--c:' + (COLORS_ANELL[ic] || 'var(--noticia)') + '">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>' : '') +
@@ -168,7 +168,7 @@ function targetaAnell(a) {
     '<div class="tanell-cap">' + ico(a.id) + '<span>' + esc(a.titol) + '</span></div>' +
     '<div class="tanell-anell">' + anellSVG(a.score, a.color, 132, 12) + '<div class="centre"><b>' + esc(e[0]) + '</b><small>' + (a.score === null ? '' : '<span data-compte="' + a.score + '">0</span>/100') + '</small></div></div>' +
     '<div class="tanell-gran">' + esc(a.gran) + '</div><div class="tanell-unitat">' + esc(a.unitatGran || '') + '</div>' +
-    '<div class="tanell-frase">' + esc(a.frase) + '</div><span class="tanell-mes">Veure detall ' + ico('fletxa') + '</span></a>';
+    '<div class="tanell-frase">' + esc(a.frase) + '</div>' + (a.id === 'aire' ? ventAnell(E.muni) : '') + '<span class="tanell-mes">Veure detall ' + ico('fletxa') + '</span></a>';
 }
 function curiositat(k) {
   const m = perK.get(k), I = E.ind[k] || {}, f = [], N = I.norm || {}, F = (Z && Z.foc) || {};
@@ -194,17 +194,18 @@ function pgAvui() {
     '<div class="hero"><div><p class="eyebrow">' + esc(DIES[avui.getDay()].replace(/^./, c => c.toUpperCase()) + ', ' + avui.getDate() + ' ' + MESOS_DE[avui.getMonth()]) + ' · ' + esc(m.n) + '</p>' +
     '<h1 class="titular">' + esc(T.text) + '</h1><p class="sub">Quatre anells resumeixen l\'entorn d\'avui comparat amb el normal. Toca\'n un per veure\'n el detall.</p></div>' +
     '<button class="hero-mapa" id="heroMapa" aria-label="Canvia de municipi">' + minimapa(220, 150, { k: E.muni, etiqueta: 'Situació de ' + m.n }) + '<span>' + ico('pin') + 'Canvia</span></button></div>' +
-    '<div class="anells">' + A.map(targetaAnell).join('') + '</div>' + einesAvui(E.muni) +
-    (cur ? '<div class="curiositat"><b>Sabies que…?</b> ' + esc(cur) + '</div>' : '') +
-    blocNoticiesAvui(E.muni) +
-    '<div class="dues">' +
+    '<div class="anells">' + A.map(targetaAnell).join('') + '</div>' +
+    '<h2 class="seccio">' + ico('sol') + 'El temps i el camp</h2>' + einesAvui(E.muni) +
+    '<h2 class="seccio">' + ico('fons') + 'A llarg termini</h2><div class="dues">' +
     '<a class="bloc fons-bloc" href="#/fons"><div class="bloc-cap">' + ico('fons') + '<h2>L\'entorn a llarg termini</h2></div><p class="m">El que no canvia d\'un dia per l\'altre.</p><ul class="estats">' +
     fons.map(([t, v, e]) => '<li><span class="punt" style="background:' + ESTAT[e][1] + '"></span><span>' + esc(t) + '</span><b>' + esc(v) + '</b></li>').join('') + '</ul><span class="tanell-mes">Veure-ho tot ' + ico('fletxa') + '</span></a>' +
-    '<a class="bloc" href="#/actua"><div class="bloc-cap">' + ico('actua') + '<h2>Què s\'hi fa</h2></div><p class="m">Contractes públics ambientals ' + esc(deMuni(m.n)) + ' dels últims dos anys.</p>' +
+    (cur ? '<div class="bloc curiositat-b"><div class="bloc-cap">' + ico('info') + '<h2>Sabies que…?</h2></div><p>' + esc(cur) + '</p></div>' : '') + '</div>' +
+    '<h2 class="seccio">' + ico('diari') + 'Què se\'n diu i què s\'hi fa</h2><div class="dues dues-n">' + blocNoticiesAvui(E.muni) +
+    '<a class="bloc" href="#/actua"><div class="bloc-cap">' + ico('actua') + '<h2>Contractes públics</h2></div><p class="m">Accions ambientals contractades ' + esc(deMuni(m.n)) + ' els últims dos anys.</p>' +
     '<div class="xifres"><div><b data-compte="' + accions.length + '">0</b><span>' + pl(accions.length, 'acció en marxa', 'accions en marxa') + '</span></div></div>' +
     (accions.length ? '<p class="ultima">Última: ' + esc(accions[0].titol.slice(0, 90)) + (accions[0].titol.length > 90 ? '…' : '') + '</p>' : '<p class="ultima">No hem trobat cap contracte ambiental en dos anys. Mira què en diu la premsa.</p>') +
     '<span class="tanell-mes">Veure-ho ' + ico('fletxa') + '</span></a></div>' +
-    '<p class="peu-pg">Els anells són una lectura orientativa d\'Aura feta amb dades oficials. <a href="#/info">Com es calculen</a>.</p></section>';
+    '<p class="peu-pg">Els anells són una lectura orientativa d\'Alè feta amb dades oficials. <a href="#/info">Com es calculen</a>.</p></section>';
 }
 function postAvui() { const b = $('#heroMapa'); if (b) b.addEventListener('click', obrirFull); }
 

@@ -4,7 +4,7 @@ const COLOR_BASE = () => fosc() ? { zero: '#383838', vora: '#121314', tinta: '#e
 const DIV = () => fosc() ? ['#519ced', '#1f4f86', '#383838', '#8a3535', '#eb6263'] : ['#257de0', '#84b9f3', '#ecece8', '#f4a4a4', '#ec4647'];
 const SAC = [[1, 1, '1'], [2, 3, '2–3'], [4, 6, '4–6'], [7, 1e9, '7+']];
 const MODES = {
-  aura: { nom: 'Com està l\'entorn (Aura)', cls: () => [[ESTAT.be[1], 'Bé'], [ESTAT.atencio[1], 'Atenció'], [ESTAT.alerta[1], 'Alerta']],
+  aura: { nom: 'Com està l\'entorn (Alè)', cls: () => [[ESTAT.be[1], 'Bé'], [ESTAT.atencio[1], 'Atenció'], [ESTAT.alerta[1], 'Alerta']],
     color: k => ESTAT[titularDia(k).estat][1], tip: k => titularDia(k).text },
   aire: { nom: 'Aire ara', cls: () => ICA.slice(1).map(([n, c]) => [c, n]),
     color: k => { const a = (E.ind[k] || {}).aire; return a ? ICA[a.cat][1] : COLOR_BASE().zero; }, tip: k => { const a = (E.ind[k] || {}).aire; return a ? 'Aire ' + ICA[a.cat][0].toLowerCase() + ' (' + nomEst(a.est.nome) + ')' : 'Sense dades'; } },
@@ -35,7 +35,7 @@ function estilMuni(f) {
 }
 function avisMapa(t) { $('#avisMapaTxt').textContent = t; $('#avisMapa').hidden = !t; }
 function iniciarMapa() {
-  if (mapa || !window.L) { if (!window.L) $('#map').innerHTML = '<p class="buit" style="padding:20px">El mapa necessita internet per carregar la biblioteca Leaflet. La resta d\'Aura funciona igual.</p>'; return; }
+  if (mapa || !window.L) { if (!window.L) $('#map').innerHTML = '<p class="buit" style="padding:20px">El mapa necessita internet per carregar la biblioteca Leaflet. La resta d\'Alè funciona igual.</p>'; return; }
   mapa = L.map('map', { minZoom: 8, zoomControl: true });
   mapa.fitBounds([[BB[1], BB[0]], [BB[3], BB[2]]], { padding: [10, 10] });
   const I = 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/', att = '© <a href="https://www.icgc.cat" target="_blank" rel="noopener">ICGC</a>';
@@ -129,7 +129,7 @@ function targetaContracte(c, curt) {
 }
 function targetaNoticia(n, compacta) {
   return '<a class="fitxa-c not' + (compacta ? ' comp' : '') + '" href="' + esc(urlSegura(n.u)) + '" target="_blank" rel="noopener">' +
-    '<div class="m"><span class="tag">' + esc(TEMES_NOT[n.tema] || n.tema) + '</span>' + (n.auto ? '' : '<span class="tag sel">Resum d\'Aura</span>') + ' ' + esc(n.fonte) + ' · ' + esc(fmtData(n.d)) + ' · ' + esc(n.lloc) + '</div>' +
+    '<div class="m"><span class="tag">' + esc(TEMES_NOT[n.tema] || n.tema) + '</span>' + (n.auto ? '' : '<span class="tag sel">Resum d\'Alè</span>') + ' ' + esc(n.fonte) + ' · ' + esc(fmtData(n.d)) + ' · ' + esc(n.lloc) + '</div>' +
     '<div class="t n">' + esc(n.r) + '</div><div class="acc">Llegeix-la a ' + esc(n.fonte) + ' ↗</div></a>';
 }
 function blocSenseAccio(m) {
@@ -268,7 +268,7 @@ function pgInfo() {
     ['Límits i mapa de fons', 'Institut Cartogràfic i Geològic', 'https://www.icgc.cat', E.fons === 'ok' ? '<span class="ok-txt">● carregat</span>' : E.fons === 'fallat' ? 'el mapa de fons no carrega aquí' : 'es carrega en obrir el mapa'],
     ['Notícies', 'Selecció feta a mà', '', E.noticies.length + ' notícies, ' + esc(fmtData(SNAP.noticiasData || SNAP.gerado))]
   ];
-  return '<section class="pg"><p class="eyebrow">' + ico('info') + 'Info</p><h1>Què és Aura</h1><p class="sub">Un anell per a l\'entorn on vius: reuneix dades oficials obertes d\'aire, aigua, calor i foc dels 50 municipis del Baix Camp i el Tarragonès i les explica comparades amb el que és normal. També mostra el vent, d\'on ve l\'aire i la previsió per al camp. És un prototip que creix a poc a poc.</p>' +
+  return '<section class="pg"><p class="eyebrow">' + ico('info') + 'Info</p><h1>Què és Alè</h1><p class="sub">Un anell per a l\'entorn on vius: reuneix dades oficials obertes d\'aire, aigua, calor i foc dels 50 municipis del Baix Camp i el Tarragonès i les explica comparades amb el que és normal. També mostra el vent, d\'on ve l\'aire i la previsió per al camp. És un prototip que creix a poc a poc.</p>' +
     '<div class="bloc"><h2>Com es calculen els anells</h2><ul class="com-llista">' +
     '<li>' + ico('aire') + '<div><b>Aire</b>: la categoria oficial de l\'índex de qualitat de l\'aire a l\'estació més propera (Bona = 100, Raonablement bona = 85, Regular = 65, Desfavorable = 40, Molt desfavorable = 20, Extremadament desfavorable = 5).</div></li>' +
     '<li>' + ico('aigua') + '<div><b>Aigua</b>: sequera de l\'ACA (40%), embassaments respecte a la seva mitjana per a aquest dia (30%) i pluja de 30 dies respecte al normal (30%).</div></li>' +
@@ -276,9 +276,9 @@ function pgInfo() {
     '<li>' + ico('foc') + '<div><b>Foc</b>: focus de calor dels satèl·lits a menys de 25 km (7 dies) o de 10 km (48 hores), sense comptar les torxes industrials.</div></li>' +
     '<li>' + ico('vent') + '<div><b>Vent</b> (no és un anell): l\'estació del Meteocat més propera amb anemòmetre. Diu que l\'aire ve d\'un polígon petroquímic quan el vent bufa en la seva direcció (±30° a menys de 12 km, ±22,5° més lluny), a menys de 25 km i a més de 3 km/h.</div></li>' +
     '<li>' + ico('camp') + '<div><b>Camp</b> (no és un anell): previsió d\'Open-Meteo; finestres per tractar amb vent de 2 a 11 km/h, ratxes de menys de 25, sense pluja, entre 4 i 25 °C i humitat del 40% o més; balanç d\'aigua amb la pluja i l\'evapotranspiració del Meteocat.</div></li></ul>' +
-    '<p class="m">75 o més = Bé · de 50 a 74 = Atenció · menys de 50 = Alerta. És una lectura orientativa d\'Aura, no un índex oficial.</p></div>' +
+    '<p class="m">75 o més = Bé · de 50 a 74 = Atenció · menys de 50 = Alerta. És una lectura orientativa d\'Alè, no un índex oficial.</p></div>' +
     '<div class="bloc"><h2>D\'on surten les dades</h2><div class="taula"><table><thead><tr><th>Dada</th><th>Font</th><th>Estat ara</th></tr></thead><tbody>' + F.map(([d, f, u, e]) => '<tr><td>' + esc(d) + '</td><td>' + (u ? enllac(u, esc(f)) : esc(f)) + '</td><td>' + e + '</td></tr>').join('') + '</tbody></table></div>' +
-    '<p><button class="btn" id="actualitza">Actualitza ara</button> <a class="btn" href="#/legal">Qui som, condicions i privacitat</a></p><p class="m">Publicada a internet o oberta com a fitxer, Aura consulta en directe el temps, el vent, la previsió, l\'aigua i els contractes; la resta (qualitat de l\'aire en temps real, satèl·lits i pol·len) ve de la còpia, que el servidor renova cada hora. Dins de Claude només mostra la còpia guardada.</p></div>' +
+    '<p><button class="btn" id="actualitza">Actualitza ara</button> <a class="btn" href="#/legal">Qui som, condicions i privacitat</a></p><p class="m">Publicada a internet o oberta com a fitxer, Alè consulta en directe el temps, el vent, la previsió, l\'aigua i els contractes; la resta (qualitat de l\'aire en temps real, satèl·lits i pol·len) ve de la còpia, que el servidor renova cada hora. Dins de Claude només mostra la còpia guardada.</p></div>' +
     '<div class="bloc"><h2>El que encara no sabem</h2><ul class="llista"><li>La qualitat de l\'aigua de l\'aixeta i la química dels rius no són dades obertes per municipi.</li><li>Els sòls contaminats no són públics: cal demanar-los a l\'Agència de Residus.</li><li>L\'estat de sequera no s\'actualitza a les dades obertes des del maig del 2025.</li><li>Els satèl·lits no veuen focs petits ni sota núvols.</li></ul></div></section>';
 }
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
@@ -293,7 +293,7 @@ function renderitzar(mateixa) {
   if (r === 'actua' && E.sub === 'noticies') E.sub = 'accions';
   pintarNav(); pintarEstat();
   const pm = $('#pg-mapa'), app = $('#app');
-  if (r === 'mapa') { app.hidden = true; mostrarMapa(); rutaAnterior = r; document.title = 'Mapa · Aura'; return; }
+  if (r === 'mapa') { app.hidden = true; mostrarMapa(); rutaAnterior = r; document.title = 'Mapa · Alè'; return; }
   pm.hidden = true; app.hidden = false;
   const [pg, post] = PAGINES[r] || PAGINES.inici;
   app.innerHTML = pg();
@@ -302,8 +302,8 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
-  document.title = r === 'inici' ? tit : tit + ' · Aura';
+  const m = perK.get(E.muni), tit = { inici: 'Alè · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  document.title = r === 'inici' ? tit : tit + ' · Alè';
 }
 
 // ================================================================== Inici
