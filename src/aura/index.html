@@ -178,6 +178,15 @@ details>summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;alig
 .sugg.inicials button{min-height:32px;padding:4px 12px 4px 9px;font-size:13.5px;font-weight:600}
 .sugg.inicials button small{display:none}
 .sugg.inicials .ico{width:14px;height:14px}
+.sugg button.actual{border-color:var(--tinta)}
+.sugg button.actual .ico{color:var(--c-aire)}
+.usos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:-8px auto 22px}
+.usos a{display:inline-flex;align-items:center;gap:6px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px}
+.usos a:hover{text-decoration:underline;text-underline-offset:3px}
+.usos .ico{width:18px;height:18px;color:var(--c-aire)}
+.usos a:nth-child(2) .ico{color:var(--c-temps)}
+.usos a:nth-child(3) .ico{color:var(--c-camp)}
+.usos a:nth-child(4) .ico{color:var(--c-aigua)}
 @media(max-width:420px){.sugg.inicials .ico{display:none}.sugg.inicials button{padding:4px 11px}}
 .passos{list-style:none;padding:0;margin:30px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
 .passos li{background:var(--sup);border:1px solid var(--linia);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--ombra)}

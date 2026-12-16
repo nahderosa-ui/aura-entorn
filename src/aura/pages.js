@@ -84,7 +84,7 @@ function cercadorHTML(id, autofocus) {
 }
 function lligarCercador(id, enTriar, inicials, senseInici) {
   const inp = $('#' + id), box = $('#' + id + '-s');
-  const pinta = () => { const ll = inp.value ? llistaMunis(inp.value, 8) : (inicials || []); box.classList.toggle('inicials', !inp.value); box.innerHTML = ll.map(m => '<button type="button" role="option" data-k="' + m.k + '">' + ico('pin') + esc(m.n) + '<small>' + esc(m.com ? m.com + ' · ' + nomProv(m.p) : nomProv(m.p)) + '</small></button>').join('') || (inp.value ? '<p class="buit">Cap municipi amb aquest nom.</p>' : ''); box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => enTriar(b.dataset.k))); };
+  const pinta = () => { const ll = inp.value ? llistaMunis(inp.value, 8) : (inicials || []); box.classList.toggle('inicials', !inp.value); box.innerHTML = ll.map(m => '<button type="button" role="option" data-k="' + m.k + '"' + (!inp.value && m.k === E.muni ? ' class="actual" title="El teu municipi"' : '') + '>' + ico('pin') + esc(m.n) + '<small>' + esc(m.com ? m.com + ' · ' + nomProv(m.p) : nomProv(m.p)) + '</small></button>').join('') || (inp.value ? '<p class="buit">Cap municipi amb aquest nom.</p>' : ''); box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => enTriar(b.dataset.k))); };
   inp.addEventListener('input', pinta);
   inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const p = box.querySelector('button'); if (p) { ev.preventDefault(); p.click(); } } });
   if (!senseInici) pinta();
@@ -107,6 +107,8 @@ function triarMuni(k, desti) {
   carregarProv(provDe(k)).then(() => { if (E.muni !== k) return; renderitzar(true); if (canvi || !E.prev.viu[k]) carregarEnDirecte(); });
 }
 // Suggeriments inicials: els municipis més poblats (o els de la mateixa província del municipi triat)
+// A l'inici: el municipi actual primer i, després, els més poblats de la seva província
+const INICIALS = () => { const c = perK.get(E.muni); return (c ? [c] : []).concat(GRANS(5).filter(m => !c || m.k !== c.k)).slice(0, 4); };
 const GRANS = (n = 8) => { const p = provDe(E.muni); return MUNIS.filter(m => !p || m.p === p).sort((a, b) => b.pop - a.pop).slice(0, n); };
 function obrirFull() {
   const f = $('#full');
@@ -123,6 +125,8 @@ function tancarFull() { const f = $('#full'); f.hidden = true; f.innerHTML = '';
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#full').hidden) tancarFull(); });
 
 // ================================================================== Pàgina: Benvinguda
+// Per a què serveix: el que pots decidir amb Aura
+const USOS = [['aire', 'aire', 'Cuidar la salut'], ['temps', 'sol', 'Fer plans a l\'aire lliure'], ['camp', 'camp', 'Treballar el camp'], ['temps', 'ona', 'Sortir a navegar']];
 // Com està ara la província del municipi triat (mediana dels seus municipis); sense municipi, tot Espanya
 function resumArea() {
   const p = provDe(E.muni), ms = MUNIS.filter(m => !p || m.p === p);
@@ -139,15 +143,21 @@ function pgInici() {
     '<div class="benv-aura" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><span class="nucli"></span></div>' +
     '<p class="eyebrow">Tots els municipis d\'Espanya · dades oficials obertes</p>' +
     '<h1>Com està l\'entorn on vius?</h1>' +
-    '<p class="sub">L\'aire, l\'aigua, la calor i el foc del teu municipi, comparats amb el que és normal. També el temps, el vent i el camp.</p>' +
-    '<div class="benv-tria">' + (m ? '<a class="btn primari gran" href="#/avui">' + ico('pin') + 'Mira com està ' + esc(m.n) + '</a><p class="m">o tria un altre municipi:</p>' : '') + cercadorHTML('cercaInici') +
+    '<p class="sub">L\'aire, l\'aigua, la calor i el foc del teu municipi, traduïts en el que pots fer avui:</p>' +
+    '<p class="usos">' + USOS.map(([r, ic, t]) => '<a href="#/' + r + '" data-r="' + r + '">' + ico(ic) + t + '</a>').join('') + '</p>' +
+    '<div class="benv-tria">' + cercadorHTML('cercaInici') +
     ('geolocation' in navigator ? '<button class="btn" id="geoInici">' + ico('loc') + 'Fes servir la meva ubicació</button>' : '') + '<p class="m" id="geoIniciMsg" role="status"></p></div>' +
     (A ? '<div class="zona-ara"><p class="eyebrow">Ara mateix ' + (m ? 'a la província de ' + esc(nomProv(m.p)) : 'a Espanya') + '</p><div class="za">' + A.map(([ic, v, t]) => '<div style="--c:' + (COLORS_ANELL[ic] || 'var(--noticia)') + '">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>' : '') +
     '<p class="peu">' + nf(MUNIS.length) + ' municipis · Ministeri, NASA, Copernicus, Open-Meteo, IGN i INE; a Catalunya, també Meteocat, ACA, Generalitat i premsa local · Prototip · <a href="#/legal">Qui som i avís legal</a></p></section>';
 }
 function postInici() {
   const desti = () => E.desti || 'avui';
-  lligarCercador('cercaInici', k => triarMuni(k, desti()), GRANS(4));
+  lligarCercador('cercaInici', k => triarMuni(k, desti()), INICIALS());
+  document.querySelectorAll('.usos a').forEach(a => a.addEventListener('click', ev => {
+    if (E.muni) return;
+    ev.preventDefault(); E.desti = a.dataset.r;
+    const i = $('#cercaInici'); i.focus(); $('#geoIniciMsg').textContent = 'Primer, tria el teu municipi.';
+  }));
   if ($('#geoInici')) $('#geoInici').addEventListener('click', () => geolocalitzar($('#geoIniciMsg'), k => triarMuni(k, desti())));
 }
 
