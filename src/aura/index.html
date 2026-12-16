@@ -174,6 +174,11 @@ details>summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;alig
 .sugg button small{color:var(--t2);font-weight:500;font-size:12px}
 .sugg .ico{width:16px;height:16px;color:var(--t2)}
 .sugg .buit{color:var(--t2);font-size:14px}
+.sugg.inicials{gap:6px}
+.sugg.inicials button{min-height:32px;padding:4px 12px 4px 9px;font-size:13.5px;font-weight:600}
+.sugg.inicials button small{display:none}
+.sugg.inicials .ico{width:14px;height:14px}
+@media(max-width:420px){.sugg.inicials .ico{display:none}.sugg.inicials button{padding:4px 11px}}
 .passos{list-style:none;padding:0;margin:30px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
 .passos li{background:var(--sup);border:1px solid var(--linia);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--ombra)}
 .passos .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:var(--fons);font:700 14px var(--arr);margin-bottom:6px}
@@ -385,7 +390,7 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .fv-m b{font-size:11px;font-weight:700;color:var(--tinta);text-shadow:0 0 3px var(--sup),0 0 3px var(--sup)}
 .fv-m .calma{width:12px;height:12px;border-radius:50%;border:3px solid var(--c-vent)}
 
-/* Benvinguda: zona ara, funcions i passos */
+/* Benvinguda: zona ara */
 .zona-ara{margin:26px auto 4px;max-width:900px}
 .zona-ara .eyebrow{justify-content:center;margin-bottom:10px}
 .za{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -394,18 +399,6 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .za b{font:700 22px/1.2 var(--arr);margin-top:2px}
 .za span{font-size:12.5px;color:var(--t2);line-height:1.3}
 @media(max-width:760px){.za{grid-template-columns:repeat(2,1fr)}.za div:last-child{grid-column:span 2}}
-.benv-h2{font-size:22px;margin:34px 0 12px}
-.funcions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
-@media(max-width:860px){.funcions{grid-template-columns:repeat(2,1fr)}}
-.funcio{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--sup);border:1px solid var(--linia);border-radius:16px;padding:14px;box-shadow:var(--ombra);position:relative;overflow:hidden;transition:transform .18s,border-color .18s}
-.funcio::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
-.funcio:hover{transform:translateY(-2px);border-color:var(--eix)}
-.funcio .ico{color:var(--c);width:24px;height:24px}
-.funcio b{font:700 16px/1.2 var(--arr);margin-top:4px}
-.funcio span{font-size:13.5px;color:var(--t2);line-height:1.35}
-.passos-l{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--t2);margin:22px 0 0}
-.passos-l span{display:inline-flex;align-items:center;gap:7px}
-.passos-l b{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--tinta);color:var(--fons);font:700 12px var(--arr)}
 .benv-tria .btn.primari{align-self:center}
 /* Més (mòbil) */
 .mes-ll{display:flex;flex-direction:column;gap:8px}
@@ -486,7 +479,6 @@ h2.seccio .ico{width:17px;height:17px}
 .dues-n .nots3{grid-template-columns:1fr}
 .dues>.bloc{margin:0}
 .dues{margin:0 0 6px;align-items:start}
-.nom-sig{font-size:14px;color:var(--t2);font-style:italic;margin:-10px auto 22px}
 
 /* Llistes */
 .segment{display:inline-flex;background:var(--suau);border-radius:99px;padding:4px;gap:2px;margin:6px 0 12px;flex-wrap:wrap}

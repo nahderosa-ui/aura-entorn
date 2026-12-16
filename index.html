@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sn6bTMhPSZYa4w4ZyFx8EqnRmI7HYMRUqED5WhaLyr4=' 'sha256-g4i+RNgwLh8lgEEz2tL3xnk8mBRsjm67tWcaYZUpE+I=' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data: https://www.ign.es https://cdn.jsdelivr.net; connect-src 'self' https://analisi.transparenciacatalunya.cat https://api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sn6bTMhPSZYa4w4ZyFx8EqnRmI7HYMRUqED5WhaLyr4=' 'sha256-iL4cAGo7y4bTZoJ/O9/dvxE/evExY+7H6sfPYkoRHYs=' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data: https://www.ign.es https://cdn.jsdelivr.net; connect-src 'self' https://analisi.transparenciacatalunya.cat https://api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Aura · Com està l'entorn on vius?</title>
 <meta name="description" content="Aura: com estan avui l'aire, l'aigua, la calor, el foc i el vent del teu municipi, a tot Espanya, i la previsió per al camp, amb dades oficials obertes.">
@@ -174,6 +174,11 @@ details>summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;alig
 .sugg button small{color:var(--t2);font-weight:500;font-size:12px}
 .sugg .ico{width:16px;height:16px;color:var(--t2)}
 .sugg .buit{color:var(--t2);font-size:14px}
+.sugg.inicials{gap:6px}
+.sugg.inicials button{min-height:32px;padding:4px 12px 4px 9px;font-size:13.5px;font-weight:600}
+.sugg.inicials button small{display:none}
+.sugg.inicials .ico{width:14px;height:14px}
+@media(max-width:420px){.sugg.inicials .ico{display:none}.sugg.inicials button{padding:4px 11px}}
 .passos{list-style:none;padding:0;margin:30px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
 .passos li{background:var(--sup);border:1px solid var(--linia);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--ombra)}
 .passos .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:var(--fons);font:700 14px var(--arr);margin-bottom:6px}
@@ -385,7 +390,7 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .fv-m b{font-size:11px;font-weight:700;color:var(--tinta);text-shadow:0 0 3px var(--sup),0 0 3px var(--sup)}
 .fv-m .calma{width:12px;height:12px;border-radius:50%;border:3px solid var(--c-vent)}
 
-/* Benvinguda: zona ara, funcions i passos */
+/* Benvinguda: zona ara */
 .zona-ara{margin:26px auto 4px;max-width:900px}
 .zona-ara .eyebrow{justify-content:center;margin-bottom:10px}
 .za{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -394,18 +399,6 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .za b{font:700 22px/1.2 var(--arr);margin-top:2px}
 .za span{font-size:12.5px;color:var(--t2);line-height:1.3}
 @media(max-width:760px){.za{grid-template-columns:repeat(2,1fr)}.za div:last-child{grid-column:span 2}}
-.benv-h2{font-size:22px;margin:34px 0 12px}
-.funcions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
-@media(max-width:860px){.funcions{grid-template-columns:repeat(2,1fr)}}
-.funcio{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--sup);border:1px solid var(--linia);border-radius:16px;padding:14px;box-shadow:var(--ombra);position:relative;overflow:hidden;transition:transform .18s,border-color .18s}
-.funcio::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
-.funcio:hover{transform:translateY(-2px);border-color:var(--eix)}
-.funcio .ico{color:var(--c);width:24px;height:24px}
-.funcio b{font:700 16px/1.2 var(--arr);margin-top:4px}
-.funcio span{font-size:13.5px;color:var(--t2);line-height:1.35}
-.passos-l{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--t2);margin:22px 0 0}
-.passos-l span{display:inline-flex;align-items:center;gap:7px}
-.passos-l b{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--tinta);color:var(--fons);font:700 12px var(--arr)}
 .benv-tria .btn.primari{align-self:center}
 /* Més (mòbil) */
 .mes-ll{display:flex;flex-direction:column;gap:8px}
@@ -486,7 +479,6 @@ h2.seccio .ico{width:17px;height:17px}
 .dues-n .nots3{grid-template-columns:1fr}
 .dues>.bloc{margin:0}
 .dues{margin:0 0 6px;align-items:start}
-.nom-sig{font-size:14px;color:var(--t2);font-style:italic;margin:-10px auto 22px}
 
 /* Llistes */
 .segment{display:inline-flex;background:var(--suau);border-radius:99px;padding:4px;gap:2px;margin:6px 0 12px;flex-wrap:wrap}
@@ -1518,7 +1510,7 @@ function cercadorHTML(id, autofocus) {
 }
 function lligarCercador(id, enTriar, inicials, senseInici) {
   const inp = $('#' + id), box = $('#' + id + '-s');
-  const pinta = () => { const ll = inp.value ? llistaMunis(inp.value, 8) : (inicials || []); box.innerHTML = ll.map(m => '<button type="button" role="option" data-k="' + m.k + '">' + ico('pin') + esc(m.n) + '<small>' + esc(m.com ? m.com + ' · ' + nomProv(m.p) : nomProv(m.p)) + '</small></button>').join('') || (inp.value ? '<p class="buit">Cap municipi amb aquest nom.</p>' : ''); box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => enTriar(b.dataset.k))); };
+  const pinta = () => { const ll = inp.value ? llistaMunis(inp.value, 8) : (inicials || []); box.classList.toggle('inicials', !inp.value); box.innerHTML = ll.map(m => '<button type="button" role="option" data-k="' + m.k + '">' + ico('pin') + esc(m.n) + '<small>' + esc(m.com ? m.com + ' · ' + nomProv(m.p) : nomProv(m.p)) + '</small></button>').join('') || (inp.value ? '<p class="buit">Cap municipi amb aquest nom.</p>' : ''); box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => enTriar(b.dataset.k))); };
   inp.addEventListener('input', pinta);
   inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const p = box.querySelector('button'); if (p) { ev.preventDefault(); p.click(); } } });
   if (!senseInici) pinta();
@@ -1541,7 +1533,7 @@ function triarMuni(k, desti) {
   carregarProv(provDe(k)).then(() => { if (E.muni !== k) return; renderitzar(true); if (canvi || !E.prev.viu[k]) carregarEnDirecte(); });
 }
 // Suggeriments inicials: els municipis més poblats (o els de la mateixa província del municipi triat)
-const GRANS = () => { const p = provDe(E.muni); return MUNIS.filter(m => !p || m.p === p).sort((a, b) => b.pop - a.pop).slice(0, 8); };
+const GRANS = (n = 8) => { const p = provDe(E.muni); return MUNIS.filter(m => !p || m.p === p).sort((a, b) => b.pop - a.pop).slice(0, n); };
 function obrirFull() {
   const f = $('#full');
   f.innerHTML = '<div class="full-caixa" role="dialog" aria-modal="true" aria-labelledby="fullT"><div class="full-cap"><h2 id="fullT">On vius?</h2><button class="x" id="fullX" aria-label="Tanca">×</button></div>' +
@@ -1557,16 +1549,6 @@ function tancarFull() { const f = $('#full'); f.hidden = true; f.innerHTML = '';
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#full').hidden) tancarFull(); });
 
 // ================================================================== Pàgina: Benvinguda
-const FUNCIONS = [
-  ['avui', 'avui', 'Avui', 'Quatre anells: aire, aigua, calor i foc, comparats amb el que és normal.', 'var(--c-aire)'],
-  ['temps', 'sol', 'El temps', 'Previsió de 7 dies, hora a hora, i l\'índex UV.', 'var(--c-temps)'],
-  ['vent', 'vent', 'El vent', 'D\'on bufa ara, amb quina força i les properes 72 hores.', 'var(--c-vent)'],
-  ['camp', 'camp', 'Al camp', 'Gelades, quan es pot tractar, reg i hores de fred.', 'var(--c-camp)'],
-  ['mapa', 'mapa', 'Mapa', 'Tots els municipis d\'Espanya pintats per aire, aigua, calor, foc o gelades.', 'var(--c-aigua)'],
-  ['noticies', 'diari', 'Notícies', 'El que diu la premsa local sobre l\'entorn, recollit cada hora (Catalunya).', 'var(--noticia)'],
-  ['actua', 'actua', 'Qui hi actua', 'Contractes públics ambientals i qui és responsable de cada cosa (Catalunya).', 'var(--c-calor)'],
-  ['reporta', 'reporta', 'Reporta', 'Anota un problema que vegis i deixa-hi les fonts.', 'var(--c-foc)']];
-const CAL_MUNI = ['avui', 'temps', 'vent', 'camp'];
 // Com està ara la província del municipi triat (mediana dels seus municipis); sense municipi, tot Espanya
 function resumArea() {
   const p = provDe(E.muni), ms = MUNIS.filter(m => !p || m.p === p);
@@ -1583,23 +1565,16 @@ function pgInici() {
     '<div class="benv-aura" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><span class="nucli"></span></div>' +
     '<p class="eyebrow">Tots els municipis d\'Espanya · dades oficials obertes</p>' +
     '<h1>Com està l\'entorn on vius?</h1>' +
-    '<p class="sub">Aura reuneix en una pantalla les dades oficials sobre l\'aire que respires, l\'aigua, la calor, el foc i el vent del teu municipi. Et diu en deu segons si tot va bé, ho compara amb el que és normal i t\'explica qui s\'hi ocupa.</p><p class="nom-sig">L\'aura és el que t\'envolta: l\'aire, l\'aigua, la calor i el foc del lloc on vius.</p>' +
+    '<p class="sub">L\'aire, l\'aigua, la calor i el foc del teu municipi, comparats amb el que és normal. També el temps, el vent i el camp.</p>' +
     '<div class="benv-tria">' + (m ? '<a class="btn primari gran" href="#/avui">' + ico('pin') + 'Mira com està ' + esc(m.n) + '</a><p class="m">o tria un altre municipi:</p>' : '') + cercadorHTML('cercaInici') +
     ('geolocation' in navigator ? '<button class="btn" id="geoInici">' + ico('loc') + 'Fes servir la meva ubicació</button>' : '') + '<p class="m" id="geoIniciMsg" role="status"></p></div>' +
     (A ? '<div class="zona-ara"><p class="eyebrow">Ara mateix ' + (m ? 'a la província de ' + esc(nomProv(m.p)) : 'a Espanya') + '</p><div class="za">' + A.map(([ic, v, t]) => '<div style="--c:' + (COLORS_ANELL[ic] || 'var(--noticia)') + '">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>' : '') +
-    '<h2 class="benv-h2">Què hi trobaràs</h2><div class="funcions">' + FUNCIONS.map(([r, ic, t, d, c]) => '<button type="button" class="funcio" data-r="' + r + '" style="--c:' + c + '">' + ico(ic) + '<b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div>' +
-    '<p class="passos-l"><span><b>1</b>Mira com està avui</span><span><b>2</b>Compara-ho amb el normal</span><span><b>3</b>Mira qui en té cura i reporta</span></p>' +
     '<p class="peu">' + nf(MUNIS.length) + ' municipis · Ministeri, NASA, Copernicus, Open-Meteo, IGN i INE; a Catalunya, també Meteocat, ACA, Generalitat i premsa local · Prototip · <a href="#/legal">Qui som i avís legal</a></p></section>';
 }
 function postInici() {
   const desti = () => E.desti || 'avui';
-  lligarCercador('cercaInici', k => triarMuni(k, desti()), GRANS());
+  lligarCercador('cercaInici', k => triarMuni(k, desti()), GRANS(4));
   if ($('#geoInici')) $('#geoInici').addEventListener('click', () => geolocalitzar($('#geoIniciMsg'), k => triarMuni(k, desti())));
-  document.querySelectorAll('.funcio').forEach(b => b.addEventListener('click', () => {
-    const r = b.dataset.r;
-    if (CAL_MUNI.includes(r) && !E.muni) { E.desti = r; const i = $('#cercaInici'); i.scrollIntoView({ block: 'center', behavior: movimentReduit() ? 'auto' : 'smooth' }); i.focus({ preventScroll: true }); $('#geoIniciMsg').textContent = 'Primer, tria el teu municipi.'; return; }
-    gravarLS(CLAU_VIST, '1'); anar(r);
-  }));
 }
 
 // ================================================================== Pàgina: Avui
