@@ -7,14 +7,21 @@ import xml.etree.ElementTree as ET
 R = pathlib.Path(sys.argv[1]).resolve()
 OUT = R / 'data/noticies_auto.json'
 AGORA = dt.datetime.now(dt.timezone.utc)
-# (nom, url, local): les locals poden donar notícies de tota l'àrea; les generals han d'esmentar un municipi
+# (nom, url, província): les fonts locals (amb província) poden donar notícies de la seva demarcació sense municipi;
+# les generals (sense província) han d'esmentar un municipi de Catalunya
 FONTS = [
-    ('Diari de Tarragona', 'https://www.diaridetarragona.com/rss', True),
-    ('Tarragona Digital', 'https://www.tarragonadigital.com/rss', True),
-    ('La Vanguardia', 'https://www.lavanguardia.com/rss/local/tarragona.xml', True),
-    ('Canal Reus', 'https://www.canalreus.cat/feed/', True),
-    ('Ara', 'https://www.ara.cat/rss/', False),
-    ('NacióDigital', 'https://www.naciodigital.cat/rss', False),
+    ('Diari de Tarragona', 'https://www.diaridetarragona.com/rss', '43'),
+    ('Tarragona Digital', 'https://www.tarragonadigital.com/rss', '43'),
+    ('La Vanguardia', 'https://www.lavanguardia.com/rss/local/tarragona.xml', '43'),
+    ('Canal Reus', 'https://www.canalreus.cat/feed/', '43'),
+    ('Ebredigital', 'https://www.ebredigital.cat/rss', '43'),
+    ('La Vanguardia', 'https://www.lavanguardia.com/rss/local/barcelona.xml', '08'),
+    ('La Vanguardia', 'https://www.lavanguardia.com/rss/local/girona.xml', '17'),
+    ('La Vanguardia', 'https://www.lavanguardia.com/rss/local/lleida.xml', '25'),
+    ('La Manyana', 'https://www.lamanyana.cat/feed/', '25'),
+    ('Ara', 'https://www.ara.cat/rss/', ''),
+    ('NacióDigital', 'https://www.naciodigital.cat/rss', ''),
+    ('VilaWeb', 'https://www.vilaweb.cat/feed/', ''),
 ]
 # Titulars que no són ambientals encara que esmentin la indústria o un lloc (vagues, sinistres a casa, successos)
 NO_AMB = re.compile(r'\bvaga\b|huelga|conveni|sindicat|acomiad|despid|desnona|desahuci|robatori|\brobos?\b|detingut|detenid|habitatge|vivienda|monoxid')
@@ -36,18 +43,26 @@ TEMES = [
     ('territorio', r'medi ambient|medio ambiente|mediambiental|medioambiental|ambiental|ecologic|sostenib|renovable|fotovolt|parc solar|planta solar|plaques solars|placas solares|eolic|aerogenerador|biogas|espai natural|espacio natural|parc natural|parque natural|paratge|tala d arbres|tala de arboles|arbrat|arbolado|fauna|mosquit|mosquito|plaga|senglar|jabali|contaminacio acustica|contaminacion acustica|soroll'),
 ]
 TEMES = [(t, re.compile(p)) for t, p in TEMES]
-AREA = re.compile(r'camp de tarragona|demarcacio de tarragona|demarcacion de tarragona|provincia de tarragona|comarques de tarragona|comarcas de tarragona|baix camp|tarragones|costa daurada|costa dorada')
+AREA = re.compile(r'camp de tarragona|(demarcacio|demarcacion|provincia|comarques|comarcas|terres|tierras|regio|region|area metropolitana|area) de (barcelona|girona|lleida|tarragona)|costa daurada|costa dorada|costa brava|terres de l ebre|tierras del ebro|pirineu|pirineo|catalunya central')
 
-munis = json.load(open(R / 'data/munis_pts.json')); codes = json.load(open(R / 'data/codes.json'))
+munis = [m for m in json.load(open(R / 'data/es/munis.json')) if m['p'] in ('08', '17', '25', '43')]
+# Noms d'una sola paraula que també són paraules corrents o cognoms: no es fan servir per trobar el municipi
+AMBIGU = {'sort', 'salt', 'bot', 'cava', 'roses', 'torrent', 'garriga', 'ger', 'alp', 'les', 'pals', 'riner', 'rubi', 'tona', 'sora', 'gaia', 'batea', 'isona', 'martorell', 'ripoll', 'cabanes',
+          'bellcaire', 'gurb', 'vilada', 'lles', 'ivars', 'prats', 'begues', 'bossost', 'moia', 'calaf', 'seva', 'olius', 'pinos', 'alcover', 'flix', 'ulla', 'aiguafreda', 'serra', 'corbera', 'bellvei', 'arbeca', 'pont'}
 def patro_muni(n):
-    base = re.sub(r"^(l'|el |la |les |els )", '', n, flags=re.I)
+    base = norm(re.sub(r"^(l'|el |la |les |els )", '', n, flags=re.I))
     alt = {"Vandellòs i l'Hospitalet de l'Infant": r'vandellos|hospitalet de l infant', 'Mont-roig del Camp': r'mont-roig|montroig|miami platja', 'la Selva del Camp': r'selva del camp',
-           'les Borges del Camp': r'borges del camp', 'Castellvell del Camp': r'castellvell'}
-    return re.compile(r'\b(' + (alt.get(n) or re.escape(norm(base))) + r')\b')
-PM = [(m['n'], codes[m['n']], patro_muni(m['n'])) for m in munis]
+           'les Borges del Camp': r'borges del camp', 'Castellvell del Camp': r'castellvell del camp', "l'Hospitalet de Llobregat": r'hospitalet de llobregat|l hospitalet\b(?! de l infant)',
+           'el Prat de Llobregat': r'prat de llobregat', 'la Seu d\'Urgell': r'seu d urgell|la seu d urgell', 'Sant Cugat del Vallès': r'sant cugat',
+           'Siurana': r'(?<!riu )(?<!rio )(?<!del )(?<!el )siurana', 'Tordera': r'(?<!riu )(?<!rio )(?<!del )(?<!el )tordera'}
+    if n in alt: return re.compile(r'\b(' + alt[n] + r')\b')
+    if base in AMBIGU or len(base) < 4: return None
+    return re.compile(r'\b(' + re.escape(base) + r')\b')
+PM = [(m['n'], m['k'], p) for m in munis for p in [patro_muni(m['n'])] if p]
+PROV_DE = {m['k']: m['p'] for m in munis}
 
 def baixar(url):
-    r = subprocess.run(['curl', '-s', '-L', '-f', '--max-time', '40', '-A', 'Mozilla/5.0 (Ale; dades ambientals obertes)', url], capture_output=True)
+    r = subprocess.run(['curl', '-s', '-L', '-f', '--max-time', '40', '-A', 'Mozilla/5.0 (Aura; dades ambientals obertes)', url], capture_output=True)
     return r.stdout if r.returncode == 0 else b''
 
 def items(xml):
@@ -65,7 +80,8 @@ def items(xml):
     return out
 
 nous, errors = [], []
-for nom, url, local in FONTS:
+for nom, url, prov in FONTS:
+    local = bool(prov)
     xml = baixar(url)
     if not xml: errors.append(nom); continue
     for t, u, desc, cats, d in items(xml):
@@ -79,20 +95,23 @@ for nom, url, local in FONTS:
         mt = [(n, k) for n, k, p in PM if p.search(AREA.sub(' ', nt))]
         tria = (mt or mm)
         if not tria and not local: continue           # font general sense municipi de l'àrea
-        if not tria and not (AREA.search(nt + ' ' + nd) or nom in ('Tarragona Digital', 'Canal Reus')): continue
+        if not tria and not (AREA.search(nt + ' ' + nd) or nom in ('Tarragona Digital', 'Canal Reus', 'Ebredigital', 'La Manyana')): continue
         n, k = tria[0] if len(tria) == 1 or mt else ('', '')
-        nous.append({'d': d.astimezone(dt.timezone(dt.timedelta(hours=1))).date().isoformat(), 't': t[:220], 'fonte': nom, 'u': u, 'k': k, 'm': n, 'tema': tema, 'auto': 1})
+        nous.append({'d': d.astimezone(dt.timezone(dt.timedelta(hours=1))).date().isoformat(), 't': t[:220], 'fonte': nom, 'u': u, 'k': k, 'm': n, 'pr': PROV_DE.get(k) or prov, 'tema': tema, 'auto': 1})
 
 ant = []
 try: ant = json.load(open(OUT)).get('items', [])
 except Exception: pass
+for x in ant:                                   # còpies antigues amb codi de 6 dígits
+    if len(x.get('k') or '') == 6: x['k'] = x['k'][:5]
+    x.setdefault('pr', PROV_DE.get(x.get('k')) or '43')
 vist, tot = set(), []
 for x in sorted(nous + ant, key=lambda x: x['d'], reverse=True):
     clau = (x['u'], norm(x['t'])[:80])
     if x['u'] in vist or clau[1] in vist: continue
     vist.add(x['u']); vist.add(clau[1])
     if x['d'] >= (AGORA.date() - dt.timedelta(days=120)).isoformat(): tot.append(x)
-tot = tot[:120]
+tot = tot[:500]
 json.dump({'gerado': AGORA.isoformat(timespec='minutes'), 'items': tot, 'errors': errors}, open(OUT, 'w'), ensure_ascii=False, indent=0)
 print('notícies', len(nous), 'noves,', len(tot), 'en total; fonts que han fallat:', errors or 'cap')
 for x in tot[:12]: print(' ', x['d'], x['fonte'], '|', x['m'] or '(àrea)', '|', x['tema'], '|', x['t'][:90])

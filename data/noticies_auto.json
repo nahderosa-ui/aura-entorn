@@ -1,33 +1,69 @@
 {
-"gerado": "2026-12-15T12:04+00:00",
+"gerado": "2026-12-16T12:08+00:00",
 "items": [
+{
+"d": "2026-12-16",
+"t": "El canvi climàtic obliga a repensar la seguretat laboral",
+"fonte": "La Manyana",
+"u": "https://lamanyana.cat/el-canvi-climatic-obliga-a-repensar-la-seguretat-laboral/",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "Jueves 17 de diciembre: Lluvias generalizadas y viento fuerte por la tarde",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278382/jueves-17-diciembre-lluvias-generalizadas-viento-fuerte-tarde.html",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-15",
+"t": "Arròs ecològic, ecoturisme i conservació: els pilars d’un pla per fer virar el delta de l’Ebre cap a la bioeconomia (vídeo)",
+"fonte": "Ebredigital",
+"u": "https://ebredigital.cat/2026/12/15/arros-ecologic-ecoturisme-i-conservacio-els-pilars-dun-pla-per-fer-virar-el-delta-de-lebre-cap-a-la-bioeconomia/",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-15",
+"t": "L’Ametlla de Mar inicia el formigonat de camins municipals per prevenir els danys dels aiguats",
+"fonte": "Ebredigital",
+"u": "https://ebredigital.cat/2026/12/15/lametlla-de-mar-inicia-el-formigonat-de-camins-municipals-per-prevenir-els-danys-dels-aiguats/",
+"k": "43013",
+"m": "l'Ametlla de Mar",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
 {
 "d": "2026-12-15",
 "t": "Arranca en Tarragona la operación de Repsol para clausurar Casablanca: fin a una era del petróleo",
 "fonte": "Diari de Tarragona",
 "u": "https://www.diaridetarragona.com/economia/278239/arranca-en-tarragona-la-operacion-de-repsol-para-clausurar-casablanca-fin-a-una-era-del-petroleo.html",
-"k": "431482",
+"k": "43148",
 "m": "Tarragona",
 "tema": "industria",
-"auto": 1
-},
-{
-"d": "2026-12-15",
-"t": "Usuaris del Centre Social El Roser de Reus recuperen aliments del camp i de l’arbrat urbà",
-"fonte": "Diari de Tarragona",
-"u": "https://www.diaridetarragona.com/reus/278291/usuaris-centre-social-roser-reus-recuperen-aliments-camp-i-l-arbrat-urba.html",
-"k": "431233",
-"m": "Reus",
-"tema": "territorio",
-"auto": 1
+"auto": 1,
+"pr": "43"
 },
 {
 "d": "2026-12-14",
 "t": "Viñuales carrega contra Exolum pels terrenys a tocar del Francolí: «A Tarragona no la condicionarà cap empresa»",
 "fonte": "Tarragona Digital",
 "u": "https://tarragonadigital.com/societat/vinuales-carrega-exolum-terrenys-riu-francoli-tarragona-no-condicionara-cap-empresa.html",
-"k": "431482",
+"k": "43148",
 "m": "Tarragona",
+"pr": "43",
 "tema": "agua",
 "auto": 1
 },
@@ -38,6 +74,18 @@
 "u": "https://canalreus.cat/noticies/societat/medi-ambient/judici-siurana-reus/",
 "k": "",
 "m": "",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-14",
+"t": "La ACA mejora el cauce del río Tordera a su paso por cuatro municipios del Maresme y la Selva",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/maresme/20261214/11708022/aca-mejora-cauce-rio-tordera-paso-cuatro-municipios-maresme-selva.html",
+"k": "",
+"m": "",
+"pr": "17",
 "tema": "agua",
 "auto": 1
 },
@@ -46,8 +94,9 @@
 "t": "La tubería de hidrógeno de Enagás tendrá un circuito para conectar la química de Tarragona con Europa",
 "fonte": "Diari de Tarragona",
 "u": "https://www.diaridetarragona.com/economia/277960/tuberia-hidrogeno-enagas-tendra-circuito-conectar-quimica-tarragona-europa.html",
-"k": "431482",
+"k": "43148",
 "m": "Tarragona",
+"pr": "43",
 "tema": "industria",
 "auto": 1
 },
@@ -56,9 +105,54 @@
 "t": "El simulacre del PLASEQTA posa a prova per primera vegada els sensors químics del complex industrial de Tarragona",
 "fonte": "Tarragona Digital",
 "u": "https://tarragonadigital.com/societat/simulacre-plaseqta-prova-primera-vegada-sensors-quimics-complex-industrial-tarragona.html",
-"k": "431482",
+"k": "43148",
 "m": "Tarragona",
 "tema": "ar",
+"auto": 1,
+"pr": "43"
+},
+{
+"d": "2026-12-06",
+"t": "Precintados siete locales de restauración en Barcelona por plagas o fraudes eléctricos",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/barcelona/20261206/11702155/precintados-siete-locales-restauracion-barcelona-plagas-fraudes-electricos.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-04",
+"t": "Barcelona prueba un innovador pavimento hecho con madera de pino y huesos de oliva para reducir las emisiones de carbono",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/barcelona/20261204/11700762/barcelona-prueba-innovador-pavimento-hecho-madera-pino-huesos-oliva-reducir-emisiones-carbono.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "ar",
+"auto": 1
+},
+{
+"d": "2026-12-03",
+"t": "El Pirineo reclama sistema de transporte más sostenible, accesible y territorialmente equilibrado",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/lleida/20261203/11700005/pirineo-reclama-sistema-transporte-mas-sostenible-accesible-territorialmente-equilibrado.html",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-01",
+"t": "Nace Tròfic, un juego de cartas para descubrir la fauna y la flora de los Pirineos",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/lleida/20261201/11697858/nace-trofic-juego-cartas-descubrir-fauna-flora-pirineos.html",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "territorio",
 "auto": 1
 },
 {
@@ -66,8 +160,9 @@
 "t": "Inversión de 400 millones de euros de Repsol en Tarragona para producir hidrógeno",
 "fonte": "La Vanguardia",
 "u": "https://www.lavanguardia.com/economia/20261112/11682283/inversion-400-millones-euros-repsol-tarragona-producir-hidrogeno.html",
-"k": "431482",
+"k": "43148",
 "m": "Tarragona",
+"pr": "43",
 "tema": "industria",
 "auto": 1
 }

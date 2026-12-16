@@ -1,12 +1,21 @@
 // ================================================================== Dades i configuració
 const SNAP = JSON.parse(document.getElementById('snapshot').textContent);
-const Z = SNAP.zona || null;
 const API = 'https://analisi.transparenciacatalunya.cat/resource/';
-const CFG = {
-  comarques: ['Baix Camp', 'Tarragonès'], anysContractes: 2, timeout: 12000,
-  cpv: ['907', '45246', '71313', '7720', '7723'],
-  regionals: ["Agència Catalana de l'Aigua", 'Agència de Residus de Catalunya', 'Departament de Territori', 'Diputació de Tarragona', 'Forestal Catalana'],
-  comarcals: ['Consell Comarcal del Baix Camp', 'Consell Comarcal del Tarragon']
+const CFG = { anysContractes: 2, timeout: 12000, cpv: ['907', '45246', '71313', '7720', '7723'] };
+const PROVS = SNAP.provs || {};
+const CAT = ['08', '17', '25', '43'], NUTS = { '08': 'ES511', '17': 'ES512', '25': 'ES513', '43': 'ES514' };
+const provDe = k => String(k || '').slice(0, 2);
+const esCat = k => CAT.includes(provDe(k));
+// Dades de la zona: comencen amb el resum lleuger de tot l'Estat i s'omplen amb el paquet de cada província que es visita
+const Z = {
+  gerado: SNAP.gerado, fontes: SNAP.fontes || {},
+  ica: (SNAP.ica || []).map(([cod, nome, lat, lng, t, i, por, parcial]) => ({ cod, nome, lat, lng, ult: [t, i, por, parcial], h24: [], prev: [], lleu: true })),
+  xema: (SNAP.xema || []).map(([cod, nome, lat, lng, k, v, alt]) => ({ cod, nome, lat, lng, k, dias: [], sh: [], shp: [], hr: null, vent: v ? [v] : [], vent_alt: alt, lleu: true })),
+  normais: {}, seca: Object.fromEntries(Object.entries(SNAP.seca || {}).map(([k, h]) => [k, { hidro: h }])), embass: (SNAP.emb || []).map(([nome, pct, media]) => ({ nome, pct, media, lleu: true })), emb_muni: Object.assign({}, SNAP.emb_muni || {}), rios: [], aquifer: {}, refugis: {},
+  pressoes: Object.fromEntries(Object.entries(SNAP.rs || {}).map(([k, v]) => [k, { rs_pct: v }])), rs_cat: SNAP.rs_cat || null,
+  nitratos: { zona: SNAP.nitr || {}, area: {}, stats: {} },
+  foc_sat: SNAP.foc_sat || [], foc: { munis: {}, comarques: {}, bombers: { munis: {} } },
+  gridL: SNAP.grid || {}, grid: {}, prev: { punts: {}, fred: {} }, pollen: { punts: {} }, mar: { punts: [] }
 };
 const REF = { NO2: { h: 200 }, SO2: { h: 350 }, O3: { h: 180, alerta: 240 }, PM10: { d: 50 } };
 const POL = {
@@ -72,7 +81,7 @@ const fmtData = s => { if (!s) return ''; const [y, m, d] = s.slice(0, 10).split
 const fmtDM = s => { if (!s) return ''; const [, m, d] = s.slice(0, 10).split('-'); return d + '/' + m; };
 const afegirDies = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
 const eur = n => isFinite(n) ? new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n) : '';
-const nf = (n, dec) => new Intl.NumberFormat('ca-ES', { maximumFractionDigits: dec ?? 0, minimumFractionDigits: 0 }).format(n);
+const nf = (n, dec) => { const p = 10 ** (dec ?? 0), r = Math.round(n * p) / p; return new Intl.NumberFormat('ca-ES', { maximumFractionDigits: dec ?? 0, minimumFractionDigits: 0 }).format(r === 0 ? 0 : r); };
 const num = v => { const x = parseFloat(v); return isFinite(x) ? x : null; };
 const sq = s => String(s).replace(/'/g, "''");
 const pl = (n, u, v) => n === 1 ? u : v;
@@ -90,7 +99,7 @@ const lerLS = k => { try { return localStorage.getItem(k); } catch (e) { return 
 const gravarLS = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const movimentReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // "de Reus", "d'Alforja", "del Morell", "dels Pallaresos"
-const nomEst = s => String(s || '').toLowerCase().replace(/(^|[\s('])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/(\s)(De|La|El|Les|Els|Del|Dels|I)(?=\s)/g, (m, a, b) => a + b.toLowerCase()).replace(/(\s)(L|D)'/g, (m, a, b) => a + b.toLowerCase() + "'").replace(/\bIes\b/g, 'IES');
+const nomEst = s => String(s || '').toLowerCase().replace(/(^|[\s('])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/(\s)(De|La|El|Les|Els|Del|Dels|I|Los|Las|Y)(?=\s)/g, (m, a, b) => a + b.toLowerCase()).replace(/(\s)(L|D)'/g, (m, a, b) => a + b.toLowerCase() + "'").replace(/\bIes\b/g, 'IES');
 // "a Reus", "al Morell", "als Pallaresos", "a la Canonja"; maj = majúscula inicial
 const majus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const aMuni = (n, maj) => { const t = /^el /i.test(n) ? 'al ' + n.slice(3) : /^els /i.test(n) ? 'als ' + n.slice(4) : 'a ' + n; return maj ? majus(t) : t; };
@@ -98,30 +107,73 @@ const MESOS_DE = ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de
 const deMuni = n => { if (/^el /i.test(n)) return 'del ' + n.slice(3); if (/^els /i.test(n)) return 'dels ' + n.slice(4); return /^[aeiouàèéíòóúh]/i.test(n) ? "d'" + n : 'de ' + n; };
 
 // ================================================================== Municipis i geometria
-const MUNIS = SNAP.municipios.slice().sort((a, b) => senseArticle(a.n).localeCompare(senseArticle(b.n), 'ca'));
+// Municipis de tot l'Estat: k (codi INE) | nom | província | comarca (Catalunya) | lat | lng | població | punt de la graella del temps
+const COL = new Intl.Collator('ca', { sensitivity: 'base' });
+const MUNIS = String(SNAP.munis || '').split('\n').filter(Boolean).map(l => { const [k, n, p, c, lat, lng, pop, g] = l.split('|');
+  return { k, n, p, com: c, c: c || PROVS[p] || '', lat: +lat, lng: +lng, pop: +pop || 0, g: 'g' + g, nn: norm(n), ns: norm(senseArticle(n)) }; })
+  .sort((a, b) => COL.compare(senseArticle(a.n), senseArticle(b.n)));
 const perK = new Map(MUNIS.map(m => [m.k, m]));
-const geoPerK = new Map(SNAP.base.features.map(f => [f.properties.k, f]));
-const muniPerNom = n => MUNIS.find(m => norm(m.n) === norm(n)) || MUNIS.find(m => norm(n).length > 3 && norm(m.n).startsWith(norm(n)));
+const nomProv = p => PROVS[p] || '';
+// Busca per nom (primer a Catalunya, on hi ha les notícies i els contractes)
+const muniPerNom = n => { const x = norm(n); if (!x) return null; const cs = [m => m.nn === x, m => m.ns === x, m => x.length > 3 && m.nn.startsWith(x)];
+  for (const c of cs) { const t = MUNIS.find(m => esCat(m.k) && c(m)) || MUNIS.find(c); if (t) return t; } return null; };
+// Geometria: províncies (tot l'Estat) i municipis de cada província (es carreguen quan calen)
+function topoFeatures(T, obj) {
+  const [sx, sy] = T.transform.scale, [tx, ty] = T.transform.translate;
+  const arcs = T.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); });
+  const anell = ids => { const pts = []; ids.forEach(i => { const a = i >= 0 ? arcs[i] : arcs[~i].slice().reverse(); pts.push(...(pts.length ? a.slice(1) : a)); }); return pts; };
+  const o = T.objects[obj] || T.objects[Object.keys(T.objects)[0]];
+  return o.geometries.filter(g => g.arcs).map(g => {
+    const pols = (g.type === 'Polygon' ? [g.arcs] : g.arcs).map(p => p.map(anell)).filter(p => p[0].length >= 4);
+    let bb = [180, 90, -180, -90]; pols.forEach(p => p[0].forEach(([x, y]) => { bb = [Math.min(bb[0], x), Math.min(bb[1], y), Math.max(bb[2], x), Math.max(bb[3], y)]; }));
+    return { k: (g.properties && g.properties.k) || g.id, pols, bb, arcs: g.arcs };
+  }).filter(f => f.pols.length);
+}
+const GEO = {}, GEO_P = {};
+let GEO_ES = null, GEO_ES_P = null;
+async function baixarJSON(url) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('error ' + r.status); return await r.json(); }
+  catch (e) { throw new Error(e.name === 'AbortError' ? 'ha trigat massa' : 'no s\'ha pogut baixar'); } finally { clearTimeout(t); }
+}
+function carregarGeo(p) {
+  if (GEO[p]) return Promise.resolve(GEO[p]);
+  return GEO_P[p] || (GEO_P[p] = baixarJSON('dades/geo/' + p + '.json').then(T => { const fs = topoFeatures(T, 'm'); return (GEO[p] = { T, feats: fs, perK: new Map(fs.map(f => [f.k, f])) }); }).catch(e => { delete GEO_P[p]; throw e; }));
+}
+function carregarGeoES() {
+  if (GEO_ES) return Promise.resolve(GEO_ES);
+  return GEO_ES_P || (GEO_ES_P = baixarJSON('dades/geo/es.json').then(T => (GEO_ES = { T, provs: topoFeatures(T, 'provinces').filter(f => PROVS[f.k]) })).catch(e => { GEO_ES_P = null; throw e; }));
+}
 function dinsAnell(x, y, a) { let d = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) { const [xi, yi] = a[i], [xj, yj] = a[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; }
-function kDelPunt(lat, lng) {
+const dinsFeat = (f, lng, lat) => lng >= f.bb[0] && lng <= f.bb[2] && lat >= f.bb[1] && lat <= f.bb[3] && f.pols.some(p => dinsAnell(lng, lat, p[0]) && !p.slice(1).some(h => dinsAnell(lng, lat, h)));
+// Municipi d'un punt: primer la província, després el municipi
+async function kDelPunt(lat, lng) {
   if (!isFinite(lat) || !isFinite(lng)) return '';
-  for (const f of SNAP.base.features) {
-    const g = f.geometry, pols = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-    for (const p of pols) if (dinsAnell(lng, lat, p[0]) && !p.slice(1).some(h => dinsAnell(lng, lat, h))) return f.properties.k;
-  }
-  return '';
+  const G = await carregarGeoES(), pr = G.provs.find(f => dinsFeat(f, lng, lat));
+  const p = pr ? pr.k : (mesProper({ lat, lng }, MUNIS) || [99])[0] < 15 ? mesProper({ lat, lng }, MUNIS)[1].p : '';
+  if (!p) return '';
+  const g = await carregarGeo(p), f = g.feats.find(x => dinsFeat(x, lng, lat));
+  if (f) return f.k;
+  const pm = mesProper({ lat, lng }, MUNIS.filter(m => m.p === p));   // municipis molt petits o mal dibuixats: el més proper
+  return pm && pm[0] < 8 ? pm[1].k : '';
+}
+// Sense esperar: amb la geometria ja carregada o, si no, el municipi més proper (a menys de 6 km)
+function kDelPuntSinc(lat, lng) {
+  if (!isFinite(lat) || !isFinite(lng)) return '';
+  for (const g of Object.values(GEO)) { const f = g.feats.find(x => dinsFeat(x, lng, lat)); if (f) return f.k; }
+  const pm = mesProper({ lat, lng }, MUNIS); return pm && pm[0] < 6 ? pm[1].k : '';
 }
 const distKm = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.sqrt(x * x + y * y) * 6371; };
-const mesProper = (m, llista) => llista.map(s => [distKm(m.lat, m.lng, s.lat, s.lng), s]).sort((a, b) => a[0] - b[0])[0] || null;
+function mesProper(m, llista) { let best = null, bd = Infinity; for (const s of llista) { const d = distKm(m.lat, m.lng, s.lat, s.lng); if (d < bd) { bd = d; best = s; } } return best ? [bd, best] : null; }
 
 // ================================================================== Estat
 const E = {
   ar: { font: 'copia', estacions: [], error: '' },
-  contractes: { font: 'copia', llista: [], des: '', error: '' },
-  zona: Z ? { xema: Z.xema, embass: Z.embass, rius: Z.rios, font: 'copia', error: '' } : null,
-  noticies: [], carregant: false, fons: 'carregant', muni: '', ind: {}, estacio: '', modeMapa: 'aura', marcar: null,
+  contractes: { font: 'copia', llista: [], perProv: {}, des: '', error: '' },
+  zona: { xema: Z.xema, embass: Z.embass, rius: Z.rios, font: 'copia', error: '' },
+  noticies: [], carregant: false, fons: 'carregant', muni: '', ind: {}, indL: {}, estacio: '', modeMapa: 'aura', marcar: null,
   filtre: { tema: '', q: '', tot: false, manut: false }, notTema: '',
-  prev: { font: 'copia', viu: {}, error: '' }
+  prev: { font: 'copia', viu: {}, error: '' }, pollen: { viu: {} }, provs: {}, provErr: {}
 };
 
 // ================================================================== Aire (XVPCA): sèries de 72 h
@@ -129,7 +181,10 @@ function estacionsDeFiles(rows) {
   const est = {};
   for (const r of rows) {
     const id = r.codi_eoi || r.nom_estacio;
-    const s = est[id] = est[id] || { id, nome: r.nom_estacio, municipio: r.municipi, lat: num(r.latitud), lng: num(r.longitud), tipo: r.tipus_estacio, area: r.area_urbana, dias: {} };
+    // Algunes files porten les coordenades sense punt decimal: es fan servir les de la còpia o les d'una fila bona
+    const bo = /\./.test(String(r.latitud || '')), con = E.ar.estacions.find(x => x.id === id);
+    const s = est[id] = est[id] || { id, nome: r.nom_estacio, municipio: r.municipi, lat: con ? con.lat : bo ? num(r.latitud) : NaN, lng: con ? con.lng : bo ? num(r.longitud) : NaN, k: con ? con.k : '', tipo: r.tipus_estacio, area: r.area_urbana, dias: {} };
+    if (!isFinite(s.lat) && bo) { s.lat = num(r.latitud); s.lng = num(r.longitud); }
     const d = (r.data || '').slice(0, 10), h = [];
     for (let i = 1; i <= 24; i++) h.push(num(r['h' + pad(i)]));
     (s.dias[d] = s.dias[d] || {})[r.contaminant] = { un: r.unitats || '', h };
@@ -147,7 +202,7 @@ function finestra72(s) {
     while (v.length && v[v.length - 1] === null) v.pop();
     series[c] = { un, v };
   }
-  return { id: s.id, nome: s.nome, municipio: s.municipio, lat: s.lat, lng: s.lng, tipo: s.tipo, area: s.area, ini: dies[0], series };
+  return { id: s.id, nome: s.nome, municipio: s.municipio, lat: s.lat, lng: s.lng, k: s.k, tipo: s.tipo, area: s.area, ini: dies[0], series };
 }
 const horaDe = (ini, i) => fmtDM(afegirDies(ini, Math.floor(i / 24))) + ', ' + (i % 24 + 1) + ' h';
 const TIPUS_EST = { traffic: 'de trànsit', industrial: 'industrial', background: 'de fons' };
@@ -167,18 +222,34 @@ function analitzarEstacio(s) {
   pols.sort((a, b) => (ORDRE_POL.indexOf(a.c) + 99) % 99 - (ORDRE_POL.indexOf(b.c) + 99) % 99);
   const ui = Math.max(...pols.map(p => p.ui));
   return Object.assign({}, s, { pols, alerta: pols.some(p => p.alertes.length), ultimaHora: horaDe(s.ini, ui), ultimDia: afegirDies(s.ini, Math.floor(ui / 24)),
-    k: kDelPunt(s.lat, s.lng) || (muniPerNom(s.municipio) || {}).k || '', tipusTxt: (TIPUS_EST[s.tipo] || s.tipo || '') + (s.area ? ' en zona ' + (AREA_EST[s.area] || s.area) : '') });
+    k: s.k || (muniPerNom(s.municipio) || {}).k || '', tipusTxt: (TIPUS_EST[s.tipo] || s.tipo || '') + (s.area ? ' en zona ' + (AREA_EST[s.area] || s.area) : '') });
 }
+// Afegeix (o substitueix) estacions: les de cada província visitada s'acumulen
 function aplicarAire(est, font) {
-  E.ar.estacions = est.filter(s => isFinite(s.lat) && isFinite(s.lng)).map(analitzarEstacio).sort((a, b) => a.nome.localeCompare(b.nome, 'ca'));
+  const nous = est.filter(s => isFinite(s.lat) && isFinite(s.lng)).map(analitzarEstacio), ids = new Set(nous.map(s => s.id));
+  E.ar.estacions = E.ar.estacions.filter(s => !ids.has(s.id)).concat(nous).sort((a, b) => a.nome.localeCompare(b.nome, 'ca'));
   E.ar.font = font; E.ar.fins = E.ar.estacions.reduce((m, s) => s.ultimDia > m ? s.ultimDia : m, '');
 }
 
 // ================================================================== Contractes
-function contractesDeFiles(rows) {
-  return rows.map(r => { const ine = String(r.codi_ine10 || '').slice(0, 6), v = num(r.import_adjudicacio_sense) ?? num(r.pressupost_licitacio_sense);
-    return { o: r.nom_organ || '', k: perK.has(ine) ? ine : '', t: (r.denominacio || '').trim(), d: (r.data_publicacio_contracte || '').slice(0, 10), v, q: r.denominacio_adjudicatari || '', u: r.enllac_publicacio && r.enllac_publicacio.url ? r.enllac_publicacio.url : '', cpv: r.codi_cpv || '' }; });
+// Abast de cada contracte: municipal (Ajuntament i les seves empreses), comarcal (consell comarcal) o regional (província o tot Catalunya)
+const REGIONAL = /^(Departament|Agència|Diputació|Generalitat|Forestal Catalana|Ferrocarrils de la Generalitat|Universitat|Institut Català|Servei Català|Consorci (Centre|del Parc|de Gestió|per a la Gestió)|Infraestructures|Àrea Metropolitana|Centre de Ciència|Centre Tecnològic|Parc Natural|Institut de Recerca|Fundació|Consell Català|Entitat Metropolitana|Ports de la Generalitat|Aigües Ter Llobregat|Agrupació|Patronat (Comarcal|de Turisme))/i;
+const NUTS_P = { ES511: '08', ES512: '17', ES513: '25', ES514: '43' };
+const COMARQUES = [...new Set(MUNIS.filter(m => m.com).map(m => m.com))];
+function comarcaDeConsell(o) {
+  if (/Aran/.test(o) && !/Consell Comarcal/.test(o)) return COMARQUES.find(c => /Aran/.test(c)) || '';
+  const n = norm(o.replace(/^Consell Comarcal (de l'|del |dels |de la |de les |de )/i, ''));
+  return COMARQUES.find(c => norm(c) === n) || COMARQUES.find(c => n.startsWith(norm(c)) || norm(c).startsWith(n)) || '';
 }
+function contractesDeFiles(rows) {
+  return rows.map(r => { const o = r.nom_organ || '', ine = String(r.codi_ine10 || '').slice(0, 5), v = num(r.import_adjudicacio_sense) ?? num(r.pressupost_licitacio_sense), pr0 = NUTS_P[String(r.codi_nuts || '').slice(0, 5)] || '';
+    let ab = 'regional', k = '', cc = '';
+    if (/^(Consell Comarcal|Conselh Generau d'Aran)/.test(o)) { cc = comarcaDeConsell(o); ab = cc ? 'comarcal' : 'regional'; }
+    else if (!REGIONAL.test(o) && perK.has(ine) && esCat(ine)) { ab = 'municipal'; k = ine; }
+    const pr = ab === 'municipal' ? provDe(k) : ab === 'comarcal' ? ((MUNIS.find(m => m.com === cc) || {}).p || pr0) : pr0;
+    return { o, k, ab, cc, pr, t: (r.denominacio || '').trim(), d: (r.data_publicacio_contracte || '').slice(0, 10), v, q: r.denominacio_adjudicatari || '', u: r.enllac_publicacio && r.enllac_publicacio.url ? r.enllac_publicacio.url : '', cpv: r.codi_cpv || '' }; });
+}
+const deLaProv = (c, p) => c.ab === 'municipal' ? provDe(c.k) === p : (c.pr === p || !c.pr);
 function titolNet(t) {
   let s = t.trim().replace(/\s+/g, ' ');
   if (s === s.toUpperCase()) s = s.toLowerCase();
@@ -193,32 +264,47 @@ function prepararContractes(compact) {
     const clau = c.o + '|' + norm(c.t) + '|' + (c.v ?? '');
     if (vistos.has(clau)) continue; vistos.add(clau);
     const tl = c.t.toLowerCase(); if (FORA.test(tl)) continue;
-    let k = c.k; if (!k) for (const [re, nom] of LLOCS) if (re.test(tl)) { const m = muniPerNom(nom); if (m) k = m.k; }
+    let k = c.k; if (!k && c.pr === '43') for (const [re, nom] of LLOCS) if (re.test(tl)) { const m = muniPerNom(nom); if (m) k = m.k; }
     const tema = (TEMES_ACCIO.find(([, , re]) => re.test(tl)) || ['altres'])[0];
-    const abast = k ? 'municipal' : CFG.comarcals.some(x => c.o.startsWith(x)) ? 'comarcal' : 'regional';
+    const abast = k ? 'municipal' : c.ab === 'comarcal' ? 'comarcal' : 'regional';
     out.push(Object.assign({}, c, { k, tema, abast, titol: titolNet(c.t) }));
   }
   return out.sort((a, b) => b.d.localeCompare(a.d));
 }
 const compta = c => c.tema !== 'manteniment';
 const accionsDe = k => E.contractes.llista.filter(c => c.k === k && compta(c));
-const llocDe = c => c.k ? perK.get(c.k).n : c.abast === 'comarcal' ? c.o.replace('Consell Comarcal del ', 'Comarca del ') : 'Província de Tarragona (sense lloc exacte)';
-function aplicarContractes(compact, font, des) { E.contractes.llista = prepararContractes(compact); E.contractes.font = font; E.contractes.des = des; }
+const nAccions = k => E.contractes.perProv[provDe(k)] ? accionsDe(k).length : ((SNAP.accions || {})[k] || 0);
+const llocDe = c => c.k ? perK.get(c.k).n : c.abast === 'comarcal' ? 'Comarca: ' + (c.cc || c.o) : c.pr ? 'Província de ' + nomProv(c.pr) + ' (sense lloc exacte)' : 'Tot Catalunya (sense lloc exacte)';
+// Els contractes es guarden per província (es baixen amb el paquet o en directe)
+function aplicarContractes(compact, font, des, p) {
+  E.contractes.perProv[p] = prepararContractes(compact.filter(c => deLaProv(c, p)));
+  const vist = new Set(); E.contractes.llista = Object.values(E.contractes.perProv).flat().filter(c => { const x = c.o + '|' + c.t + '|' + c.d; if (vist.has(x)) return false; vist.add(x); return true; }).sort((a, b) => b.d.localeCompare(a.d));
+  E.contractes.font = font; E.contractes.des = des || E.contractes.des;
+}
+const contractesProv = p => E.contractes.perProv[p] || [];
 
 // ================================================================== Notícies
 // Seleccionades a mà (amb resum propi) + automàtiques dels RSS de la premsa local (només titular i enllaç)
-E.noticies = SNAP.noticias.map((n, i) => { const m = muniPerNom(n.m); return Object.assign({}, n, { i, k: m ? m.k : '', lat: n.lat ?? (m && m.lat), lng: n.lng ?? (m && m.lng), r: n.r_ca || n.r, lloc: n.m_ca || n.m }); })
-  .concat((SNAP.noticias_auto || []).map((n, i) => { const m = perK.get(n.k); return Object.assign({}, n, { i: 1000 + i, k: m ? n.k : '', lat: m ? m.lat : undefined, lng: m ? m.lng : undefined, r: n.t, lloc: m ? m.n : 'Camp de Tarragona', auto: true }); }))
+const notAuto = (n, i) => { const m = perK.get(n.k); return Object.assign({}, n, { i: 1000 + i, k: m ? n.k : '', pr: n.pr || (m ? m.p : ''), lat: m ? m.lat : undefined, lng: m ? m.lng : undefined, r: n.t, lloc: m ? m.n : n.pr ? 'Província de ' + nomProv(n.pr) : 'Catalunya', auto: true }); };
+E.noticies = (SNAP.noticias || []).map((n, i) => { const m = muniPerNom(n.m); return Object.assign({}, n, { i, k: m ? m.k : '', pr: m ? m.p : '43', lat: n.lat ?? (m && m.lat), lng: n.lng ?? (m && m.lng), r: n.r_ca || n.r, lloc: n.m_ca || n.m }); })
+  .concat((SNAP.noticias_auto || []).map(notAuto))
   .sort((a, b) => b.d.localeCompare(a.d) || (a.auto ? 1 : 0) - (b.auto ? 1 : 0));
-const noticiesDe = (k, tot) => E.noticies.filter(n => tot || !k || n.k === k);
-// Per a Avui: primer les del municipi, després les de l'àrea sense municipi, després la resta
+// Les notícies del paquet de la província s'hi afegeixen sense repetir
+function afegirNoticies(ll) {
+  const vist = new Set(E.noticies.map(n => n.u)), base = E.noticies.length;
+  const nous = (ll || []).filter(n => n.u && !vist.has(n.u)).map((n, i) => notAuto(n, base + i));
+  if (nous.length) E.noticies = E.noticies.concat(nous).sort((a, b) => b.d.localeCompare(a.d) || (a.auto ? 1 : 0) - (b.auto ? 1 : 0));
+}
+// tot: totes les de la província (o de Catalunya, si el municipi no hi és)
+const noticiesDe = (k, tot) => E.noticies.filter(n => tot ? (!k || !esCat(k) || n.pr === provDe(k)) : (!k || n.k === k));
+// Per a Avui: primer les del municipi, després les de la província i després la resta de Catalunya
 function noticiesPerAvui(k, n) {
-  const a = E.noticies.filter(x => x.k === k), b = E.noticies.filter(x => !x.k), c = E.noticies.filter(x => x.k && x.k !== k);
+  const p = provDe(k), a = E.noticies.filter(x => x.k === k), b = E.noticies.filter(x => x.k !== k && x.pr === p), c = E.noticies.filter(x => x.pr !== p);
   return a.concat(b, c).slice(0, n);
 }
 function cercaNoticies(nom, tema) {
   const temes = tema === 'foc' ? '(incendi OR foc OR crema OR "incendio")' : '(medi ambient OR contaminació OR abocament OR riera OR "medio ambiente" OR contaminación)';
-  return 'https://news.google.com/search?q=' + encodeURIComponent((nom ? '"' + nom + '" ' : '"Camp de Tarragona" ') + temes) + '&hl=ca&gl=ES&ceid=ES:ca';
+  return 'https://news.google.com/search?q=' + encodeURIComponent((nom ? '"' + nom + '" ' : '') + temes) + '&hl=ca&gl=ES&ceid=ES:ca';
 }
 
 // ================================================================== Consulta en directe
@@ -235,30 +321,31 @@ async function soql(ds, params) {
     throw e;
   } finally { clearTimeout(t); }
 }
+// Aire hora a hora de les estacions de la província (les que porta el paquet)
 async function buscarAire() {
+  const m = perK.get(E.muni), ids = m ? E.ar.estacions.filter(s => distKm(m.lat, m.lng, s.lat, s.lng) < 60).map(s => s.id) : []; if (!ids.length) throw new Error('sense estacions');
   const des = new Date(); des.setDate(des.getDate() - 10);
-  const est = estacionsDeFiles(await soql('tasf-thgu', { '$where': 'nom_comarca in (' + CFG.comarques.map(c => "'" + sq(c) + "'").join(',') + ") AND data >= '" + isoLocal(des) + "'", '$limit': '6000', '$order': 'data DESC' }));
+  const est = estacionsDeFiles(await soql('tasf-thgu', { '$where': 'codi_eoi in (' + ids.map(i => "'" + sq(i) + "'").join(',') + ") AND data >= '" + isoLocal(des) + "'", '$limit': '20000', '$order': 'data DESC' }));
   if (!est.length) throw new Error('cap mesura recent'); return est;
 }
-async function buscarContractes() {
+async function buscarContractes(p) {
   const des = new Date(); des.setFullYear(des.getFullYear() - CFG.anysContractes);
-  const mu = '(' + MUNIS.map(m => "codi_ine10 like '" + m.k + "%'").join(' OR ') + ')';
-  const cc = '(' + CFG.comarcals.map(o => "nom_organ like '" + sq(o) + "%'").join(' OR ') + ')';
-  const rg = '((' + CFG.regionals.map(o => "nom_organ like '" + sq(o) + "%'").join(' OR ') + ") AND codi_nuts like 'ES514%')";
   const cpv = '(' + CFG.cpv.map(c => "codi_cpv like '" + c + "%' OR codi_cpv like '%||" + c + "%'").join(' OR ') + ')';
-  const rows = await soql('ybgg-dgi6', { '$select': 'nom_organ,codi_ine10,codi_expedient,denominacio,data_publicacio_contracte,import_adjudicacio_sense,pressupost_licitacio_sense,denominacio_adjudicatari,codi_cpv,enllac_publicacio',
-    '$where': '(' + mu + ' OR ' + cc + ' OR ' + rg + ') AND ' + cpv + " AND data_publicacio_contracte >= '" + isoLocal(des) + "'", '$order': 'data_publicacio_contracte DESC', '$limit': '2000' });
+  const rows = await soql('ybgg-dgi6', { '$select': 'nom_organ,codi_ine10,codi_nuts,codi_expedient,denominacio,data_publicacio_contracte,import_adjudicacio_sense,pressupost_licitacio_sense,denominacio_adjudicatari,codi_cpv,enllac_publicacio',
+    '$where': "(codi_nuts like '" + NUTS[p] + "%' OR codi_nuts = 'OT') AND " + cpv + " AND data_publicacio_contracte >= '" + isoLocal(des) + "'", '$order': 'data_publicacio_contracte DESC', '$limit': '5000' });
   return { compact: contractesDeFiles(rows), des: isoLocal(des) };
 }
+// Meteocat i ACA en directe per a les estacions, embassaments i rius que porta el paquet de la província
 async function buscarZona() {
-  if (!E.zona) throw new Error('sense dades de la zona');
-  const cods = E.zona.xema.map(e => "'" + sq(e.cod) + "'").join(','), d40 = isoLocal(new Date(Date.now() - 40 * 864e5)), d10 = isoLocal(new Date(Date.now() - 10 * 864e5));
+  const xs = E.zona.xema.filter(e => !e.lleu), ems = (E.zona.embass || []), rs = E.zona.rius.filter(r => !r.lleu);
+  if (!xs.length) throw new Error('sense estacions');
+  const cods = xs.map(e => "'" + sq(e.cod) + "'").join(','), d40 = isoLocal(new Date(Date.now() - 40 * 864e5)), d10 = isoLocal(new Date(Date.now() - 10 * 864e5));
   const h30 = new Date(Date.now() - 30 * 36e5).toISOString().slice(0, 19);
   const [di, sh, em, ri] = await Promise.all([
     soql('7bvh-jvq2', { '$select': 'codi_estacio,data_lectura,codi_variable,valor', '$where': 'codi_estacio in (' + cods + ") AND codi_variable in ('1000','1001','1002','1300','1700') AND data_lectura >= '" + d40 + "'", '$limit': '50000' }),
     soql('nzvn-apee', { '$select': 'codi_estacio,data_lectura,codi_variable,valor_lectura', '$where': 'codi_estacio in (' + cods + ") AND codi_variable in ('32','35','33','30','31','50','46','47','56') AND data_lectura >= '" + h30 + "'", '$order': 'data_lectura', '$limit': '50000' }),
-    soql('gn9e-3qhr', { '$where': 'estaci in (' + E.zona.embass.map(r => "'" + sq(r.id) + "'").join(',') + ") AND dia >= '" + d10 + "'", '$order': 'dia', '$limit': '200' }),
-    soql('hprm-xuw7', { '$select': 'codi_estacio,dia,valor', '$where': 'codi_estacio in (' + E.zona.rius.map(r => "'" + sq(r.cod) + "'").join(',') + ") AND tipus_variable='Cabal riu' AND dia >= '" + d10 + "'", '$order': 'dia', '$limit': '500' })
+    ems.length ? soql('gn9e-3qhr', { '$where': 'estaci in (' + ems.map(r => "'" + sq(r.id) + "'").join(',') + ") AND dia >= '" + d10 + "'", '$order': 'dia', '$limit': '500' }) : [],
+    rs.length ? soql('hprm-xuw7', { '$select': 'codi_estacio,dia,valor', '$where': 'codi_estacio in (' + rs.map(r => "'" + sq(r.cod) + "'").join(',') + ") AND tipus_variable='Cabal riu' AND dia >= '" + d10 + "'", '$order': 'dia', '$limit': '2000' }) : []
   ]);
   const DV = { '1000': 1, '1001': 2, '1002': 3, '1300': 4, '1700': 5 }, nous = {}, shs = {};
   di.forEach(r => { const d = r.data_lectura.slice(0, 10), x = num(r.valor); if (x === null) return; const e = nous[r.codi_estacio] = nous[r.codi_estacio] || {}; (e[d] = e[d] || [d, null, null, null, null, null])[DV[r.codi_variable]] = x; });
@@ -267,30 +354,79 @@ async function buscarZona() {
   if (!Object.keys(nous).length && !Object.keys(shs).length) throw new Error('cap dada meteorològica recent');
   const ventDe = v => { const a10 = Object.values(v).some(x => '30' in x), [cv, cd, cr] = a10 ? ['30', '31', '50'] : ['46', '47', '56'];
     return { vent: Object.keys(v).sort().filter(t => v[t][cv] !== undefined && v[t][cd] !== undefined).map(t => [t, v[t][cv], v[t][cd], v[t][cr] ?? null]), vent_alt: a10 ? 10 : 2 }; };
-  E.zona.xema = E.zona.xema.map(e => { const s = shs[e.cod], w = s ? ventDe(s.v) : null;
+  Z.xema = E.zona.xema = E.zona.xema.map(e => { if (e.lleu) return e; const s = shs[e.cod], w = s ? ventDe(s.v) : null;
     return Object.assign({}, e, nous[e.cod] ? { dias: Object.values(nous[e.cod]).sort((a, b) => a[0].localeCompare(b[0])) } : {}, s ? { sh: s.t, shp: s.p, hr: s.hr ?? e.hr } : {}, w && w.vent.length ? w : {}); });
-  E.zona.embass = E.zona.embass.map(r => { const u = em.filter(x => x.estaci === r.id && num(x.percentatge_volum_embassat) !== null).pop(); return u ? Object.assign({}, r, { d: u.dia.slice(0, 10), pct: num(u.percentatge_volum_embassat) }) : r; });
-  E.zona.rius = E.zona.rius.map(r => { const u = ri.filter(x => x.codi_estacio === r.cod && num(x.valor) !== null).pop(); return u ? Object.assign({}, r, { d: u.dia.slice(0, 10), v: num(u.valor) }) : r; });
+  Z.embass = E.zona.embass = E.zona.embass.map(r => { const u = em.filter(x => x.estaci === r.id && num(x.percentatge_volum_embassat) !== null).pop(); return u ? Object.assign({}, r, { d: u.dia.slice(0, 10), pct: num(u.percentatge_volum_embassat) }) : r; });
+  Z.rios = E.zona.rius = E.zona.rius.map(r => { const u = ri.filter(x => x.codi_estacio === r.cod && num(x.valor) !== null).pop(); return u ? Object.assign({}, r, { d: u.dia.slice(0, 10), v: num(u.valor) }) : r; });
   return true;
 }
+// ------------------------------------------------------------------ Paquet de dades de cada província
+// Desplega les sèries comprimides de l'XEMA
+function xemaDesplegar(e) {
+  const x = Object.assign({}, e, { dias: [], sh: [], shp: [], vent: [] });
+  if (e.dias && e.dias.d0) { const c = e.dias.c; x.dias = c[0].map((_, i) => [afegirDies(e.dias.d0, i), c[0][i], c[1][i], c[2][i], c[3][i], c[4][i]]).filter(r => r.slice(1).some(v => v !== null)); }
+  const mh = (s, i) => new Date(Date.parse(s.t0 + ':00Z') + i * 18e5).toISOString().slice(0, 16);
+  ['sh', 'shp'].forEach(c => { const s = e[c]; if (s && s.t0) x[c] = s.c[0].map((v, i) => [mh(s, i), v]).filter(r => r[1] !== null); });
+  if (e.vent && e.vent.t0) { const s = e.vent; x.vent = s.c[0].map((v, i) => [mh(s, i), v, s.c[1][i], s.c[2][i]]).filter(r => r[1] !== null && r[2] !== null); }
+  return x;
+}
+const perClau = (llista, clau, nous) => { const m = new Map(llista.map(x => [x[clau], x])); (nous || []).forEach(x => m.set(x[clau], x)); return [...m.values()]; };
+function fusionar(B) {
+  const p = B.p;
+  Z.ica = perClau(Z.ica, 'cod', B.ica);
+  Object.assign(Z.normais, B.normais || {}); Object.assign(Z.grid, B.grid || {});
+  if (B.mar && B.mar.punts) Z.mar = Object.assign({}, B.mar, { punts: perClau(Z.mar.punts || [], 'id', B.mar.punts) });
+  if (B.xema) Z.xema = E.zona.xema = perClau(Z.xema, 'cod', B.xema.map(xemaDesplegar));
+  if (B.embass) Z.embass = E.zona.embass = B.embass;
+  if (B.rios) Z.rios = E.zona.rius = perClau(Z.rios, 'cod', B.rios);
+  ['seca', 'emb_muni', 'aquifer', 'refugis'].forEach(c => Object.assign(Z[c], B[c] || {}));
+  Object.entries(B.pressoes || {}).forEach(([k, v]) => { Z.pressoes[k] = v; });
+  if (B.nitratos) { Object.assign(Z.nitratos.area, B.nitratos.area || {}); Object.assign(Z.nitratos.stats, B.nitratos.stats || {}); }
+  if (B.foc) { const F = Z.foc; Object.assign(F.munis, B.foc.munis || {}); Object.assign(F.comarques, B.foc.comarques || {}); Object.assign(F.bombers.munis, (B.foc.bombers || {}).munis || {});
+    F.bombers.ate = (B.foc.bombers || {}).ate || F.bombers.ate; F.ano = B.foc.ano || F.ano; F.anos_hist = B.foc.anos_hist || F.anos_hist; }
+  if (B.prev && B.prev.punts) { const P = Z.prev; Object.assign(P.punts, B.prev.punts); Object.assign(P.fred, B.prev.fred || {}); ['gerado', 'h0z', 'd0', 'fred_des'].forEach(c => { if (B.prev[c]) P[c] = B.prev[c]; }); }
+  if (B.pollen && B.pollen.punts) { Object.assign(Z.pollen.punts, B.pollen.punts); Z.pollen.d0 = B.pollen.d0; Z.pollen.gerado = B.pollen.gerado; }
+  if (B.ar && B.ar.length) aplicarAire(B.ar.map(a => Object.assign({}, a)), E.ar.font === 'viu' ? 'viu' : 'copia');
+  if (B.contratos) aplicarContractes(B.contratos, E.contractes.font, '', p);
+  if (B.noticias_auto) afegirNoticies(B.noticias_auto);
+  E.indL = {};
+}
+const PROV_P = {};
+// Baixa el paquet de dades i la geometria de la província (un sol cop)
+function carregarProv(p) {
+  if (E.provs[p]) return Promise.resolve(true);
+  return PROV_P[p] || (PROV_P[p] = Promise.all([baixarJSON('dades/p/' + p + '.json'), carregarGeo(p)]).then(([B]) => {
+    fusionar(B); E.provs[p] = true; delete E.provErr[p]; recalcular(); return true;
+  }).catch(e => { delete PROV_P[p]; E.provErr[p] = e.message; return false; }));
+}
+const provLlesta = k => !!E.provs[provDe(k)];
+// Consulta en directe: la previsió del municipi sempre; a Catalunya, també Meteocat, ACA, aire i contractes de la província
 async function carregarEnDirecte() {
+  const k = E.muni, p = provDe(k), cat = esCat(k) && provLlesta(k);
   E.carregant = true; pintarEstat();
-  const [ra, rc, rz] = await Promise.allSettled([buscarAire(), buscarContractes(), buscarZona(), E.muni ? carregarPrevisio(E.muni, true) : null]);
+  const [ra, rc, rz, rp] = await Promise.allSettled([cat ? buscarAire() : Promise.reject(new Error('')), cat ? buscarContractes(p) : Promise.reject(new Error('')), cat ? buscarZona() : Promise.reject(new Error('')),
+    k ? carregarPrevisio(k, true) : null, k ? carregarPollen(k) : null]);
   if (ra.status === 'fulfilled') { aplicarAire(ra.value, 'viu'); E.ar.error = ''; } else E.ar.error = ra.reason.message;
-  if (rc.status === 'fulfilled') { aplicarContractes(rc.value.compact, 'viu', rc.value.des); E.contractes.error = ''; } else E.contractes.error = rc.reason.message;
-  if (E.zona) { if (rz.status === 'fulfilled') { E.zona.font = 'viu'; E.zona.error = ''; } else E.zona.error = rz.reason.message; }
-  E.carregant = false;
-  if ([ra, rc, rz].some(x => x.status === 'fulfilled')) { recalcular(); renderitzar(true); } else pintarEstat();
+  if (rc.status === 'fulfilled') { aplicarContractes(rc.value.compact, 'viu', rc.value.des, p); E.contractes.error = ''; } else E.contractes.error = rc.reason.message;
+  if (rz.status === 'fulfilled') { E.zona.font = 'viu'; E.zona.error = ''; } else E.zona.error = rz.reason.message;
+  E.carregant = false; E.indL = {};
+  if ([ra, rc, rz].some(x => x.status === 'fulfilled') || (rp.status === 'fulfilled' && rp.value)) { recalcular(); renderitzar(true); } else pintarEstat();
 }
 
 // ================================================================== Previsió (Open-Meteo) i vent
 const OM = 'https://api.open-meteo.com/v1/forecast', OMQ = 'https://air-quality-api.open-meteo.com/v1/air-quality';
-const PREV = Z && Z.prev ? Z.prev : null, POLLEN = Z && Z.pollen ? Z.pollen : null;
-// Retorna la previsió del municipi: { h: {t,hr,pp,p,v,dv,r}, h0: Date (UTC), d: {...}, d0: 'AAAA-MM-DD', pa, ea, pa0, fred, font }
+// Previsió del municipi: { h: {t,hr,pp,p,v,dv,r}, h0: Date (UTC), d: {...}, d0, pa, ea, pa0, pas, fred, font }
+// En directe si s'ha pogut consultar; si no, la còpia del punt de la graella (hora a hora a Catalunya, només diària a la resta)
 function previsio(k) {
   const v = E.prev.viu[k]; if (v) return v;
-  const x = PREV && PREV.munis[k]; if (!x) return null;
-  return Object.assign({ h0: new Date(PREV.h0z || PREV.h0), d0: PREV.d0, pa0: PREV.pa0, fred_des: PREV.fred_des, font: 'copia', gerado: PREV.gerado }, x);
+  const m = perK.get(k); if (!m) return null;
+  const P = Z.prev, x = P.punts && P.punts[m.g];
+  if (x) return Object.assign({ h0: new Date(P.h0z), d0: P.d0, font: 'copia', gerado: P.gerado, fred: P.fred[m.g], fred_des: P.fred_des }, x);
+  const G = Z.grid[m.g]; if (!G) return null;
+  const avui = isoLocal(new Date()); let j0 = 0; while (j0 < G.tm.length && afegirDies(G.d0, j0) < avui) j0++;
+  const sl = a => (a || []).slice(j0);
+  return { font: 'copia', gerado: G.ts, diaria: true, h0: new Date(), h: { t: [], hr: [], pp: [], p: [], v: [], dv: [], r: [] }, d0: afegirDies(G.d0, j0), pa0: G.d0,
+    d: { tx: sl(G.tx), tn: sl(G.tn), p: sl(G.p), pp: sl(G.pp), r: sl(G.r), et0: sl(G.et0), uv: sl(G.uv), nu: sl(G.nu) }, pa: G.p.slice(0, j0), ea: G.et0.slice(0, j0) };
 }
 // Hores de previsió a partir d'ara (salta les que ja han passat si la còpia és antiga)
 function horesPrev(P, max) {
@@ -311,23 +447,43 @@ async function carregarPrevisio(k, silenci) {
   const m = perK.get(k); if (!m || E.prev.viu[k]) return E.prev.viu[k] || null;
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), CFG.timeout);
   try {
-    const q = new URLSearchParams({ latitude: m.lat, longitude: m.lng, timezone: 'Europe/Madrid', wind_speed_unit: 'kmh', forecast_hours: 72, forecast_days: 7,
+    // 31 dies passats: pluja, temperatura i evapotranspiració del model per a on no hi ha estacions del Meteocat
+    const q = new URLSearchParams({ latitude: m.lat, longitude: m.lng, timezone: 'auto', wind_speed_unit: 'kmh', forecast_hours: 72, forecast_days: 7, past_days: 31,
       hourly: 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
-      daily: 'temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,et0_fao_evapotranspiration,uv_index_max,cloud_cover_mean' });
+      daily: 'temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,et0_fao_evapotranspiration,uv_index_max,cloud_cover_mean' });
     const r = await fetch(OM + '?' + q, { signal: ctl.signal }); if (!r.ok) throw new Error('error ' + r.status);
     const j = await r.json(), H = j.hourly, D = j.daily, off = (j.utc_offset_seconds || 0) * 1000, utc = s => Date.parse(s + ':00Z') - off;
     let i0 = H.time.findIndex(s => utc(s) + 36e5 > Date.now()); if (i0 < 0) i0 = 0;
-    const sl = a => a.slice(i0, i0 + 72), avui = isoLocal(new Date());
-    let j0 = D.time.indexOf(avui); if (j0 < 0) j0 = 0;
+    const sl = a => a.slice(i0, i0 + 72), avui = isoLocal(new Date(Date.now() + off + new Date().getTimezoneOffset() * 6e4));
+    let j0 = D.time.indexOf(avui); if (j0 < 0) j0 = D.time.length - 7;
     const P = { font: 'viu', gerado: new Date().toISOString(), h0: new Date(utc(H.time[i0])), d0: D.time[j0], pa0: D.time[0],
       h: { t: sl(H.temperature_2m), hr: sl(H.relative_humidity_2m), pp: sl(H.precipitation_probability), p: sl(H.precipitation), v: sl(H.wind_speed_10m), dv: sl(H.wind_direction_10m), r: sl(H.wind_gusts_10m) },
       d: { tx: D.temperature_2m_max.slice(j0), tn: D.temperature_2m_min.slice(j0), p: D.precipitation_sum.slice(j0), pp: D.precipitation_probability_max.slice(j0), r: D.wind_gusts_10m_max.slice(j0), et0: D.et0_fao_evapotranspiration.slice(j0), uv: D.uv_index_max.slice(j0), nu: D.cloud_cover_mean.slice(j0) },
-      pa: D.precipitation_sum.slice(0, j0), ea: D.et0_fao_evapotranspiration.slice(0, j0) };
-    const ant = PREV && PREV.munis[k]; if (ant && ant.fred !== undefined) { P.fred = ant.fred; P.fred_des = PREV.fred_des; }
-    E.prev.viu[k] = P; E.prev.font = 'viu'; E.prev.error = '';
+      pa: D.precipitation_sum.slice(0, j0), ea: D.et0_fao_evapotranspiration.slice(0, j0),
+      pas: D.time.slice(0, j0).map((d, i) => [d, D.temperature_2m_mean[i], D.temperature_2m_max[i], D.temperature_2m_min[i], D.precipitation_sum[i], D.et0_fao_evapotranspiration[i]]) };
+    if (Z.prev.fred[m.g] !== undefined) { P.fred = Z.prev.fred[m.g]; P.fred_des = Z.prev.fred_des; }
+    E.prev.viu[k] = P; E.prev.font = 'viu'; E.prev.error = ''; delete E.indL[k];
     return P;
   } catch (e) { E.prev.error = e.name === 'AbortError' ? 'la font ha trigat massa' : 'aquesta pàgina no pot accedir a la previsió'; if (!silenci) throw e; return null; }
   finally { clearTimeout(t); }
+}
+// Pol·len (Copernicus CAMS, via Open-Meteo): en directe; a Catalunya també hi ha una còpia per punts
+const POL_TIPUS = ['alder', 'birch', 'grass', 'mugwort', 'olive', 'ragweed'];
+async function carregarPollen(k) {
+  const m = perK.get(k); if (!m || E.pollen.viu[k]) return E.pollen.viu[k] || null;
+  try {
+    const q = new URLSearchParams({ latitude: m.lat, longitude: m.lng, timezone: 'auto', forecast_days: 3, hourly: POL_TIPUS.map(t => t + '_pollen').join(',') });
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), CFG.timeout);
+    const r = await fetch(OMQ + '?' + q, { signal: ctl.signal }).finally(() => clearTimeout(t)); if (!r.ok) throw new Error('error ' + r.status);
+    const H = (await r.json()).hourly, dies = [...new Set(H.time.map(x => x.slice(0, 10)))].slice(0, 3), x = {};
+    POL_TIPUS.forEach(tp => { x[tp] = dies.map(d => Math.max(0, ...H[tp + '_pollen'].filter((v, i) => H.time[i].startsWith(d) && v !== null))); });
+    return (E.pollen.viu[k] = { d0: dies[0], gerado: new Date().toISOString(), x });
+  } catch (e) { return null; }
+}
+function pollenDe(k) {
+  const v = E.pollen.viu[k]; if (v) return v;
+  const m = perK.get(k), x = m && Z.pollen.punts[m.g];
+  return x ? { d0: Z.pollen.d0, gerado: Z.pollen.gerado, x } : null;
 }
 // Vent: rosa catalana, força i polígons petroquímics
 const RUMBS = [['tramuntana', 'nord'], ['gregal', 'nord-est'], ['llevant', 'est'], ['xaloc', 'sud-est'], ['migjorn', 'sud'], ['garbí', 'sud-oest'], ['ponent', 'oest'], ['mestral', 'nord-oest']];
@@ -348,12 +504,13 @@ function ventDelPoligon(k, dir, v) {
   return PETRO.filter(p => { const d = distKm(m.lat, m.lng, p.lat, p.lng); if (d > 25 || dinsCaixa(m, p)) return false;
     return difAng(dir, rumbCap(m.lat, m.lng, p.lat, p.lng)) <= (d <= 12 ? 30 : 22.5); });
 }
+const poligonsProp = k => { const m = perK.get(k); return !!m && PETRO.some(p => distKm(m.lat, m.lng, p.lat, p.lng) <= 30); };
 const poligonsVeins = k => { const m = perK.get(k); return m ? PETRO.filter(p => dinsCaixa(m, p) || distKm(m.lat, m.lng, p.lat, p.lng) <= 3) : []; };
 // Vent observat: l'estació XEMA més propera amb anemòmetre (penalitza les de 2 m d'alçada)
 function ventAra(k) {
-  const m = perK.get(k); if (!m || !E.zona) return null;
+  const m = perK.get(k); if (!m || !esCat(k)) return null;
   const c = E.zona.xema.filter(e => e.vent && e.vent.length).map(e => [distKm(m.lat, m.lng, e.lat, e.lng) + (e.vent_alt === 2 ? 6 : 0), e]).sort((a, b) => a[0] - b[0])[0];
-  if (!c) return null;
+  if (!c || c[0] > 35) return null;
   const e = c[1], u = e.vent[e.vent.length - 1], hora = dataUTC(u[0]);
   return { est: e, dist: distKm(m.lat, m.lng, e.lat, e.lng), hora, v: ms2kmh(u[1]), dir: u[2], r: ms2kmh(u[3]), alt: e.vent_alt, vell: Date.now() - hora > 3 * 36e5 };
 }
@@ -381,66 +538,98 @@ function normalDia(k, iso, v) {
 }
 function plujaNormalDia(k, iso) { const n = ((Z && Z.normais[k]) || {}).p; if (!n) return null; const [y, m] = iso.split('-').map(Number); return n[m - 1] / new Date(y, m, 0).getDate(); }
 const estatDe = s => s === null || s === undefined ? 'sense' : s >= 75 ? 'be' : s >= 50 ? 'atencio' : 'alerta';
-function indicadors(k) {
+const scoreCalor = a7 => a7 === null || a7 === undefined ? null : Math.round(Math.max(0, Math.min(100, 100 - 12 * Math.max(0, Math.abs(a7) - 0.5))));
+const nomPunt = g => { const L = Z.gridL[String(g).slice(1)]; const m = L ? mesProper({ lat: L[0], lng: L[1] }, MUNIS) : null; return m ? m[1].n : ''; };
+// Fora de les estacions del Meteocat: temperatura i pluja dels últims 31 dies segons el model (Open-Meteo), com si fos una estació
+function estacioModel(k) {
+  const m = perK.get(k), v = E.prev.viu[k];
+  if (v && v.pas && v.pas.length) return { cod: 'om:' + k, nome: m.n, model: true, k, lat: m.lat, lng: m.lng, dias: v.pas, sh: [], shp: [], vent: [], hr: null };
+  const G = Z.grid[m.g]; if (!G) return null;
+  const avui = isoLocal(new Date()), dias = G.tm.map((_, i) => [afegirDies(G.d0, i), G.tm[i], G.tx[i], G.tn[i], G.p[i], G.et0[i]]).filter(r => r[0] < avui), L = Z.gridL[m.g.slice(1)] || [m.lat, m.lng];
+  return { cod: 'om:' + m.g, nome: nomPunt(m.g), model: true, punt: true, k: m.g, lat: L[0], lng: L[1], dias, sh: [], shp: [], vent: [], hr: null };
+}
+// lleu: només el que cal per pintar el mapa (sense llistes)
+function indicadors(k, lleu) {
   const m = perK.get(k), r = { k };
-  if (!Z || !m) return r;
-  // Aire
+  if (!m) return r;
+  // Aire: estació del Ministeri més propera amb índex
   const pa = mesProper(m, Z.ica.filter(e => e.ult && e.ult[1] > 0));
-  if (pa) {
+  if (pa && pa[0] <= 60) {
     const [d, e] = pa, cat = e.ult[1], hora = dataUTC(e.ult[0]);
     const prox = e.prev.filter(x => x[1] > 0 && dataUTC(x[0]) > hora && dataUTC(x[0]) - hora <= 24 * 36e5);
     const pitjorPrev = prox.length ? prox.reduce((a, x) => x[1] > a[1] ? x : a) : null;
     const h24 = e.h24.filter(x => x[1] > 0).map(x => x[1]);
-    r.aire = { est: e, dist: d, cat, per: e.ult[2], hora, parcial: !!e.ult[3], pitjor24: h24.length ? Math.max(...h24) : null, pitjorPrev,
-      score: [0, 100, 85, 65, 40, 20, 5][cat] };
+    r.aire = { est: e, dist: d, cat, per: e.ult[2], hora, parcial: !!e.ult[3], pitjor24: h24.length ? Math.max(...h24) : null, pitjorPrev, score: [0, 100, 85, 65, 40, 20, 5][cat] };
   }
-  // Calor i pluja (estació XEMA més propera)
-  const px = mesProper(m, E.zona.xema.filter(e => e.dias.length));
+  // Calor i pluja: estació del Meteocat a menys de 25 km (Catalunya) o, si no n'hi ha, el model
+  let px = esCat(k) ? mesProper(m, E.zona.xema.filter(e => e.dias.length)) : null;
+  if (px && px[0] > 25) px = null;
+  if (!px) { const em = estacioModel(k); if (em && em.dias.length) px = [distKm(m.lat, m.lng, em.lat, em.lng), em]; }
   if (px) {
     const [d, e] = px, kn = e.k || k, dies = e.dias.filter(x => x[1] !== null && x[1] !== undefined);
     const an = dies.map(x => [x[0], x[1] - normalDia(kn, x[0], 'tm'), x]).filter(x => isFinite(x[1]));
     const u7 = an.slice(-7), a7 = u7.length ? u7.reduce((s, x) => s + x[1], 0) / u7.length : null;
     const sh = e.sh.length ? e.sh[e.sh.length - 1] : null, ult = dies[dies.length - 1];
-    let score = a7 === null ? null : Math.round(Math.max(0, Math.min(100, 100 - 12 * Math.max(0, Math.abs(a7) - 0.5))));
+    let score = scoreCalor(a7);
     if (ult && ult[2] >= 35) score = Math.min(score, 35); else if (ult && ult[2] >= 32) score = Math.min(score, 60);
     if (ult && ult[3] <= -5) score = Math.min(score, 60);
-    r.calor = { est: e, dist: d, kn, an, a7, ult, ara: sh ? { t: sh[1], hora: dataUTC(sh[0]) } : null, score };
+    r.calor = { est: e, dist: d, kn, an, a7, ult, ara: sh ? { t: sh[1], hora: dataUTC(sh[0]) } : null, score, model: !!e.model };
     const fi = ult ? ult[0] : null;
     if (fi) {
       const ini = afegirDies(fi, -29), d30 = e.dias.filter(x => x[0] >= ini && x[0] <= fi && x[4] !== null && x[4] !== undefined);
       let nrm = 0; for (let i = 0; i < 30; i++) nrm += plujaNormalDia(kn, afegirDies(ini, i)) || 0;
       const suma = d30.reduce((s, x) => s + x[4], 0), uc = e.dias.slice().reverse().find(x => x[4] >= 1);
-      r.pluja = { suma, nrm, pct: nrm > 1 ? suma / nrm * 100 : null, ini, fi, ultPluja: uc ? uc[0] : null, est: e };
+      r.pluja = { suma, nrm, pct: nrm > 1 ? suma / nrm * 100 : null, ini, fi, ultPluja: uc ? uc[0] : null, est: e, model: !!e.model };
     }
+  } else {
+    // Resum de la graella (sense paquet de la província): anomalia de 7 dies i pluja de 30 dies
+    const L = Z.gridL[m.g.slice(1)];
+    if (L && L[2] !== null) r.calor = { a7: L[2], score: scoreCalor(L[2]), an: [], lleu: true, model: true };
+    if (L && L[3] !== null) r.pluja = { suma: L[3], nrm: L[4], pct: L[4] > 1 ? L[3] / L[4] * 100 : null, lleu: true, model: true };
   }
-  // Aigua
+  // Aigua: sequera (ACA), embassaments del seu sistema i pluja
   const seq = Z.seca[k];
   const sSeq = seq ? (SEQUERA[seq.hidro] || [0, 60])[1] : null;
-  const emb = E.zona.embass.map(x => Math.min(100, x.pct / x.media * 100));
+  const embs = (Z.emb_muni[k] || []).map(n => E.zona.embass.find(e => e.nome === n)).filter(Boolean);
+  const emb = embs.map(x => Math.min(100, x.pct / x.media * 100));
   const sEmb = emb.length ? emb.reduce((a, b) => a + b, 0) / emb.length : null;
   const sPl = r.pluja && r.pluja.pct !== null ? Math.min(100, r.pluja.pct) : null;
   const parts = [[sSeq, 0.4], [sEmb, 0.3], [sPl, 0.3]].filter(([v]) => v !== null);
   const pes = parts.reduce((a, [, w]) => a + w, 0);
-  const pr = mesProper(m, E.zona.rius);
-  r.aigua = { seq, sSeq, sEmb, sPl, riu: pr ? { dist: pr[0], r: pr[1] } : null, score: pes ? Math.round(parts.reduce((a, [v, w]) => a + v * w, 0) / pes) : null };
-  // Foc
-  const sat = (Z.foc_sat || []).map(x => Object.assign({}, x, { dist: distKm(m.lat, m.lng, x.lat, x.lng) }));
-  const reals = sat.filter(x => !x.ind && !x.persist), ara = Date.now();
-  const prop48 = reals.filter(x => x.dist <= 10 && ara - Date.parse(x.d + 'T' + x.h.slice(0, 2) + ':' + x.h.slice(2) + ':00Z') <= 48 * 36e5);
-  const prop7 = reals.filter(x => x.dist <= 25);
-  const fm = ((Z.foc || {}).munis || {})[k] || {};
-  r.foc = { sat, reals, prop48, prop7, industrials: sat.filter(x => x.ind || x.persist), muni: fm, bombers: (((Z.foc || {}).bombers || {}).munis || {})[k] || {},
-    score: prop48.length ? 25 : prop7.length ? 65 : 100 };
-  // Fons
+  const pr = lleu ? null : mesProper(m, E.zona.rius);
+  // Només amb la pluja (sense sequera ni embassaments), un mes sec és un avís, no una alerta: puntua entre 50 i 100
+  const score = !pes ? null : parts.length === 1 && sSeq === null && sEmb === null ? Math.round(50 + sPl / 2) : Math.round(parts.reduce((a, [v, w]) => a + v * w, 0) / pes);
+  r.aigua = { seq, sSeq, sEmb, sPl, embs, riu: pr && pr[0] <= 20 ? { dist: pr[0], r: pr[1] } : null, score, nomesPluja: parts.length === 1 && sSeq === null && sEmb === null };
+  // Foc: focus de calor dels satèl·lits (sense els industrials ni els que es repeteixen)
+  const ara = Date.now(), quan = x => Date.parse(x.d + 'T' + x.h.slice(0, 2) + ':' + x.h.slice(2) + ':00Z');
+  if (lleu) {
+    let n48 = 0, n7 = 0;
+    for (const x of Z.foc_sat) { if (x.ind || x.persist || Math.abs(x.lat - m.lat) > 0.3) continue; const d = distKm(m.lat, m.lng, x.lat, x.lng); if (d <= 25) n7++; if (d <= 10 && ara - quan(x) <= 48 * 36e5) n48++; }
+    r.foc = { n48, n7, prop48: { length: n48 }, prop7: { length: n7 }, score: n48 ? 25 : n7 ? 65 : 100, lleu: true };
+  } else {
+    const sat = Z.foc_sat.filter(x => Math.abs(x.lat - m.lat) < 0.6 && Math.abs(x.lng - m.lng) < 0.8).map(x => Object.assign({}, x, { dist: distKm(m.lat, m.lng, x.lat, x.lng) })).filter(x => x.dist <= 50);
+    const reals = sat.filter(x => !x.ind && !x.persist);
+    const prop48 = reals.filter(x => x.dist <= 10 && ara - quan(x) <= 48 * 36e5), prop7 = reals.filter(x => x.dist <= 25);
+    r.foc = { sat, reals, prop48, prop7, industrials: sat.filter(x => x.ind || x.persist), muni: Z.foc.munis[k] || {}, bombers: Z.foc.bombers.munis[k] || {}, score: prop48.length ? 25 : prop7.length ? 65 : 100 };
+  }
+  // Fons (de moment, només Catalunya)
   r.nitr = Z.nitratos.zona[k]; r.aq = Z.aquifer[k]; r.press = Z.pressoes[k] || {}; r.norm = Z.normais[k] || {}; r.refugis = Z.refugis[k] || 0;
   return r;
 }
-function recalcular() { E.ind = Z ? Object.fromEntries(MUNIS.map(m => [m.k, indicadors(m.k)])) : {}; }
+// Indicadors complets dels municipis de les províncies carregades; la resta es calculen a mesura que calen (per al mapa)
+function recalcular() { E.ind = {}; E.indL = {}; MUNIS.forEach(m => { if (E.provs[m.p]) E.ind[m.k] = indicadors(m.k); }); }
+const indDe = k => E.ind[k] || E.indL[k] || (E.indL[k] = indicadors(k, true));
+// Mínima prevista dels propers 3 dies: de la previsió (si n'hi ha) o del resum de la graella
+function minimaPrev(k) {
+  const ds = diesPrev(previsio(k)).slice(0, 3).filter(d => d.tn !== null);
+  if (ds.length) { const d = ds.reduce((a, x) => x.tn < a.tn ? x : a); return [d.tn, d.d]; }
+  const m = perK.get(k), L = m && Z.gridL[m.g.slice(1)]; return L && L[5] !== null ? [L[5], L[6]] : null;
+}
 function frasePluja(p) { return p === null || !isFinite(p) ? 'sense referència' : p < 50 ? 'molt per sota del normal' : p < 80 ? 'per sota del normal' : p <= 120 ? 'a prop del normal' : p <= 200 ? 'per sobre del normal' : 'molt per sobre del normal'; }
 function fraseTemp(a) { if (a === null || !isFinite(a)) return 'sense dades'; return Math.abs(a) < 1 ? 'a prop del normal' : (Math.abs(a) >= 3 ? 'molt ' : '') + (a > 0 ? 'més calorós que el normal' : 'més fred que el normal'); }
 // Resum de cada anell: estat, xifra i frase
 function anells(k) {
-  const I = E.ind[k] || {}, out = [];
+  const I = indDe(k), out = [];
   const A = I.aire;
   out.push({ id: 'aire', titol: 'L\'aire que respires', curt: 'Aire', score: A ? A.score : null, color: A ? ICA[A.cat][1] : null,
     gran: A ? ICA[A.cat][0] : '—', frase: A ? 'Mesurat a ' + nomEst(A.est.nome) + ', ' + horaH(A.hora) : 'Sense dades' });
@@ -448,10 +637,10 @@ function anells(k) {
   const seqTxt = W && W.seq ? (SEQUERA[W.seq.hidro] || [W.seq.hidro])[0] : '';
   out.push({ id: 'aigua', titol: 'L\'aigua de la teva zona', curt: 'Aigua', score: W ? W.score : null,
     gran: P && P.pct !== null ? nf(P.pct, 0) + '%' : seqTxt || '—', unitatGran: P && P.pct !== null ? 'de la pluja normal (30 dies)' : 'sequera',
-    frase: (seqTxt ? 'Sequera: ' + seqTxt.toLowerCase() : 'Sense estat de sequera') });
+    frase: seqTxt ? 'Sequera: ' + seqTxt.toLowerCase() : esCat(k) ? 'Sense estat de sequera' : P && P.model ? 'Estimació del model, 30 dies' : 'Pluja dels últims 30 dies' });
   const C = I.calor;
   out.push({ id: 'calor', titol: 'La temperatura', curt: 'Calor', score: C ? C.score : null,
-    gran: C && C.a7 !== null ? signe(C.a7) + ' °C' : '—', unitatGran: 'respecte al normal (7 dies)', frase: C && C.ara ? 'Ara ' + nf(C.ara.t, 1) + ' °C a ' + C.est.nome : 'Sense dades' });
+    gran: C && C.a7 !== null ? signe(C.a7) + ' °C' : '—', unitatGran: 'respecte al normal (7 dies)', frase: C && C.ara ? 'Ara ' + nf(C.ara.t, 1) + ' °C a ' + C.est.nome : C && C.model ? 'Estimació del model meteorològic' : 'Sense dades' });
   const F = I.foc;
   out.push({ id: 'foc', titol: 'Foc a prop?', curt: 'Foc', score: F ? F.score : null,
     gran: F ? (F.prop48.length ? F.prop48.length + ' ' + pl(F.prop48.length, 'focus', 'focus') : F.prop7.length ? F.prop7.length + ' ' + pl(F.prop7.length, 'focus', 'focus') : 'Cap') : '—',
@@ -460,7 +649,7 @@ function anells(k) {
   return out;
 }
 function titularDia(k) {
-  const m = perK.get(k), A = anells(k), I = E.ind[k] || {};
+  const m = perK.get(k), A = anells(k), I = indDe(k);
   const motius = [];
   A.forEach(a => {
     if (a.estat === 'atencio' || a.estat === 'alerta') {
@@ -550,25 +739,28 @@ function franjaAire(e) {
 function bala(v, ref, max, etiqueta, color) {
   return '<div class="bala" role="img" aria-label="' + esc(etiqueta) + '"><span class="b" style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%' + (color ? ';background:' + color : '') + '"></span><span class="t" style="left:calc(' + Math.min(100, ref / max * 100).toFixed(1) + '% - 1px)"></span></div>';
 }
-// Minimapa SVG de l'àrea (sense dependre de Leaflet)
-const BB = SNAP.base.bounds || [0.775, 40.935, 1.496, 41.353];
-function projectar(W, H) {
+// Minimapa SVG al voltant del municipi, amb la geometria de la seva província (sense dependre de Leaflet)
+// radi: km al voltant del municipi (per defecte, prou per veure'n els veïns)
+function bbMuni(k, radi) {
+  const m = perK.get(k), g = GEO[provDe(k)], f = g && g.perK.get(k);
+  const cy = f ? (f.bb[1] + f.bb[3]) / 2 : m.lat, cx = f ? (f.bb[0] + f.bb[2]) / 2 : m.lng, kx = Math.cos(cy * Math.PI / 180);
+  const mida = f ? Math.max((f.bb[2] - f.bb[0]) * kx, f.bb[3] - f.bb[1]) * 111 : 6;
+  const r = Math.max(radi || 0, Math.min(45, Math.max(9, mida * 1.5))) / 111;
+  return [cx - r / kx, cy - r * 0.72, cx + r / kx, cy + r * 0.72];
+}
+function projectar(W, H, BB) {
   const kx = Math.cos((BB[1] + BB[3]) / 2 * Math.PI / 180), dx = (BB[2] - BB[0]) * kx, dy = BB[3] - BB[1], s = Math.min(W / dx, H / dy);
   const ox = (W - dx * s) / 2, oy = (H - dy * s) / 2;
   return (lng, lat) => [ox + (lng - BB[0]) * kx * s, oy + (BB[3] - lat) * s];
 }
-let CAMI_CACHE = {};
-function camins(W, H) {
-  const clau = W + 'x' + H; if (CAMI_CACHE[clau]) return CAMI_CACHE[clau];
-  const P = projectar(W, H), out = {};
-  SNAP.base.features.forEach(f => { const g = f.geometry, pols = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-    out[f.properties.k] = pols.map(p => p.map(a => 'M' + a.map(([x, y]) => P(x, y).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('')).join(''); });
-  return (CAMI_CACHE[clau] = out);
-}
+const dinsBB = (b, BB) => !(b[2] < BB[0] || b[0] > BB[2] || b[3] < BB[1] || b[1] > BB[3]);
 function minimapa(W, H, opts) {
-  const cs = camins(W, H), P = projectar(W, H), o = opts || {};
-  let s = '<svg class="minimapa" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.etiqueta || 'Mapa de l\'àrea') + '">';
-  Object.entries(cs).forEach(([k, d]) => { const sel = k === o.k; s += '<path d="' + d + '" class="mm' + (sel ? ' sel' : '') + '"' + (o.color && o.color(k) ? ' style="fill:' + o.color(k) + '"' : '') + (o.tip ? ' data-tip="' + esc(o.tip(k)) + '" data-k="' + k + '"' : '') + '/>'; });
-  (o.punts || []).forEach(p => { const [x, y] = P(p.lng, p.lat); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (p.r || 4) + '" class="' + (p.cls || '') + '"' + (p.tip ? ' data-tip="' + esc(p.tip) + '"' : '') + '/>'; });
+  const o = opts || {}, k = o.k || E.muni, g = GEO[provDe(k)], BB = o.bb || bbMuni(k, o.radi), P = projectar(W, H, BB);
+  let s = '<svg class="minimapa" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.etiqueta || 'Mapa de la zona') + '">';
+  if (g) g.feats.forEach(f => { if (!dinsBB(f.bb, BB)) return;
+    const d = f.pols.map(p => p.map(a => 'M' + a.map(([x, y]) => P(x, y).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('')).join('');
+    s += '<path d="' + d + '" class="mm' + (f.k === o.k ? ' sel' : '') + '"' + (o.color && o.color(f.k) ? ' style="fill:' + o.color(f.k) + '"' : '') + (o.tip ? ' data-tip="' + esc(o.tip(f.k)) + '" data-k="' + f.k + '"' : '') + '/>'; });
+  else { const m = perK.get(k); if (m) { const [x, y] = P(m.lng, m.lat); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" class="mm sel"/>'; } }
+  (o.punts || []).forEach(p => { if (p.lng < BB[0] || p.lng > BB[2] || p.lat < BB[1] || p.lat > BB[3]) return; const [x, y] = P(p.lng, p.lat); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (p.r || 4) + '" class="' + (p.cls || '') + '"' + (p.tip ? ' data-tip="' + esc(p.tip) + '"' : '') + '/>'; });
   return s + '</svg>';
 }

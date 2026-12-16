@@ -1,35 +1,39 @@
-import json, sys, datetime
-D = sys.argv[1]
+"""Dades de Catalunya per a la pàgina: aire hora a hora (XVPCA), contractes ambientals (PSCP) i notícies.
+Ús: python3 -I build_snapshot.py <carpeta del projecte>   ->   data/cat/snap.json"""
+import json, sys, datetime, math, re, unicodedata, pathlib
+R = pathlib.Path(sys.argv[1]).resolve(); D = str(R / 'data')
 raw = json.load(open(D + '/snapshot_raw.json'))
-codes = json.load(open(D + '/codes.json'))            # nome -> CODIMUNI (6 dígitos)
-pts = json.load(open(D + '/munis_pts.json'))
-base = json.load(open(D + '/base_munis.json'))
 contr = json.load(open(D + '/contratos_raw.json'))
-# Municípios
-munis = []
-for p in pts:
-    munis.append({'n': p['n'], 'c': p['c'], 'k': codes[p['n']], 'lat': p['lat'], 'lng': p['lng']})
-munis.sort(key=lambda m: m['n'].lower().lstrip("l'").replace('el ', '').replace('la ', '').replace('les ', '').replace('els ', ''))
-xs, ys = [], []
-def _walk(c):
-    if isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
-    else:
-        for z in c: _walk(z)
-for f in base['features']: _walk(f['geometry']['coordinates'])
-base['bounds'] = [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)]
-for f in base['features']:
-    f['properties'] = {'n': f['properties']['n'], 'k': f['properties']['k']}
-# Ar: últimas 72 horas por poluente
+MUNIS = [m for m in json.load(open(D + '/es/munis.json')) if m['p'] in ('08', '17', '25', '43')]
+perK = {m['k']: m for m in MUNIS}
+def norm(s):
+    s = unicodedata.normalize('NFD', str(s or '').lower())
+    return ' '.join(re.sub(r"[^a-z0-9]+", ' ', ''.join(c for c in s if not unicodedata.combining(c))).split())
+def sense_art(n): return re.sub(r"^(l'|el |la |les |els )", '', n.strip(), flags=re.I)
+porNom = {}
+for m in MUNIS: porNom[norm(m['n'])] = m['k']; porNom[norm(sense_art(m['n']))] = m['k']
+def k_de_nom(n):
+    n = str(n or '')
+    if ',' in n: a, b = n.split(',', 1); n = b.strip() + ' ' + a.strip()
+    return porNom.get(norm(n)) or porNom.get(norm(sense_art(n))) or ''
+def dist(a, b, c, d): r = math.pi / 180; return math.hypot((d - b) * r * math.cos((a + c) / 2 * r), (c - a) * r) * 6371
+def proper(lat, lng): return min(MUNIS, key=lambda m: dist(lat, lng, m['lat'], m['lng']))['k']
+def coord(v, ref):
+    """Algunes files de l'XVPCA porten les coordenades sense el punt decimal: es tria la lectura més propera al municipi."""
+    t = str(v).strip()
+    if '.' in t: return float(t)
+    t = t.lstrip('-').split('.')[0]
+    c = [float(t[:i] + '.' + t[i:]) for i in range(0, 3)]
+    return min(c, key=lambda x: abs(x - ref)) if ref is not None else c[2]
+# Aire: últimes 72 hores per contaminant
 ar = []
 for s in raw['ar']:
     comdados = [d for d in sorted(s['dias']) if any(any(v is not None for v in x['h']) for x in s['dias'][d].values())]
     if not comdados: continue
     ult = datetime.date.fromisoformat(comdados[-1])
     dias = [(ult - datetime.timedelta(days=i)).isoformat() for i in (2, 1, 0)]
-    ini = dias[0]
     series = {}
-    pols = sorted({c for d in dias for c in s['dias'].get(d, {})})
-    for c in pols:
+    for c in sorted({c for d in dias for c in s['dias'].get(d, {})}):
         vals, un = [], ''
         for d in dias:
             x = s['dias'].get(d, {}).get(c)
@@ -37,20 +41,32 @@ for s in raw['ar']:
             else: vals += [None] * 24
         while vals and vals[-1] is None: vals.pop()
         series[c] = {'un': un, 'v': vals}
-    ar.append({'id': s['id'], 'nome': s['nome'], 'municipio': s['municipio'], 'lat': s['lat'], 'lng': s['lng'], 'tipo': s['tipo'], 'area': s['area'], 'ini': ini, 'series': series})
-# Contratos
-k2n = {v: k for k, v in codes.items()}
-out = []
-seen = set()
+    k = k_de_nom(s.get('municipio'))
+    lat = coord(s['lat'], perK[k]['lat'] if k else 41.5); lng = coord(s['lng'], perK[k]['lng'] if k else 1.8)
+    k = k or proper(lat, lng)
+    ar.append({'id': s['id'], 'nome': s['nome'], 'municipio': s['municipio'], 'lat': round(lat, 6), 'lng': round(lng, 6), 'tipo': s['tipo'], 'area': s['area'], 'ini': dias[0], 'series': series, 'k': k, 'p': k[:2]})
+# Contractes: abast municipal, comarcal o regional (província o tot Catalunya)
+NUTS = {'ES511': '08', 'ES512': '17', 'ES513': '25', 'ES514': '43'}
+COMARQUES = {norm(m['c']): m['c'] for m in MUNIS}
+REGIONAL = re.compile(r"^(Departament|Agència|Diputació|Generalitat|Forestal Catalana|Ferrocarrils de la Generalitat|Universitat|Institut Català|Servei Català|Consorci (Centre|del Parc|de Gestió|per a la Gestió)|Infraestructures|Àrea Metropolitana|Centre de Ciència|Centre Tecnològic|Parc Natural|Institut de Recerca|Fundació|Consell Català|Entitat Metropolitana|Ports de la Generalitat|Aigües Ter Llobregat|Agrupació|Patronat (Comarcal|de Turisme))", re.I)
+out, seen = [], set()
 for r in contr:
     key = (r['nom_organ'], r.get('codi_expedient'), (r.get('denominacio') or '').strip().lower())
     if key in seen: continue
     seen.add(key)
-    ine = (r.get('codi_ine10') or '')[:6]
+    o = r['nom_organ']; ine = (r.get('codi_ine10') or '')[:5]; pr = NUTS.get((r.get('codi_nuts') or '')[:5], '')
+    ab, k, cc = 'regional', '', ''
+    if re.match(r"Consell Comarcal|Conselh Generau d'Aran", o):
+        nc = norm(re.sub(r"^Consell Comarcal (de l'|del |dels |de la |de les |de )|^Conselh Generau d'Aran", '', o))
+        cc = COMARQUES.get(nc) or next((v for n, v in COMARQUES.items() if nc.startswith(n) or n.startswith(nc)), '') or ("Val d'Aran" if 'Aran' in o else '')
+        ab = 'comarcal' if cc else 'regional'
+    elif not REGIONAL.match(o) and ine in perK:
+        ab, k = 'municipal', ine
+    if ab == 'municipal': pr = k[:2]
+    elif ab == 'comarcal': pr = next((m['p'] for m in MUNIS if m['c'] == cc), pr)
     v = r.get('import_adjudicacio_sense') or r.get('pressupost_licitacio_sense')
-    out.append({'o': r['nom_organ'], 'k': ine if ine in k2n else '', 't': (r.get('denominacio') or '').strip(), 'd': r['data_publicacio_contracte'][:10],
-                'v': round(float(v), 2) if v else None, 'q': r.get('denominacio_adjudicatari') or '', 'u': (r.get('enllac_publicacio') or {}).get('url', ''),
-                'cpv': r.get('codi_cpv') or '', 'tipo': r.get('tipus_contracte') or '', 'f': r.get('fase_publicacio') or ''})
+    out.append({'o': o, 'k': k, 'ab': ab, 'cc': cc, 'pr': pr, 't': (r.get('denominacio') or '').strip(), 'd': r['data_publicacio_contracte'][:10],
+                'v': round(float(v), 2) if v else None, 'q': r.get('denominacio_adjudicatari') or '', 'u': (r.get('enllac_publicacio') or {}).get('url', ''), 'cpv': r.get('codi_cpv') or ''})
 # Notícias (selecionadas à mão; resumo próprio)
 noticias = [
   {'d': '2026-10-20', 'm': 'Reus', 'tema': 'residuos', 'fonte': 'Diari de Tarragona', 'u': 'https://www.diaridetarragona.com/reus/272700/veins-sant-josep-obrer-denuncien-abocament-il-legal-runa-i-restes-d-obra-recurrent.html',
@@ -77,10 +93,10 @@ import os
 auto = []
 if os.path.exists(D + '/noticies_auto.json'):
     na = json.load(open(D + '/noticies_auto.json'))
-    auto = [{k: x[k] for k in ('d', 't', 'fonte', 'u', 'k', 'm', 'tema')} for x in na.get('items', [])]
-snap = {'noticiasData': '2026-12-11', 'gerado': raw['gerado'], 'municipios': munis, 'base': base, 'ar': ar, 'contratos': out, 'noticias': noticias, 'noticias_auto': auto,
-        'noticiasAutoData': na.get('gerado', '') if auto else ''}
+    auto = [{k: x.get(k, '') for k in ('d', 't', 'fonte', 'u', 'k', 'm', 'tema', 'pr')} for x in na.get('items', [])]
+snap = {'noticiasData': '2026-12-11', 'gerado': raw['gerado'], 'ar': ar, 'contratos': out, 'noticias': noticias, 'noticias_auto': auto, 'noticiasAutoData': na.get('gerado', '') if auto else ''}
+(R / 'data/cat').mkdir(parents=True, exist_ok=True)
 s = json.dumps(snap, ensure_ascii=False, separators=(',', ':'))
-open(D + '/snapshot.json', 'w').write(s)
-print('bytes', len(s), '| munis', len(munis), '| ar', len(ar), '| contratos', len(out), '| noticias', len(noticias), '+ auto', len(auto))
-print('ar ini/len', [(a['nome'][:12], a['ini'], max(len(v['v']) for v in a['series'].values())) for a in ar][:4])
+open(R / 'data/cat/snap.json', 'w').write(s)
+from collections import Counter
+print('bytes', len(s), '| ar', len(ar), '| contractes', len(out), Counter(c['ab'] for c in out), '| notícies', len(noticias), '+ auto', len(auto))

@@ -1,6 +1,6 @@
-# Alè · actualitza les dades oficials cada hora i publica la web a GitHub Pages.
+# Aura · actualitza les dades oficials cada hora i publica la web a GitHub Pages.
 # Cal activar-ho un cop: Settings → Pages → Build and deployment → Source: «GitHub Actions».
-name: Alè · actualitza i publica
+name: Aura · actualitza i publica
 
 on:
   schedule:
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -29,12 +29,25 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      # Les dades de l'execució anterior (graella de tot l'Estat, que es renova 1/24 cada hora,
+      # previsió, pol·len, mar, notícies…): així cada hora només es baixa el que toca.
+      - name: Recupera les dades de l'última hora
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            data/es/viu.json
+            data/cat
+            data/cache
+            data/noticies_auto.json
+          key: aura-dades-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: aura-dades-
       - name: Baixa les dades oficials i munta la pàgina
         run: python3 scripts/atualizar.py .
       - name: Prepara la web
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp -r dades _site/dades
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
           path: _site
@@ -47,7 +60,7 @@ jobs:
           if [ "$(date -u +%u%H)" = "103" ]; then
             git config user.name "aura-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.html data
+            git add index.html data dades
             git diff --cached --quiet || { git commit -m "Còpia setmanal de dades $(date -u +%F)" && git push; }
           fi
 
