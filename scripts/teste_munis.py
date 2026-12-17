@@ -19,7 +19,7 @@ mostra = []
 for p, ms in sorted(per.items()):
     n = N * 4 if p in ('08', '17', '25', '43') else N
     mostra += [max(ms, key=lambda m: m['pop'])] + random.sample(ms, min(n, len(ms)))
-RUTES = ['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'temps', 'vent', 'camp']
+RUTES = ['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'temps', 'vent', 'camp', 'camp-tractar', 'camp-salut', 'camp-reg']
 dolents, errors = [], []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})

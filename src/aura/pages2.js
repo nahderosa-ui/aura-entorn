@@ -338,7 +338,7 @@ function pgInfo() {
     '<li>' + ico('calor') + '<div><b>Calor</b>: com s\'allunya la temperatura dels últims 7 dies del normal; baixa més si l\'últim dia ha fet més de 32 o 35 °C o ha glaçat fort. A Catalunya es fa amb les estacions del Meteocat i l\'Atles Climàtic (1991–2020); a la resta, amb el model meteorològic i el WorldClim (1970–2000).</div></li>' +
     '<li>' + ico('foc') + '<div><b>Foc</b>: focus de calor dels satèl·lits a menys de 25 km (7 dies) o de 10 km (48 hores), sense comptar les torxes industrials ni els que es repeteixen al mateix lloc.</div></li>' +
     '<li>' + ico('vent') + '<div><b>Vent</b> (no és un anell): a Catalunya, l\'estació del Meteocat més propera amb anemòmetre; a la resta, la previsió per a l\'hora actual. Prop de Tarragona diu si l\'aire ve d\'un polígon petroquímic (±30° a menys de 12 km, ±22,5° més lluny, a menys de 25 km i a més de 3 km/h).</div></li>' +
-    '<li>' + ico('camp') + '<div><b>Camp</b> (no és un anell): previsió d\'Open-Meteo; finestres per tractar amb vent de 2 a 11 km/h, ratxes de menys de 25, sense pluja, entre 4 i 25 °C i humitat del 40% o més; balanç d\'aigua amb la pluja i l\'evapotranspiració.</div></li></ul>' +
+    '<li>' + ico('camp') + '<div><b>Camp</b> (no és un anell): previsió d\'Open-Meteo; finestres per tractar amb vent de 2 a 11 km/h, ratxes de menys de 25, sense pluja, entre 4 i 25 °C i humitat del 40% o més. Reg amb el mètode FAO-56 (ET0 × coeficient de cultiu, pluja aprofitable, aigua útil del sòl i eficiència del reg). Risc de plagues i malalties amb regles de sanitat vegetal (taula de Mills, regla dels tres deus, criteri Hutton, índex de Gubler i Thomas) aplicades a la previsió. Sembra amb la temperatura de la terra a 6 cm i les mínimes de germinació de Harrington.</div></li></ul>' +
     '<p class="m">75 o més = Bé · de 50 a 74 = Atenció · menys de 50 = Alerta. És una lectura orientativa d\'Aura, no un índex oficial.</p></div>' +
     '<div class="bloc"><h2>D\'on surten les dades</h2><div class="taula"><table><thead><tr><th>Dada</th><th>Font</th><th>Estat ara</th></tr></thead><tbody>' + F.map(([d, f, u, e]) => '<tr><td>' + esc(d) + '</td><td>' + (u ? enllac(u, esc(f)) : esc(f)) + '</td><td>' + e + '</td></tr>').join('') + '</tbody></table></div>' +
     '<p><button class="btn" id="actualitza">Actualitza ara</button> <a class="btn" href="#/legal">Qui som, condicions i privacitat</a></p><p class="m">Aura consulta en directe la previsió i el pol·len del municipi triat i, a Catalunya, el temps observat, l\'aigua, l\'aire hora a hora i els contractes. La resta ve de la còpia que el servidor renova cada hora. Dins de Claude només mostra la còpia guardada.</p></div>' +
@@ -347,12 +347,12 @@ function pgInfo() {
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
 
 // ================================================================== Encaminador
-const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
+const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], 'camp-tractar': [pgCampTractar], 'camp-salut': [pgCampSalut, postCampSalut], 'camp-reg': [pgCampReg, postCampReg], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
 let rutaAnterior = '';
 function renderitzar(mateixa) {
   amagarTip();
   let r = ruta();
-  if (['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'camp', 'temps'].includes(r) && !E.muni) r = 'inici';
+  if ((['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'temps'].includes(r) || r.startsWith('camp')) && !E.muni) r = 'inici';
   if (r === 'actua' && E.sub === 'noticies') E.sub = 'accions';
   pintarNav(); pintarEstat();
   const pm = $('#pg-mapa'), app = $('#app');
@@ -361,7 +361,7 @@ function renderitzar(mateixa) {
   let [pg, post] = PAGINES[r] || PAGINES.inici;
   // Les pàgines d'un municipi esperen el paquet de dades de la seva província
   const p = provDe(E.muni);
-  if (E.muni && !E.provs[p] && ['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'camp', 'temps', 'actua', 'noticies'].includes(r)) {
+  if (E.muni && !E.provs[p] && (['avui', 'aire', 'aigua', 'calor', 'foc', 'fons', 'vent', 'temps', 'actua', 'noticies'].includes(r) || r.startsWith('camp'))) {
     const err = E.provErr[p];
     pg = () => '<section class="pg carrega"><div class="benv-aura petita" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><span class="nucli"></span></div>' +
       (err ? '<h1>No s\'han pogut baixar les dades</h1><p class="sub">' + esc(perK.get(E.muni).n) + ': ' + esc(err) + '.</p><p><button class="btn primari" id="tornaProv">Torna-ho a provar</button></p>'
@@ -375,7 +375,7 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', 'camp-tractar': 'Quan pots tractar', 'camp-salut': 'Plagues i malalties', 'camp-reg': 'Reg', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
   document.title = r === 'inici' ? tit : tit + ' · Aura';
 }
 

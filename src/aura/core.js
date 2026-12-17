@@ -433,7 +433,7 @@ function horesPrev(P, max) {
   if (!P) return [];
   const ara = Date.now(), out = [];
   for (let i = 0; i < P.h.t.length; i++) { const t = new Date(P.h0.getTime() + i * 36e5); if (t.getTime() + 36e5 <= ara) continue;
-    out.push({ i, t, temp: P.h.t[i], hr: P.h.hr[i], pp: P.h.pp[i], p: P.h.p[i], v: P.h.v[i], dv: P.h.dv[i], r: P.h.r[i] }); if (out.length >= (max || 72)) break; }
+    out.push({ i, t, temp: P.h.t[i], hr: P.h.hr[i], pp: P.h.pp[i], p: P.h.p[i], v: P.h.v[i], dv: P.h.dv[i], r: P.h.r[i], ts: P.h.ts ? P.h.ts[i] ?? null : null }); if (out.length >= (max || 72)) break; }
   return out;
 }
 // Dies de previsió a partir d'avui
@@ -449,7 +449,7 @@ async function carregarPrevisio(k, silenci) {
   try {
     // 31 dies passats: pluja, temperatura i evapotranspiració del model per a on no hi ha estacions del Meteocat
     const q = new URLSearchParams({ latitude: m.lat, longitude: m.lng, timezone: 'auto', wind_speed_unit: 'kmh', forecast_hours: 72, forecast_days: 7, past_days: 31,
-      hourly: 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
+      hourly: 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,soil_temperature_6cm',
       daily: 'temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,et0_fao_evapotranspiration,uv_index_max,cloud_cover_mean' });
     const r = await fetch(OM + '?' + q, { signal: ctl.signal }); if (!r.ok) throw new Error('error ' + r.status);
     const j = await r.json(), H = j.hourly, D = j.daily, off = (j.utc_offset_seconds || 0) * 1000, utc = s => Date.parse(s + ':00Z') - off;
@@ -457,7 +457,7 @@ async function carregarPrevisio(k, silenci) {
     const sl = a => a.slice(i0, i0 + 72), avui = isoLocal(new Date(Date.now() + off + new Date().getTimezoneOffset() * 6e4));
     let j0 = D.time.indexOf(avui); if (j0 < 0) j0 = D.time.length - 7;
     const P = { font: 'viu', gerado: new Date().toISOString(), h0: new Date(utc(H.time[i0])), d0: D.time[j0], pa0: D.time[0],
-      h: { t: sl(H.temperature_2m), hr: sl(H.relative_humidity_2m), pp: sl(H.precipitation_probability), p: sl(H.precipitation), v: sl(H.wind_speed_10m), dv: sl(H.wind_direction_10m), r: sl(H.wind_gusts_10m) },
+      h: { t: sl(H.temperature_2m), hr: sl(H.relative_humidity_2m), pp: sl(H.precipitation_probability), p: sl(H.precipitation), v: sl(H.wind_speed_10m), dv: sl(H.wind_direction_10m), r: sl(H.wind_gusts_10m), ts: sl(H.soil_temperature_6cm || []) },
       d: { tx: D.temperature_2m_max.slice(j0), tn: D.temperature_2m_min.slice(j0), p: D.precipitation_sum.slice(j0), pp: D.precipitation_probability_max.slice(j0), r: D.wind_gusts_10m_max.slice(j0), et0: D.et0_fao_evapotranspiration.slice(j0), uv: D.uv_index_max.slice(j0), nu: D.cloud_cover_mean.slice(j0) },
       pa: D.precipitation_sum.slice(0, j0), ea: D.et0_fao_evapotranspiration.slice(0, j0),
       pas: D.time.slice(0, j0).map((d, i) => [d, D.temperature_2m_mean[i], D.temperature_2m_max[i], D.temperature_2m_min[i], D.precipitation_sum[i], D.et0_fao_evapotranspiration[i]]) };

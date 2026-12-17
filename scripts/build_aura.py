@@ -5,7 +5,7 @@ import base64, hashlib, json, pathlib, re, sys
 R = pathlib.Path(sys.argv[1])
 snap = json.loads((R / 'data/snap.json').read_text())
 tpl = (R / 'src/aura/index.html').read_text()
-codi = '\n'.join((R / 'src/aura' / f).read_text() for f in ('core.js', 'astro.js', 'pages.js', 'pages3.js', 'pages2.js'))
+codi = '\n'.join((R / 'src/aura' / f).read_text() for f in ('core.js', 'astro.js', 'pages.js', 'pages3.js', 'camp.js', 'pages2.js'))
 js = json.dumps(snap, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 assert tpl.count('__SNAPSHOT__') == 1 and tpl.count('/*__CODI__*/') == 1 and tpl.count('<!--__CSP__-->') == 1
 html = tpl.replace('/*__CODI__*/', codi).replace('__SNAPSHOT__', js)

@@ -24,7 +24,7 @@ const CLAU_MUNI = 'aura.municipi', CLAU_VIST = 'aura.benvinguda';
 function ruta() { const h = location.hash.replace(/^#\/?/, '').split('?')[0]; return h || (E.muni && lerLS(CLAU_VIST) ? 'avui' : 'inici'); }
 function anar(r) { if (location.hash === '#/' + r) renderitzar(); else location.hash = '#/' + r; }
 function pintarNav() {
-  const r = ruta(), base = ['aire', 'aigua', 'calor', 'foc', 'fons'].includes(r) ? 'avui' : r === 'vent' ? 'temps' : r;
+  const r = ruta(), base = ['aire', 'aigua', 'calor', 'foc', 'fons'].includes(r) ? 'avui' : r === 'vent' ? 'temps' : r.startsWith('camp') ? 'camp' : r;
   const enllac = (id, txt, ic) => '<a href="#/' + id + '" class="' + (base === id ? 'on' : '') + '"' + (base === id ? ' aria-current="page"' : '') + '>' + ico(ic) + '<span>' + txt + '</span></a>';
   $('#nav').innerHTML = NAV.map(([id, txt, ic]) => enllac(id, txt, ic)).join('');
   const mes = NAV.filter(n => !n[3]).some(n => n[0] === base);

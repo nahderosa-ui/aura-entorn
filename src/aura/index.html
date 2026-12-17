@@ -399,6 +399,44 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .fv-m b{font-size:11px;font-weight:700;color:var(--tinta);text-shadow:0 0 3px var(--sup),0 0 3px var(--sup)}
 .fv-m .calma{width:12px;height:12px;border-radius:50%;border:3px solid var(--c-vent)}
 
+/* Al camp: el teu camp, tauler i pàgines de detall */
+.perfil-camp .pc-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.perfil-camp .pc-cap h2{margin:0}.perfil-camp .pc-cap p{margin:0}
+.pc-camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
+.pc-camps label,.pc-esc{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:650;color:var(--t2)}
+.pc-camps select,.pc-camps input{min-height:42px;padding:8px 12px;font-size:15px;color:var(--tinta);font-weight:500}
+.amb-u{display:flex;align-items:center;gap:8px}.amb-u input{max-width:110px}.amb-u small{font-weight:500}
+.seg{display:flex;border:1px solid var(--linia);border-radius:12px;overflow:hidden;min-height:42px}
+.seg button{flex:1;border:0;background:var(--sup);font:inherit;font-size:14px;font-weight:600;color:var(--t2);padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--fons)}
+.tauler{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.tl{display:flex;flex-direction:column;gap:4px;background:var(--sup);border:1px solid var(--linia);border-left:5px solid var(--eix);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--tinta);box-shadow:var(--ombra);transition:transform .18s,border-color .18s}
+.tl:hover{transform:translateY(-2px)}
+.tl.be{border-left-color:var(--be)}.tl.atencio{border-left-color:var(--atencio)}.tl.alerta{border-left-color:var(--alerta)}.tl.info{border-left-color:var(--c-camp)}
+.tl-cap{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.02em}
+.tl-cap .ico{width:17px;height:17px;color:var(--c-camp)}
+.tl-gran{font:700 20px/1.2 var(--arr);letter-spacing:-.01em}
+.tl-que{margin:0;font-size:14px;line-height:1.4;color:var(--tinta);flex:1}
+.tl-mes{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;color:var(--t2);margin-top:4px}
+.tl-mes .ico{width:15px;height:15px}
+@media(max-width:520px){.tauler{grid-template-columns:1fr}.tl-gran{font-size:18px}}
+.finestres{list-style:none;padding:0;margin:6px 0 12px}
+.finestres li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px;border-radius:12px;margin:5px 0;background:color-mix(in srgb,var(--be) 12%,var(--sup))}
+.finestres .ico{width:17px;height:17px;color:var(--be)}
+table.hores td,table.reg td,table.sembra td{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hores td:last-child{white-space:normal;min-width:180px}
+td.av{color:light-dark(#8a5a00,#f5c451);font-weight:700}
+tr.sel td{background:color-mix(in srgb,var(--c-camp) 12%,var(--sup))}
+table.sols td,table.cultius td{min-width:110px}
+.bloc h3{font-size:15px;margin:16px 0 4px}
+.plaga details{margin-top:4px;font-size:14px}.plaga details summary{font-size:13.5px;min-height:30px}
+.plaga details p{margin:6px 0}
+.obl{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:light-dark(#b42324,#f07a7b);margin:2px 0}
+.obl .ico{width:15px;height:15px}
+.pl-g{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sembra-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:8px 0}.sembra-g>b{min-width:190px;font-size:14px}.sembra-g>div{display:flex;flex-wrap:wrap;gap:6px}
+.xs{font-size:13.5px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--suau)}
+.xs.be{background:color-mix(in srgb,var(--be) 16%,var(--sup))}.xs.atencio{background:color-mix(in srgb,var(--atencio) 20%,var(--sup))}.xs.alerta{background:color-mix(in srgb,var(--alerta) 12%,var(--sup));color:var(--t2)}
 /* Benvinguda: zona ara */
 .zona-ara{margin:26px auto 4px;max-width:900px}
 .zona-ara .eyebrow{justify-content:center;margin-bottom:10px}
