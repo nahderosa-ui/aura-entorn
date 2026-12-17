@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sn6bTMhPSZYa4w4ZyFx8EqnRmI7HYMRUqED5WhaLyr4=' 'sha256-64I3QGPJfV39juiJCvTAsiEY4Mnt6xL7xO/g6ssdKiM=' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data: https://www.ign.es https://cdn.jsdelivr.net; connect-src 'self' https://analisi.transparenciacatalunya.cat https://api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sn6bTMhPSZYa4w4ZyFx8EqnRmI7HYMRUqED5WhaLyr4=' 'sha256-HmRD5DFk74Wg1/t3g18k4N6EhCFQLt86lVFPEn9dNd4=' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data: https://www.ign.es https://cdn.jsdelivr.net; connect-src 'self' https://analisi.transparenciacatalunya.cat https://api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Aura · Com està l'entorn on vius?</title>
 <meta name="description" content="Aura: com estan avui l'aire, l'aigua, la calor, el foc i el vent del teu municipi, a tot Espanya, i la previsió per al camp, amb dades oficials obertes.">
@@ -400,8 +400,6 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .fv-m .calma{width:12px;height:12px;border-radius:50%;border:3px solid var(--c-vent)}
 
 /* Al camp: el teu camp, tauler i pàgines de detall */
-.perfil-camp .pc-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
-.perfil-camp .pc-cap h2{margin:0}.perfil-camp .pc-cap p{margin:0}
 .pc-camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
 .pc-camps label,.pc-esc{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:650;color:var(--t2)}
 .pc-camps select,.pc-camps input{min-height:42px;padding:8px 12px;font-size:15px;color:var(--tinta);font-weight:500}
@@ -409,17 +407,6 @@ a.bloc.eina-l{display:flex;align-items:center;gap:14px}
 .seg{display:flex;border:1px solid var(--linia);border-radius:12px;overflow:hidden;min-height:42px}
 .seg button{flex:1;border:0;background:var(--sup);font:inherit;font-size:14px;font-weight:600;color:var(--t2);padding:0 10px}
 .seg button[aria-pressed=true]{background:var(--tinta);color:var(--fons)}
-.tauler{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
-.tl{display:flex;flex-direction:column;gap:4px;background:var(--sup);border:1px solid var(--linia);border-left:5px solid var(--eix);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--tinta);box-shadow:var(--ombra);transition:transform .18s,border-color .18s}
-.tl:hover{transform:translateY(-2px)}
-.tl.be{border-left-color:var(--be)}.tl.atencio{border-left-color:var(--atencio)}.tl.alerta{border-left-color:var(--alerta)}.tl.info{border-left-color:var(--c-camp)}
-.tl-cap{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.02em}
-.tl-cap .ico{width:17px;height:17px;color:var(--c-camp)}
-.tl-gran{font:700 20px/1.2 var(--arr);letter-spacing:-.01em}
-.tl-que{margin:0;font-size:14px;line-height:1.4;color:var(--tinta);flex:1}
-.tl-mes{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;color:var(--t2);margin-top:4px}
-.tl-mes .ico{width:15px;height:15px}
-@media(max-width:520px){.tauler{grid-template-columns:1fr}.tl-gran{font-size:18px}}
 .finestres{list-style:none;padding:0;margin:6px 0 12px}
 .finestres li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px;border-radius:12px;margin:5px 0;background:color-mix(in srgb,var(--be) 12%,var(--sup))}
 .finestres .ico{width:17px;height:17px;color:var(--be)}
@@ -437,6 +424,70 @@ table.sols td,table.cultius td{min-width:110px}
 .sembra-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:8px 0}.sembra-g>b{min-width:190px;font-size:14px}.sembra-g>div{display:flex;flex-wrap:wrap;gap:6px}
 .xs{font-size:13.5px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--suau)}
 .xs.be{background:color-mix(in srgb,var(--be) 16%,var(--sup))}.xs.atencio{background:color-mix(in srgb,var(--atencio) 20%,var(--sup))}.xs.alerta{background:color-mix(in srgb,var(--alerta) 12%,var(--sup));color:var(--t2)}
+.subnav{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding:2px 0 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--linia);background:var(--sup);font-weight:600;font-size:14px;color:var(--t2);text-decoration:none}
+.subnav a .ico{width:16px;height:16px}
+.subnav a:hover{color:var(--tinta)}
+.subnav a[aria-current=page]{background:var(--tinta);border-color:var(--tinta);color:var(--fons)}
+.cap-detall.compacte{margin-bottom:10px}.cap-detall.compacte .cap-ico{width:64px;height:64px}.cap-detall.compacte .cap-ico .ico{width:30px;height:30px}
+.cap-detall.compacte h1{font-size:clamp(26px,4.2vw,38px)}
+@media(max-width:620px){.cap-detall.compacte .cap-ico{display:none}.cap-detall.compacte{margin-top:4px}}
+.perfil-camp>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:30px}
+.perfil-camp>summary::-webkit-details-marker{display:none}
+.perfil-camp>summary>.ico{width:22px;height:22px;color:var(--c-camp);flex:none}
+.pc-resum{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}.pc-resum b{font-size:16px}.pc-resum span{font-size:13.5px;color:var(--t2)}
+.pc-canvi{flex:none;font-size:13.5px;font-weight:650;padding:6px 14px;border-radius:99px;border:1px solid var(--linia)}
+.perfil-camp[open] .pc-canvi{background:var(--tinta);color:var(--fons);border-color:var(--tinta)}
+.perfil-camp[open]>summary{margin-bottom:8px}
+.anells-camp{margin:12px 0}
+.anells-camp .tanell-gran{font-size:18px}
+@media(max-width:860px){.anells-camp{grid-template-columns:repeat(2,1fr)}}
+.fer-avui{list-style:none;padding:0;margin:4px 0 0}
+.fer-avui li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;margin:6px 0;background:var(--suau);border-left:4px solid var(--eix)}
+.fer-avui li.be{border-left-color:var(--be);background:color-mix(in srgb,var(--be) 9%,var(--sup))}
+.fer-avui li.atencio{border-left-color:var(--atencio);background:color-mix(in srgb,var(--atencio) 12%,var(--sup))}
+.fer-avui li.alerta{border-left-color:var(--alerta);background:color-mix(in srgb,var(--alerta) 10%,var(--sup))}
+.fer-avui li.info{border-left-color:var(--c-camp)}
+.fa-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sup)}.fa-ico .ico{width:19px;height:19px;color:var(--c-camp)}
+.fa-t{flex:1;font-size:15px;line-height:1.4;font-weight:550}
+.fer-avui a{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--t2)}.fer-avui a:hover{background:var(--sup);color:var(--tinta)}.fer-avui a .ico{width:18px;height:18px}
+.setmana-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 8px}
+.sd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:14px;background:var(--suau);text-align:center;min-width:0}
+.sd.avui{outline:2px solid var(--c-camp);outline-offset:-2px}
+.sd>b{font-size:13px}.sd>.ico{width:26px;height:26px;color:var(--t2)}
+.sd-t{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.sd-t small{font-weight:500;color:var(--t2)}
+.sd-p{font-size:12px;color:light-dark(#1d5fa8,#7fb6f0);font-weight:600;white-space:nowrap}.sd-p small{color:var(--t2);font-weight:500}
+.sd-mk{display:flex;gap:2px;min-height:20px}.mk .ico{width:18px;height:18px}.mk.alerta .ico{color:var(--alerta)}.mk.atencio .ico{color:light-dark(#b97d00,var(--atencio))}
+.tr{font-size:11px;font-weight:700;padding:2px 6px;border-radius:99px;color:var(--t2);white-space:nowrap}
+.tr.si{background:color-mix(in srgb,var(--be) 18%,var(--sup));color:light-dark(#08761a,#5fd572)}.tr.no{background:color-mix(in srgb,var(--alerta) 12%,var(--sup))}
+@media(max-width:620px){.setmana-c{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.plegable{padding-top:0;padding-bottom:0}
+.plegable>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:56px}
+.plegable>summary::-webkit-details-marker{display:none}
+.plegable>summary h2{margin:0;font-size:17px}
+.plegable>summary .ico{width:18px;height:18px;transform:rotate(90deg);transition:transform .2s;color:var(--t2)}
+.plegable[open]>summary .ico{transform:rotate(-90deg)}
+.plegable[open]{padding-bottom:16px}
+.sub-pleg{margin:10px 0 4px}.sub-pleg>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:650;font-size:14px;list-style:none;min-height:36px}
+.sub-pleg>summary::-webkit-details-marker{display:none}.sub-pleg>summary .ico{width:15px;height:15px;transform:rotate(90deg)}.sub-pleg[open]>summary .ico{transform:rotate(-90deg)}
+.sec-t{display:flex;align-items:center;gap:8px;font-size:17px;margin:18px 0 8px}.sec-t .ico{width:19px;height:19px}
+.sec-t.alerta .ico{color:var(--alerta)}.sec-t.atencio .ico{color:light-dark(#b97d00,var(--atencio))}
+.pl-llista{background:var(--sup);border:1px solid var(--linia);border-radius:18px;overflow:hidden}
+.pl-fila{border-top:1px solid var(--linia);padding:0 14px}.pl-fila:first-child{border-top:0}
+.pl-fila>summary{display:grid;grid-template-columns:84px 1fr auto auto;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;min-height:54px;padding:6px 0}
+.pl-fila>summary::-webkit-details-marker{display:none}
+.pl-fila>summary b{font-size:15px}.pl-fila>summary .m{grid-column:2/3;grid-row:2;font-size:13px;margin:0}
+.pl-fila>summary>.ico{width:16px;height:16px;transform:rotate(90deg);color:var(--t2);grid-row:1/3;grid-column:4}
+.pl-fila[open]>summary>.ico{transform:rotate(-90deg)}
+.pl-fila>summary .tag{grid-row:1/3;justify-self:start}
+@media(max-width:520px){.pl-fila>summary{grid-template-columns:1fr auto auto}.pl-fila>summary .tag{display:none}.pl-fila>summary .m{grid-column:1/2}}
+.obl-mini .ico{width:16px;height:16px;color:light-dark(#b42324,#f07a7b)}.obl-mini{grid-row:1/3;grid-column:3}
+.pl-fila[open]{padding-bottom:12px}.pl-fila p{font-size:14px}
+.dues.fitxes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fitxes .bloc{margin:0}.fitxes h3{margin:2px 0 6px;font-size:17px}
+@media(max-width:700px){.dues.fitxes{grid-template-columns:1fr}}
+.sembra-g b.be{color:light-dark(#08761a,#5fd572)}.sembra-g b.atencio{color:light-dark(#8a5a00,#f5c451)}.sembra-g b.alerta{color:light-dark(#b42324,#f07a7b)}
+.nota-camp{text-align:center;margin-top:18px}
 /* Benvinguda: zona ara */
 .zona-ara{margin:26px auto 4px;max-width:900px}
 .zona-ara .eyebrow{justify-content:center;margin-bottom:10px}
@@ -2278,6 +2329,12 @@ const CULT = [
     crit: "Quan es formen els tubercles, després de la floració." },
   { id: 'ceba', n: 'Ceba i all', g: 'horta', t: 'hort', kc: [.70, .70, .85, 1, 1.05, .90, .75, 0, 0, .70, .70, .70], zr: .3, p: .30,
     crit: "Quan el bulb engreixa. Deixa de regar unes setmanes abans de collir perquè es conservi." },
+  { id: 'flors', n: 'Flors de tall (rosa, clavell, gerbera…)', g: 'flors', t: 'flor', kc: [.60, .60, .70, .85, .95, 1, 1, 1, .90, .80, .70, .60], zr: .4, p: .40, aprox: true,
+    crit: "De quan es forma el botó floral fins a collir: amb set, les tiges surten curtes i les flors, petites. Rega sense mullar les flors (botritis)." },
+  { id: 'aromatiques', n: 'Aromàtiques mediterrànies (romaní, farigola, lavanda, sàlvia)', g: 'aromatiques', t: 'flor', kc: [.30, .30, .35, .40, .45, .45, .45, .45, .40, .35, .30, .30], zr: .4, p: .60, aprox: true,
+    crit: "Només els primers mesos després de plantar. Un cop arrelades aguanten la sequera, i pateixen més per excés d'aigua que per falta." },
+  { id: 'aromtendres', n: 'Aromàtiques tendres (alfàbrega, julivert, menta)', g: 'aromatiques', t: 'flor', kc: [.70, .70, .75, .85, .90, .95, .95, .95, .90, .80, .70, .70], zr: .3, p: .35, aprox: true,
+    crit: "Tot el cicle: amb set, l'alfàbrega s'espiga i la menta s'endureix. L'alfàbrega només fa de maig a octubre." },
   { id: 'cereal', n: 'Blat i ordi', g: 'cereals', t: 'extensiu', kc: [.70, .75, .95, 1.15, 1.10, .40, 0, 0, 0, 0, .40, .60], zr: 1, p: .55,
     crit: "De l'encanyat a l'espigat (de març a maig)." },
   { id: 'panis', n: 'Panís (blat de moro)', g: 'cereals', t: 'extensiu', kc: [0, 0, 0, .30, .35, .80, 1.20, 1.20, .70, 0, 0, 0], zr: 1, p: .55,
@@ -2288,7 +2345,7 @@ const CULT = [
     crit: "Els dos primers estius després de plantar; després, les plantes mediterrànies aguanten força la sequera." },
   { id: 'testos', n: 'Testos i jardineres', g: 'jardi', t: 'test', kc: Array(12).fill(.90), zr: .2, p: .50,
     crit: "L'estiu: un test petit i fosc al sol es pot assecar en un sol dia." }];
-const GRUPS_CULT = [['Arbres i vinya', 'arbre'], ['Hort', 'hort'], ['Extensius', 'extensiu'], ['Jardí i terrassa', 'jardi', 'test']];
+const GRUPS_CULT = [['Arbres i vinya', 'arbre'], ['Hort', 'hort'], ['Flors i aromàtiques', 'flor'], ['Extensius', 'extensiu'], ['Jardí i terrassa', 'jardi', 'test']];
 // Aigua útil per metre de sòl (FAO-56, taula 19: mitjana de cada textura) i velocitat d'infiltració orientativa
 const SOLS = {
   franc: { n: 'Franc (mitjà)', taw: 150, inf: '10–20', bola: "Amb la terra humida fas una bola que s'esmicola en pressionar-la.", rec: "És el sòl que guarda millor l'aigua sense entollar-se. Rega a fons i espaiat." },
@@ -2298,7 +2355,7 @@ const SOLS = {
 const REGS = { degoteig: { n: 'Degoteig', ef: .90 }, aspersio: { n: 'Aspersió o microaspersió', ef: .75 }, manta: { n: 'A manta (per inundació)', ef: .60 }, ma: { n: 'Mànega o regadora', ef: .80 }, seca: { n: 'Secà (no rego)', ef: 1 } };
 // Temperatura mínima de la terra per germinar i interval bo (Harrington, Universitat de Califòrnia); gel: no aguanta les glaçades
 const SEMBRA = [['Enciam', 2, 4, 27], ['Espinac', 2, 7, 24], ['Ceba', 2, 10, 35], ['Pèsol', 4, 4, 24], ['Fava', 4, 5, 20], ['Pastanaga', 4, 7, 29], ['Rave', 4, 7, 32], ['Col i bròquil', 4, 7, 35], ['Bleda', 4, 10, 29],
-  ['Tomàquet', 10, 16, 29, 1], ['Blat de moro', 10, 16, 35, 1], ['Mongeta', 16, 16, 29, 1], ['Pebrot', 16, 18, 35, 1], ['Albergínia', 16, 24, 32, 1], ['Cogombre', 16, 16, 35, 1], ['Carbassó', 16, 21, 35, 1], ['Meló i síndria', 16, 21, 35, 1]];
+  ['Tomàquet', 10, 16, 29, 1], ['Blat de moro', 10, 16, 35, 1], ['Mongeta', 16, 16, 29, 1], ['Pebrot', 16, 18, 35, 1], ['Albergínia', 16, 24, 32, 1], ['Cogombre', 16, 16, 35, 1], ['Carbassó', 16, 21, 35, 1], ['Meló i síndria', 16, 21, 35, 1], ['Julivert', 4, 10, 29], ['Alfàbrega', 10, 20, 30, 1], ['Gira-sol', 8, 15, 30, 1], ['Zínnia', 16, 21, 30, 1]];
 
 // ------------------------------------------------------------------ El teu camp (es guarda al navegador)
 const CLAU_CAMP = 'aura.camp';
@@ -2337,7 +2394,7 @@ function necessitatAigua(k, pf) {
   const taw = sol.taw * (c ? c.zr : .3), raw = (c ? c.p : .5) * taw;
   let n = net > 0.5 ? Math.max(1, Math.ceil(net / Math.max(raw, 1))) : 0;
   if (n && pf.reg === 'degoteig') n = Math.max(n, diari > 3 ? 7 : diari > 1.5 ? 3 : 2);
-  if (n && pf.reg === 'ma' && c && c.t === 'hort') n = Math.max(n, diari > 3 ? 4 : 2);
+  if (n && pf.reg === 'ma' && c && ['hort', 'flor'].includes(c.t)) n = Math.max(n, diari > 3 ? 4 : 2);
   const brut = pf.reg === 'seca' ? 0 : net / R.ef, perReg = n ? brut / n : 0, cada = n ? Math.max(1, Math.round(7 / n)) : 0;
   return { c, sol, R, ds, kcs, etc, pef, sEtc, sP, net, brut, n, perReg, cada, diari, taw, raw, kcAra: kcs[0] };
 }
@@ -2429,8 +2486,8 @@ const RISC = {
   hivern: ds => ['info', ds.filter(x => (x.p || 0) < 1 && x.r < 30).length + ' dels propers ' + ds.length + ' dies seran secs i sense ratxes fortes.'] };
 
 // ------------------------------------------------------------------ Plagues i malalties (c: grups de cultiu; obl: control oficial)
-const GRUPS = [['', 'Tots'], ['olivera', 'Olivera'], ['vinya', 'Vinya'], ['fruiters', 'Ametller i fruiters de pinyol'], ['avellaner', 'Avellaner'], ['pomera', 'Pomera i perera'], ['citrics', 'Cítrics'], ['cereals', 'Cereals'], ['horta', 'Hort'], ['jardi', 'Jardí i casa']];
-const TIPUS_P = { fong: 'Fong', bacteri: 'Bacteri', insecte: 'Insecte', acar: 'Àcar', fitoplasma: 'Fitoplasma', mollusc: 'Mol·lusc', clima: 'Temps' };
+const GRUPS = [['', 'Tots'], ['olivera', 'Olivera'], ['vinya', 'Vinya'], ['fruiters', 'Ametller i fruiters de pinyol'], ['avellaner', 'Avellaner'], ['pomera', 'Pomera i perera'], ['citrics', 'Cítrics'], ['cereals', 'Cereals'], ['horta', 'Hort'], ['flors', 'Flors de tall'], ['aromatiques', 'Aromàtiques'], ['jardi', 'Jardí i casa']];
+const TIPUS_P = { fong: 'Fong', bacteri: 'Bacteri', insecte: 'Insecte', acar: 'Àcar', fitoplasma: 'Fitoplasma', mollusc: 'Mol·lusc', clima: 'Temps', maneig: 'Maneig' };
 const PLAGUES = [
   // Olivera
   { id: 'repilo', c: ['olivera'], n: 'Ull de gall (repilo)', s: 'Venturia oleaginea', tp: 'fong', m: [10, 11, 12, 1, 2, 3, 4, 5], r: RISC.repilo,
@@ -2453,7 +2510,7 @@ const PLAGUES = [
     q: "Les erugues mengen fulles, flors i el pinyol de l'oliva.", sim: "Fa tres generacions: a l'hivern mina les fulles, a la primavera es menja les flors i a l'estiu entra a l'oliva, que cau a final d'estiu.",
     fav: "Primaveres suaus; la calor forta de l'estiu mata molts ous.", fer: ["Trampes de feromona per seguir el vol.", "Compta les flors afectades per decidir si cal fer res."],
     tr: "Contra la generació de la flor, quan comença la floració; el Bacillus thuringiensis (biològic) hi funciona bé." },
-  { id: 'xylella', c: ['olivera', 'fruiters', 'vinya', 'citrics', 'jardi'], n: 'Xylella fastidiosa', s: 'Xylella fastidiosa', tp: 'bacteri', m: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], obl: true,
+  { id: 'xylella', c: ['olivera', 'fruiters', 'vinya', 'citrics', 'aromatiques', 'jardi'], n: 'Xylella fastidiosa', s: 'Xylella fastidiosa', tp: 'bacteri', m: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], obl: true,
     q: "Bacteri de quarantena que asseca branques i plantes senceres.", sim: "Fulles que s'assequen des de la punta o la vora, branques que es moren de cop. A l'ametller fa la cremor de la fulla; a la vinya, la malaltia de Pierce.",
     fav: "La transmeten insectes que xuclen la saba (com l'escumadora, Philaenus spumarius). És present a les Illes Balears i a part de la província d'Alacant.",
     fer: ["Compra planta amb passaport fitosanitari i no portis plantes ni esqueixos de zones afectades.", "Controla les herbes del marge on viuen els insectes que la transmeten."],
@@ -2467,7 +2524,7 @@ const PLAGUES = [
     q: "Pols blanca a fulles i raïms.", sim: "Pols blanca o cendrosa a les fulles i els raïms; els grans s'esquerden i es podreixen.",
     fav: "No necessita pluja: li agraden els dies suaus, entre 20 i 27 °C, i l'ombra. Per sobre de 35 °C s'atura.", fer: ["Desfulla la zona dels raïms perquè hi toquin l'aire i la llum.", "Vigila els ceps que ja en van tenir l'any passat."],
     tr: "Des de la brotada fins al verol. El sofre és el producte tradicional: no l'apliquis amb més de 30 °C, que crema." },
-  { id: 'botritis', cu: ['vinya', 'tomaquet', 'hort'],  c: ['vinya', 'horta'], n: 'Botritis (podridura grisa)', s: 'Botrytis cinerea', tp: 'fong', m: [5, 6, 8, 9, 10], r: RISC.botritis,
+  { id: 'botritis', cu: ['vinya', 'tomaquet', 'hort', 'flors'],  c: ['vinya', 'horta', 'flors'], n: 'Botritis (podridura grisa)', s: 'Botrytis cinerea', tp: 'fong', m: [5, 6, 8, 9, 10], r: RISC.botritis,
     q: "Floridura grisa que podreix raïms i fruits.", sim: "Els grans de raïm (i també maduixes, tomàquets o flors) es podreixen i es cobreixen d'una floridura grisa polsosa.",
     fav: "Humitat de més del 90% durant moltes hores i 15–25 °C, sobretot quan el fruit madura o té ferides (calamarsa, insectes).", fer: ["Aireja la zona dels fruits.", "Controla el cuc del raïm, que obre ferides.", "Treu els fruits podrits."],
     tr: "A la vinya, en moments clau (final de la floració, tancada del raïm i verol) si el risc és alt." },
@@ -2503,7 +2560,7 @@ const PLAGUES = [
   { id: 'mosca', cu: ['pinyol', 'citrics', 'ametller'],  c: ['fruiters', 'citrics'], n: 'Mosca de la fruita', s: 'Ceratitis capitata', tp: 'insecte', m: [6, 7, 8, 9, 10, 11], r: RISC.temps(22, 32, 3, 'calor bona per a la mosca.'),
     q: "Pica la fruita madura.", sim: "Fruits amb una picada petita que es podreixen per dins (préssec, figa, caqui, cítrics…).", fav: "Calor; les varietats tardanes i la fruita caiguda la mantenen.",
     fer: ["Recull la fruita caiguda i la que queda a l'arbre.", "Trampes amb atraient per seguir-la i, a casa, per capturar-ne."], tr: "Quan les trampes en capturen, amb esquers o captura massiva, uns dies abans que la fruita canviï de color." },
-  { id: 'pugo', c: ['fruiters', 'pomera', 'citrics', 'horta', 'jardi'], n: 'Pugons', s: 'Àfids (diverses espècies)', tp: 'insecte', m: [3, 4, 5, 6], r: RISC.temps(12, 25, 3, 'el pugó es multiplica de pressa.'),
+  { id: 'pugo', c: ['fruiters', 'pomera', 'citrics', 'horta', 'flors', 'aromatiques', 'jardi'], n: 'Pugons', s: 'Àfids (diverses espècies)', tp: 'insecte', m: [3, 4, 5, 6], r: RISC.temps(12, 25, 3, 'el pugó es multiplica de pressa.'),
     q: "Colònies als brots tendres.", sim: "Insectes petits (verds, negres o grisos) als brots i al revers de les fulles, que s'enrotllen i queden enganxoses (melassa) i negres (negreta).",
     fav: "Primavera suau i plantes amb massa adob nitrogenat.", fer: ["Mira el revers de les fulles i els brots un cop per setmana.", "Les marietes, les crisopes i els sírfids se'ls mengen: si n'hi ha, espera.", "A l'hort, un raig d'aigua o sabó potàssic."],
     tr: "Només si les colònies creixen i no hi ha prou enemics naturals." },
@@ -2526,7 +2583,7 @@ const PLAGUES = [
     fer: ["Controla les formigues (bandes enganxoses al tronc).", "Hi ha enemics naturals que es poden alliberar."], tr: "Si se supera el llindar dels avisos." },
   { id: 'cotonetvalls', c: ['citrics'], n: 'Cotonet de les Valls', s: 'Delottococcus aberiae', tp: 'insecte', m: [4, 5, 6, 7, 8, 9, 10],
     q: "Deforma els fruits petits.", sim: "Fruits petits deformats i amb bonys.", fav: "Primavera i inici d'estiu.", fer: ["Vigila els fruits petits a la primavera."], tr: "Segons els avisos de la teva comunitat." },
-  { id: 'aranyeta', c: ['citrics', 'horta', 'jardi'], n: 'Aranya roja', s: 'Tetranychus urticae', tp: 'acar', m: [6, 7, 8, 9], r: RISC.calorSeca,
+  { id: 'aranyeta', c: ['citrics', 'horta', 'flors', 'aromatiques', 'jardi'], n: 'Aranya roja', s: 'Tetranychus urticae', tp: 'acar', m: [6, 7, 8, 9], r: RISC.calorSeca,
     q: "Fulles amb puntets grocs i teranyines.", sim: "Fulles amb puntets groguencs que es tornen bronzejades; teranyines fines al revers.", fav: "Calor seca.",
     fer: ["Mulla el revers de les fulles a l'hort (no li agrada la humitat).", "Hi ha àcars depredadors que se les mengen."], tr: "Si n'hi ha molta i no hi ha depredadors." },
   { id: 'minador', c: ['citrics'], n: 'Minador dels cítrics', s: 'Phyllocnistis citrella', tp: 'insecte', m: [4, 5, 6, 7, 8, 9, 10], r: RISC.temps(20, 32, 3, 'brots tendres amb calor.'),
@@ -2570,11 +2627,11 @@ const PLAGUES = [
     q: "Pols blanca a les fulles.", sim: "Taques de pols blanca a les fulles, que s'assequen.", fav: "Temps càlid; no necessita pluja.", fer: ["Treu les fulles més afectades.", "Rega a peu de planta."], tr: "Al principi, amb productes autoritzats (per exemple, sofre, sense passar de 30 °C)." },
   { id: 'mildiuenciam', cu: ['enciam', 'hort'],  c: ['horta'], n: "Míldiu de l'enciam", s: 'Bremia lactucae', tp: 'fong', m: [10, 11, 12, 1, 2, 3, 4], r: RISC.mildiuEnciam,
     q: "Taques angulars grogues a les fulles.", sim: "Taques angulars groguenques a l'anvers i floridura blanca al revers.", fav: "Fresc (8–20 °C) i humit, amb rosada.", fer: ["Rega al matí perquè les fulles s'assequin.", "Deixa espai entre plantes."], tr: "Rarament cal a l'hort de casa." },
-  { id: 'caragols', cu: ['enciam', 'hort', 'ceba', 'testos', 'jardi', 'gespa'],  c: ['horta', 'jardi'], n: 'Caragols i llimacs', s: '', tp: 'mollusc', m: [10, 11, 12, 1, 2, 3, 4, 5], r: RISC.pluja(2, 'sortiran: protegeix el planter.'),
+  { id: 'caragols', cu: ['enciam', 'hort', 'ceba', 'testos', 'jardi', 'gespa', 'flors', 'aromtendres'],  c: ['horta', 'flors', 'aromatiques', 'jardi'], n: 'Caragols i llimacs', s: '', tp: 'mollusc', m: [10, 11, 12, 1, 2, 3, 4, 5], r: RISC.pluja(2, 'sortiran: protegeix el planter.'),
     q: "Es mengen el planter.", sim: "Forats a les fulles i rastres brillants.", fav: "Nits humides i després de ploure.", fer: ["Cull-los al vespre amb llanterna.", "Barreres de cendra o closca d'ou al voltant del planter.", "Trampes amb cervesa."], tr: "Hi ha esquers de fosfat fèrric, menys tòxics per a gossos i ocells." },
   { id: 'tuta', cu: ['tomaquet', 'hort'],  c: ['horta'], n: 'Tuta del tomàquet', s: 'Tuta absoluta', tp: 'insecte', m: [5, 6, 7, 8, 9, 10], r: RISC.temps(18, 30, 3, 'calor bona per a la tuta.'),
     q: "Galeries a les fulles i els tomàquets.", sim: "Galeries blanquinoses a les fulles i forats als tomàquets.", fav: "Calor.", fer: ["Trampes de feromona.", "Treu les fulles minades."], tr: "Hi ha productes biològics (Bacillus thuringiensis) i insectes depredadors." },
-  { id: 'moscablanca', cu: ['tomaquet', 'pebrot', 'carbasso', 'mongeta', 'hort', 'testos', 'jardi'],  c: ['horta', 'jardi'], n: 'Mosca blanca', s: 'Trialeurodes vaporariorum i Bemisia tabaci', tp: 'insecte', m: [5, 6, 7, 8, 9, 10], r: RISC.temps(20, 32, 3, 'la mosca blanca es multiplica.'),
+  { id: 'moscablanca', cu: ['tomaquet', 'pebrot', 'carbasso', 'mongeta', 'hort', 'testos', 'jardi', 'flors', 'aromtendres'],  c: ['horta', 'flors', 'aromatiques', 'jardi'], n: 'Mosca blanca', s: 'Trialeurodes vaporariorum i Bemisia tabaci', tp: 'insecte', m: [5, 6, 7, 8, 9, 10], r: RISC.temps(20, 32, 3, 'la mosca blanca es multiplica.'),
     q: "Mosquetes blanques al revers de les fulles.", sim: "Mosquetes blanques que s'aixequen en tocar la planta; melassa i negreta.", fav: "Calor i llocs tancats (hivernacles, terrasses).", fer: ["Trampes adhesives grogues.", "Treu les fulles de baix plenes de larves."], tr: "Sabó potàssic o enemics naturals." },
   { id: 'escarabat', cu: ['patata', 'pebrot', 'hort'],  c: ['horta'], n: 'Escarabat de la patata', s: 'Leptinotarsa decemlineata', tp: 'insecte', m: [4, 5, 6, 7, 8],
     q: "Escarabats ratllats que es mengen les fulles.", sim: "Escarabats ratllats de groc i negre i larves vermelloses que es mengen les fulles de la patata i l'albergínia.", fav: "Primavera i estiu.",
@@ -2582,17 +2639,33 @@ const PLAGUES = [
   { id: 'erugacol', cu: ['enciam', 'hort'],  c: ['horta'], n: 'Eruga de la col', s: 'Pieris brassicae i P. rapae', tp: 'insecte', m: [4, 5, 6, 7, 8, 9, 10],
     q: "Forats a les fulles de cols i bròquils.", sim: "Erugues verdes o grogues i negres que fan forats grossos a les fulles.", fav: "De primavera a tardor.",
     fer: ["Mira el revers de les fulles i treu les postes.", "Malla antiinsectes."], tr: "El Bacillus thuringiensis és un insecticida biològic per a erugues." },
-  { id: 'gelplanter', cu: ['hort', 'tomaquet', 'pebrot', 'carbasso', 'mongeta', 'enciam', 'patata', 'ceba', 'testos', 'jardi'],  c: ['horta', 'jardi'], n: 'Glaçada al planter', s: '', tp: 'clima', m: [11, 12, 1, 2, 3, 4], r: RISC.gelada,
+  { id: 'gelplanter', cu: ['hort', 'tomaquet', 'pebrot', 'carbasso', 'mongeta', 'enciam', 'patata', 'ceba', 'testos', 'jardi', 'flors', 'aromtendres'],  c: ['horta', 'flors', 'aromatiques', 'jardi'], n: 'Glaçada al planter', s: '', tp: 'clima', m: [11, 12, 1, 2, 3, 4], r: RISC.gelada,
     q: "El fred crema el planter i les plantes tendres.", sim: "Fulles que es tornen fosques i toves l'endemà de la glaçada.", fav: "Nits serenes i sense vent.",
     fer: ["Tapa el planter a la nit amb manta tèrmica o plàstic.", "Rega el dia abans: la terra humida guarda més calor.", "Entra els testos delicats."], tr: "" },
-  { id: 'calorextrema', c: ['horta', 'fruiters', 'pomera', 'citrics', 'jardi'], n: 'Cop de calor', s: '', tp: 'clima', m: [6, 7, 8, 9], r: RISC.calor,
+  { id: 'calorextrema', c: ['horta', 'fruiters', 'pomera', 'citrics', 'flors', 'aromatiques', 'jardi'], n: 'Cop de calor', s: '', tp: 'clima', m: [6, 7, 8, 9], r: RISC.calor,
     q: "Fruits cremats i flors que cauen.", sim: "Fruits cremats pel sol, flors que cauen, plantes pansides al migdia.", fav: "Més de 32–35 °C.",
     fer: ["Rega a primera hora.", "Malla d'ombreig a l'hort.", "Encoixinat (palla o restes de poda triturades) perquè la terra no s'escalfi."], tr: "" },
+  // Flors de tall i aromàtiques
+  { id: 'trips', c: ['flors', 'horta'], cu: ['flors', 'tomaquet', 'pebrot', 'carbasso', 'enciam', 'hort'], n: 'Trips', s: 'Frankliniella occidentalis', tp: 'insecte', m: [4, 5, 6, 7, 8, 9, 10], r: RISC.temps(20, 32, 3, 'calor: el trips es multiplica.'),
+    q: "Insectes diminuts que ratllen flors i fulles.", sim: "Flors amb taques blanquinoses o marrons i pètals deformats; fulles platejades amb puntets negres. A més, transmet virus, com el del bronzejat del tomàquet.",
+    fav: "Calor i ambient sec, sobretot a l'hivernacle.", fer: ["Trampes adhesives blaves per detectar-lo.", "Hi ha àcars i xinxes depredadors que se'l mengen."], tr: "Al principi, quan les trampes en comencen a capturar." },
+  { id: 'fusariflors', c: ['flors'], cu: ['flors'], n: 'Fusariosi (marciment)', s: 'Fusarium oxysporum', tp: 'fong', m: [5, 6, 7, 8, 9, 10],
+    q: "La planta es pansa d'un costat i s'asseca.", sim: "Plantes que es pansen per una banda, amb la tija marró per dins (clavell, crisantem, gerbera…).", fav: "Terra calenta i un fong que viu anys al sòl.",
+    fer: ["Planta varietats resistents i planter sa.", "Canvia de lloc el cultiu o renova el substrat.", "Arrenca les plantes afectades amb la terra de les arrels."], tr: "Quan apareix ja no es cura: la clau és prevenir." },
+  { id: 'mildiualf', c: ['aromatiques'], cu: ['aromtendres', 'aromatiques'], n: "Míldiu de l'alfàbrega", s: 'Peronospora belbahrii', tp: 'fong', m: [6, 7, 8, 9, 10], r: (ds, hs) => riscMullat(ds, hs, 15, 25, 8, 5),
+    q: "Fulles grogues amb floridura grisa al revers.", sim: "Fulles que es tornen groguenques entre els nervis i, al revers, una floridura de color gris fosc.", fav: "Nits humides i rosada amb temperatures suaus.",
+    fer: ["Rega al matí i a peu de planta.", "Deixa espai entre plantes i treu les fulles afectades."], tr: "A l'hort de casa, millor arrencar les plantes molt afectades i sembrar-ne de noves." },
+  { id: 'rovellmenta', c: ['aromatiques'], cu: ['aromtendres', 'aromatiques'], n: 'Rovell de la menta', s: 'Puccinia menthae', tp: 'fong', m: [4, 5, 6, 7, 8, 9], r: RISC.pluja(2, 'la humitat afavoreix el rovell.'),
+    q: "Pústules taronja al revers de les fulles.", sim: "Pústules petites, taronja i després marró fosc, al revers de les fulles, que cauen.", fav: "Humitat i reg que mulla les fulles.",
+    fer: ["Talla les tiges afectades arran de terra: rebrotaran netes.", "No mullis les fulles en regar."], tr: "Rarament cal: tallar i deixar rebrotar sol ser suficient." },
+  { id: 'excesaigua', c: ['aromatiques', 'jardi'], cu: ['aromatiques', 'jardi', 'testos'], n: "Excés d'aigua (podridura d'arrels)", s: 'Asfíxia i fongs del sòl (Phytophthora, Pythium)', tp: 'maneig', m: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], r: RISC.pluja(20, "si la terra no drena, l'aigua s'entolla a les arrels."),
+    q: "Les aromàtiques mediterrànies es moren més per massa aigua que per poca.", sim: "La planta es pansa tot i tenir la terra humida; arrels marrons i toves; base de la tija fosca.", fav: "Terra pesada que no drena, plats de test sempre plens i regar massa sovint.",
+    fer: ["Planta-les en terra lleugera, amb sorra o grava.", "Deixa que la terra s'assequi entre regs.", "Buida els plats dels testos."], tr: "No hi ha tractament efectiu: canvia la planta de lloc o de terra." },
   // Jardí i casa
-  { id: 'tacanegra', cu: ['jardi', 'testos'],  c: ['jardi'], n: 'Taca negra del roser', s: 'Diplocarpon rosae', tp: 'fong', m: [4, 5, 6, 7, 8, 9, 10], r: RISC.tavelRoser,
+  { id: 'tacanegra', cu: ['jardi', 'testos', 'flors'],  c: ['flors', 'jardi'], n: 'Taca negra del roser', s: 'Diplocarpon rosae', tp: 'fong', m: [4, 5, 6, 7, 8, 9, 10], r: RISC.tavelRoser,
     q: "Taques negres a les fulles del roser.", sim: "Taques negres rodones amb les vores esfilagarsades; les fulles es tornen grogues i cauen.", fav: "Fulla mullada unes 7 hores entre 18 i 24 °C.",
     fer: ["Rega a peu de planta.", "Recull les fulles caigudes."], tr: "Preventius en rosers sensibles quan el temps és humit." },
-  { id: 'oidiroser', cu: ['jardi', 'testos'],  c: ['jardi'], n: 'Oïdi del roser i altres plantes', s: 'Podosphaera pannosa i altres', tp: 'fong', m: [4, 5, 6, 7, 8, 9], r: RISC.temps(15, 27, 3, 'temps bo per a l\'oïdi.'),
+  { id: 'oidiroser', cu: ['jardi', 'testos', 'flors', 'aromatiques', 'aromtendres'],  c: ['flors', 'aromatiques', 'jardi'], n: 'Oïdi del roser i altres plantes', s: 'Podosphaera pannosa i altres', tp: 'fong', m: [4, 5, 6, 7, 8, 9], r: RISC.temps(15, 27, 3, 'temps bo per a l\'oïdi.'),
     q: "Pols blanca a fulles i brots.", sim: "Pols blanca a les fulles i els brots tendres, que es deformen.", fav: "Dies suaus i nits humides.", fer: ["Lloc assolellat i ventilat."], tr: "Sofre o bicarbonat de potassi autoritzats, sense passar de 30 °C." },
   { id: 'morrut', cu: ['jardi'],  c: ['jardi'], n: 'Morrut roig de la palmera', s: 'Rhynchophorus ferrugineus', tp: 'insecte', m: [3, 4, 5, 6, 7, 8, 9, 10, 11],
     q: "Corc que buida la palmera per dins.", sim: "Les fulles del centre cauen o es pengen; forats a la base de les fulles amb serradures humides i olor de fermentat.", fav: "Ataca sobretot la palmera canària; vola amb calor.",
@@ -2621,115 +2694,124 @@ function plaguesActives(k, grup, totes, cultiu) {
 }
 
 // ------------------------------------------------------------------ Peces comunes de les pàgines del camp
-const tornaCamp = () => '<a class="enrere" href="#/camp">' + ico('enrere') + 'Al camp</a>';
+const SUBNAV_CAMP = [['camp', 'avui', 'Avui al camp'], ['camp-tractar', 'vent', 'Tractar'], ['camp-reg', 'gota', 'Regar'], ['camp-salut', 'fons', 'Plagues i malalties'], ['camp-sembra', 'camp', 'Sembrar'], ['camp-normes', 'info', 'Normes i enllaços']];
+const navCamp = actiu => '<nav class="subnav" aria-label="Seccions del camp">' + SUBNAV_CAMP.map(([r, ic, t]) => '<a href="#/' + r + '"' + (r === actiu ? ' aria-current="page"' : '') + '>' + ico(ic) + t + '</a>').join('') + '</nav>';
+const capCamp = (ic, eyebrow, titol, sub, color) => '<div class="cap-detall compacte" style="--c:' + (color || COLORS_ANELL.camp) + '"><div class="cap-ico">' + ico(ic) + '</div><div><p class="eyebrow">' + ico(ic) + esc(eyebrow) + '</p><h1>' + esc(titol) + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div></div>';
+// Bloc plegable: títol sempre visible i contingut en obrir-lo
+const plegable = (titol, cos, obert) => '<details class="bloc plegable"' + (obert ? ' open' : '') + '><summary><h2>' + titol + '</h2>' + ico('fletxa') + '</summary>' + cos + '</details>';
+const nomSol = s => s.n.toLowerCase().replace(/ \(.*\)$/, '').replace('no ho sé', 'franc');
+const marcDe = pf => { const c = cultDe(pf); return c && c.t === 'arbre' ? (pf.marc || c.marc) : 0; };
 function barraPerfil() {
   const pf = perfilCamp(), c = cultDe(pf);
   const opc = (v, t, sel) => '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>';
-  return '<div class="bloc perfil-camp"><div class="pc-cap"><h2>El teu camp</h2><p class="m">Tria-ho una vegada i totes les recomanacions s\'hi adapten. Es guarda només en aquest navegador.</p></div><div class="pc-camps">' +
+  const resum = c ? esc(c.n) + '</b><span>' + esc(['sòl ' + nomSol(SOLS[pf.sol]), REGS[pf.reg].n.toLowerCase(), pf.escala === 'casa' ? 'hort a casa' : 'finca'].join(' · ')) + '</span>' : 'Tria el teu cultiu</b><span>i veuràs què has de fer avui</span>';
+  return '<details class="bloc perfil-camp"' + (c ? '' : ' open') + '><summary>' + ico('camp') + '<span class="pc-resum"><b>' + resum + '</span><span class="pc-canvi">' + (c ? 'Canvia' : 'Tria') + '</span></summary>' +
+    '<p class="m">Tria-ho una vegada: totes les recomanacions s\'hi adapten. Es guarda només en aquest navegador.</p><div class="pc-camps">' +
     '<label>Cultiu<select id="pfCultiu">' + opc('', '— Tria el teu cultiu —', pf.cultiu) + GRUPS_CULT.map(([t, ...ts]) => '<optgroup label="' + esc(t) + '">' + CULT.filter(x => ts.includes(x.t)).map(x => opc(x.id, x.n, pf.cultiu)).join('') + '</optgroup>').join('') + '</select></label>' +
     '<label>Sòl<select id="pfSol">' + Object.entries(SOLS).map(([k, s]) => opc(k, s.n, pf.sol)).join('') + '</select></label>' +
     '<label>Reg<select id="pfReg">' + Object.entries(REGS).map(([k, r]) => opc(k, r.n, pf.reg)).join('') + '</select></label>' +
     '<div class="pc-esc"><span>Escala</span><div class="seg" role="group" aria-label="Escala"><button type="button" data-esc="casa" aria-pressed="' + (pf.escala === 'casa') + '">Hort a casa</button><button type="button" data-esc="finca" aria-pressed="' + (pf.escala === 'finca') + '">Finca</button></div></div>' +
-    (c && c.t === 'arbre' ? '<label>Marc de plantació<span class="amb-u"><input id="pfMarc" type="number" inputmode="decimal" min="1" max="400" step="1" value="' + (pf.marc || c.marc) + '"><small>m² per arbre</small></span></label>' : '') + '</div></div>';
+    (c && c.t === 'arbre' ? '<label>Marc de plantació<span class="amb-u"><input id="pfMarc" type="number" inputmode="decimal" min="1" max="400" step="1" value="' + (pf.marc || c.marc) + '"><small>m² per arbre</small></span></label>' : '') + '</div></details>';
 }
 function lligarPerfil() {
-  const desa = canvi => { const pf = Object.assign(perfilCamp(), canvi); if (canvi.cultiu !== undefined) { pf.marc = 0; E.fc = undefined; } desarPerfil(pf); renderitzar(true); };
+  const desa = canvi => { const pf = Object.assign(perfilCamp(), canvi); if (canvi.cultiu !== undefined) { pf.marc = 0; E.fc = undefined; } desarPerfil(pf); E.pfObert = true; renderitzar(true); };
   const s = id => $('#' + id);
   if (s('pfCultiu')) s('pfCultiu').addEventListener('change', e => desa({ cultiu: e.target.value }));
   if (s('pfSol')) s('pfSol').addEventListener('change', e => desa({ sol: e.target.value }));
   if (s('pfReg')) s('pfReg').addEventListener('change', e => desa({ reg: e.target.value }));
   if (s('pfMarc')) s('pfMarc').addEventListener('change', e => { const v = +e.target.value; if (v >= 1 && v <= 400) desa({ marc: v }); });
   document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click', () => desa({ escala: b.dataset.esc })));
+  // Després de canviar una opció, el formulari es queda obert
+  const d = $('.perfil-camp'); if (d && E.pfObert) { d.open = true; E.pfObert = false; }
 }
-const nomSol = s => s.n.toLowerCase().replace(/ \(.*\)$/, '').replace('no ho sé', 'franc');
-const marcDe = pf => { const c = cultDe(pf); return c && c.t === 'arbre' ? (pf.marc || c.marc) : 0; };
 // Frase de reg segons el perfil: quant, quantes vegades i, si és un arbre, litres per arbre
 function fraseReg(N, pf) {
   const marc = marcDe(pf);
-  if (!N.c) return { gran: l2(N.sEtc) + ' l/m²', que: 'Una gespa gastaria ' + l2(N.sEtc) + ' l/m² en 7 dies. Tria el teu cultiu i et diré quant i cada quan regar.', estat: 'info' };
-  if (N.kcAra === 0) return { gran: 'No cal regar', que: ['hort', 'extensiu'].includes(N.c.t) ? 'Fora de temporada: ara no és època de ' + N.c.n.toLowerCase() + '. Mira què pots sembrar a sota.' : N.c.n + ' en repòs: no gasta aigua fins a la brotada.', estat: 'be' };
+  if (!N.c) return { gran: l2(N.sEtc) + ' l/m²', centre: '?', score: null, que: 'Una gespa gastaria ' + l2(N.sEtc) + ' l/m² en 7 dies. Tria el teu cultiu i et diré quant i cada quan regar.', estat: 'sense' };
+  if (N.kcAra === 0) return { gran: ['hort', 'extensiu'].includes(N.c.t) ? 'Fora de temporada' : 'En repòs', centre: 'No cal', score: 100, que: ['hort', 'extensiu'].includes(N.c.t) ? 'Ara no és època de ' + N.c.n.toLowerCase() + '.' : N.c.n + ' en repòs: no gasta aigua fins a la brotada.', estat: 'be' };
   if (pf.reg === 'seca') return null;
-  if (N.c.t === 'test') return { gran: majus(freqTest(N.ds[0].et0 || 0)), que: 'Rega els testos ' + freqTest(N.ds[0].et0 || 0) + ', fins que l\'aigua surti pel forat de sota. Abans, toca la terra: si els 2–3 primers cm són secs, toca regar.', estat: 'info' };
-  if (N.net < 1) return { gran: 'No cal regar', que: 'La pluja prevista (' + l2(N.sP) + ' l/m² que aprofitarà) cobreix el que gastarà en 7 dies (' + l2(N.sEtc) + ' l/m²).', estat: 'be' };
+  if (N.c.t === 'test') return { gran: majus(freqTest(N.ds[0].et0 || 0)), centre: 'Testos', score: 60, que: 'Rega ' + freqTest(N.ds[0].et0 || 0) + ', fins que l\'aigua surti pel forat de sota. Abans, toca la terra: si els 2–3 primers cm són secs, toca regar.', estat: 'atencio' };
+  if (N.net < 1) return { gran: 'Plou prou', centre: 'No cal', score: 100, que: 'La pluja prevista (' + l2(N.sP) + ' l/m² que aprofitarà) cobreix el que gastarà en 7 dies (' + l2(N.sEtc) + ' l/m²).', estat: 'be' };
   const perArbre = marc ? N.perReg * marc : 0;
-  return { gran: l2(N.brut) + ' l/m² en 7 dies', estat: 'atencio',
-    que: (N.n === 1 ? 'Un reg de ' : N.n + ' regs de ') + l2(N.perReg) + ' l/m²' + (N.n > 1 ? ', un cada ' + N.cada + ' ' + pl(N.cada, 'dia', 'dies') : '') + (perArbre ? ' (uns ' + nf(perArbre, 0) + ' litres per arbre cada vegada)' : '') + (pf.escala === 'finca' ? ' · ' + nf(N.brut * 10, 0) + ' m³/ha' : '') + '.' };
+  return { gran: l2(N.brut) + ' l/m²', centre: 'Rega', score: Math.round(100 * Math.min(1, N.sP / Math.max(N.sEtc, .1))), estat: 'atencio',
+    que: 'En 7 dies: ' + (N.n === 1 ? 'un reg de ' : N.n + ' regs de ') + l2(N.perReg) + ' l/m²' + (N.n > 1 ? ', un cada ' + N.cada + ' ' + pl(N.cada, 'dia', 'dies') : '') + (perArbre ? ' (uns ' + nf(perArbre, 0) + ' litres per arbre cada vegada)' : '') + (pf.escala === 'finca' ? ' · ' + nf(N.brut * 10, 0) + ' m³/ha' : '') + '.' };
 }
+const minuscula = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
 
-// ------------------------------------------------------------------ Pàgina: Al camp (tauler)
-function pgCamp() {
-  const k = E.muni, m = perK.get(k), P = previsio(k), ds = diesPrev(P), hs = horesPrev(P, 72), C = resumCamp(k), pf = perfilCamp(), c = cultDe(pf);
-  if (!P) return '<section class="pg detall"><a class="enrere" href="#/avui">' + ico('enrere') + 'Avui</a><h1>Sense previsió</h1><p>Aquest fitxer no porta la previsió per al camp.</p></section>';
-  let h = '<section class="pg detall">' + capEina('camp', 'Al camp', esc(C ? C.text : 'El camp ' + aMuni(m.n)), 'Què pots fer avui al camp o a l\'hort ' + esc(aMuni(m.n)) + ', explicat clar. Orientatiu: l\'etiqueta dels productes i els avisos oficials manen.', '<div class="cap-ico">' + ico('camp') + '</div>');
-  h += barraPerfil();
-  // Tauler
-  const T = [];
-  // 1. Tractar
-  if (hs.length) { const fin = finestres(hs), avui = isoLocal(new Date()), fa = fin.filter(([a]) => isoLocal(a) === avui), mot = condTractar(hs[0], hs.slice(1, 3));
-    T.push({ id: 'tractar', ic: 'camp', tit: 'Tractar', href: '#/camp-tractar', estat: fa.length ? 'be' : 'atencio', gran: fa.length ? 'Avui, ' + fmtTram(fa[0]).replace(/^avui /, '') : fin.length ? 'Millor ' + fmtTram(fin[0]) : 'No en 3 dies',
-      que: fa.length ? 'Vent fluix, sense pluja i temperatura bona: és un bon moment per ruixar.' : 'Ara mateix: ' + mot[1].toLowerCase() + '. ' + (fin.length ? 'La propera finestra bona és ' + fmtTram(fin[0]) + '.' : 'Cap finestra bona de dia en 72 hores.'), mes: 'Hora a hora i per què' }); }
-  else T.push({ id: 'tractar', ic: 'camp', tit: 'Tractar', href: '#/camp-tractar', estat: 'info', gran: 'Sense previsió hora a hora', que: 'Per saber quan tractar cal la previsió hora a hora, que es carrega en directe.', mes: 'Més detall' });
-  // 2. Regar
-  const N = necessitatAigua(k, pf), Rs = reservaSol(k, pf);
-  if (pf.reg === 'seca' && Rs) { const nv = nivReserva(Rs.ara); T.push({ id: 'reg', ic: 'gota', tit: 'Aigua al sòl', href: '#/camp-reg', estat: nv[1], gran: nf(Rs.ara, 0) + '% · ' + nv[0].toLowerCase(), que: nv[2] + ' D\'aquí a 7 dies: ' + nf(Rs.fi, 0) + '%.', mes: 'Com ho calculem' }); }
-  else if (N) { const F = fraseReg(N, pf); if (F) T.push({ id: 'reg', ic: 'gota', tit: 'Regar', href: '#/camp-reg', estat: F.estat, gran: F.gran, que: F.que, mes: 'Dia a dia i el teu sòl' }); }
-  // 3. Plagues i malalties
-  const grup = c ? c.g : '', act = plaguesActives(k, grup, false, c ? c.id : ''), alt = act.filter(x => x.r && x.r[0] === 'alt'), mit = act.filter(x => x.r && x.r[0] === 'mitja');
-  T.push({ id: 'salut', ic: 'fons', tit: 'Plagues i malalties', href: '#/camp-salut', estat: alt.length ? 'alerta' : mit.length ? 'atencio' : 'be',
-    gran: alt.length ? alt.length + ' amb risc alt' : mit.length ? mit.length + ' per vigilar' : 'Risc baix',
-    que: (alt.length ? alt.slice(0, 2).map(x => x.p.n).join(' i ') + ': ' + alt[0].r[1].charAt(0).toLowerCase() + alt[0].r[1].slice(1) : mit.length ? mit.slice(0, 2).map(x => x.p.n).join(' i ') + '. ' + mit[0].r[1] : 'Cap plaga ni malaltia amb condicions favorables aquesta setmana' + (c ? ' per a ' + c.n.toLowerCase() : '') + '.'), mes: act.length + ' d\'aquesta època' + (c ? '' : ' (tria el cultiu per filtrar)') });
-  // 4. Glaçades
-  const tn = ds.slice(0, 7).filter(d => d.tn !== null), mn = tn.length ? tn.reduce((a, d) => d.tn < a.tn ? d : a) : null;
-  if (mn) T.push({ id: 'gel', ic: 'gel', tit: 'Glaçades', href: '#/temps', estat: mn.tn <= 0 ? 'alerta' : mn.tn <= 2 ? 'atencio' : 'be', gran: mn.tn <= 2 ? nf(mn.tn, 1) + ' °C ' + nomDia(mn.d) : 'Cap en 7 dies',
-    que: mn.tn <= 0 ? 'Glaçada ' + nomDia(mn.d) + ': tapa el planter, entra els testos delicats i no podis ni rueguis les fulles el dia abans.' : mn.tn <= 2 ? 'Possible gebrada ' + nomDia(mn.d) + ' a les zones baixes: protegeix el planter i les flors.' : 'La mínima més baixa serà de ' + nf(mn.tn, 1) + ' °C ' + nomDia(mn.d) + '.', mes: 'Previsió completa' });
-  // 5. Pluja
-  const B = diesPassats(k), p30 = sumA(B.dies.map(x => x[1])), n30 = sumA(B.dies.map(x => plujaNormalDia(k, x[0]) || 0)), pct = n30 > 1 ? 100 * p30 / n30 : null, p7 = sumA(ds.slice(0, 7).map(d => d.p));
-  if (B.dies.length) T.push({ id: 'pluja', ic: 'pluja', tit: 'Pluja', href: '#/camp-reg', estat: pct === null ? 'info' : pct < 50 ? 'alerta' : pct < 80 ? 'atencio' : 'be',
-    gran: nf(p30, 0) + ' l/m² en ' + B.dies.length + ' dies', que: (pct !== null ? (pct < 50 ? 'Molt sec: ' : pct < 80 ? 'Sec: ' : pct <= 120 ? 'Normal: ' : 'Plujós: ') + 'és el ' + nf(pct, 0) + '% del que sol ploure. ' : '') + (p7 >= 1 ? 'Propers 7 dies: uns ' + nf(p7, 0) + ' l/m².' : 'No es preveu pluja en 7 dies.'), mes: 'Aigua i sòl' });
-  // 6. Evapotranspiració
-  const e0 = ds[0] && ds[0].et0 !== null ? ds[0].et0 : null;
-  if (e0 !== null) { const nv = nivET0(e0), kc = c ? kcDe(c, ds[0].d) : null;
-    T.push({ id: 'et0', ic: 'sol', tit: 'Aigua que gasten les plantes', href: '#/camp-reg', estat: 'info', gran: l2(e0) + ' l/m² avui · ' + nv[0].toLowerCase(),
-      que: 'Una gespa ben regada perdria avui ' + l2(e0) + ' litres d\'aigua per m² (evaporació i transpiració). ' + (c && kc ? 'El teu cultiu (' + c.n.toLowerCase() + '), uns ' + l2(e0 * kc) + '. ' : '') + nv[1], mes: 'Què és l\'evapotranspiració' }); }
-  // 7. Terra i sembra
-  const TS = tempSembra(k), tn7 = mn ? mn.tn : null;
-  if (TS) { const S = estatSembra(TS, tn7), be = S.filter(x => x.e === 'be' || x.e === 'lent').map(x => x.n.toLowerCase()), no = S.filter(x => x.e === 'no' || x.e === 'gel').map(x => x.n.toLowerCase());
-    T.push({ id: 'sembra', ic: 'camp', tit: 'Sembrar', href: '#sembra', estat: 'info', gran: (TS.sol ? 'Terra a ' : 'Aire a ') + nf(TS.v, 0) + ' °C',
-      que: (be.length ? 'Pots sembrar ' + llistaY(be.slice(0, 4)) + '. ' : '') + (no.length ? 'Encara massa fred per a ' + llistaY(no.slice(0, 3)) + '.' : ''), mes: 'Què pots sembrar ara' }); }
-  // 8. Hores de fred
-  if (P.fred !== undefined && P.fred_des) T.push({ id: 'fred', ic: 'gel', tit: 'Hores de fred', href: '#fred', estat: 'info', gran: nf(P.fred) + ' hores', que: 'Hores per sota de 7 °C des del ' + fmtData(P.fred_des) + '. Els fruiters en necessiten per brotar i florir bé: l\'ametller i els presseguers primerencs, poques; la pomera, el cirerer i l\'avellaner, moltes més.', mes: 'Més detall' });
-  h += '<div class="tauler">' + T.map(t => '<a class="tl ' + t.estat + '" href="' + t.href + '" data-tl="' + t.id + '"><div class="tl-cap">' + ico(t.ic) + '<span>' + esc(t.tit) + '</span></div><b class="tl-gran">' + esc(t.gran) + '</b><p class="tl-que">' + esc(t.que) + '</p><span class="tl-mes">' + esc(t.mes) + ' ' + ico('fletxa') + '</span></a>').join('') + '</div>';
-  // Avisos per al camp
-  const av = avisosCamp(ds);
-  h += '<div class="bloc"><h2>Avisos per al camp, propers ' + ds.length + ' dies</h2>' + (av.length ? '<ul class="avisos">' + av.map(([ic, t, e]) => '<li class="' + e + '">' + ico(ic) + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' : '<p class="be-txt">Cap glaçada, ratxa forta ni pluja forta prevista.</p>') +
-    '<p class="m">Glaçada: mínimes de 0 °C o menys. Gebrada a les zones baixes: fins a 2 °C. Ratxes fortes: 50 km/h o més. Pluja forta: 10 l/m² o més.</p>' + fontPrev(P) + '</div>';
-  // Què pots sembrar
-  if (TS) { const S = estatSembra(TS, tn7), EST = { be: ['Bon moment', 'be'], lent: ['Germina, però a poc a poc', 'atencio'], calor: ['Massa calor', 'atencio'], no: ['Massa fred', 'alerta'], gel: ['Nits massa fredes', 'alerta'] };
-    const grup = es => S.filter(x => es.includes(x.e)).map(x => '<span class="xs ' + EST[x.e][1] + '">' + esc(x.n) + '</span>').join('');
-    h += '<div class="bloc" id="sembra"><h2>Què pots sembrar ara?</h2><p>' + (TS.sol ? 'La terra, a 6 cm de fondària, estarà de mitjana a <b>' + nf(TS.v, 1) + ' °C</b> els propers 3 dies (mínima de ' + nf(TS.min, 1) + ' °C).' : 'No tenim la temperatura de la terra: fem servir la de l\'aire, <b>' + nf(TS.v, 1) + ' °C</b> de mitjana els propers 3 dies.') + ' Cada llavor necessita una temperatura mínima per germinar.</p>' +
-      [['Bon moment', ['be']], ['Germinen, però a poc a poc', ['lent', 'calor']], ['Encara no', ['no', 'gel']]].map(([t, es]) => { const g = grup(es); return g ? '<div class="sembra-g"><b>' + t + '</b><div>' + g + '</div></div>' : ''; }).join('') +
-      '<details><summary>Temperatures de cada cultiu</summary><div class="taula"><table class="sembra"><thead><tr><th>Cultiu</th><th>Mínima</th><th>Bona</th><th>Ara</th></tr></thead><tbody>' + S.map(x => '<tr><td>' + esc(x.n) + '</td><td>' + x.min + ' °C</td><td>' + x.a + '–' + x.b + ' °C</td><td><span class="niv ' + EST[x.e][1] + '">' + EST[x.e][0] + '</span></td></tr>').join('') + '</tbody></table></div></details>' +
-      '<p class="m">Temperatures de germinació de referència (Harrington). Les plantes que no aguanten el fred (tomàquet, pebrot, mongeta, carbassó, meló…) necessiten la terra a la temperatura bona i nits de més de 8 °C; al planter, a cobert, et pots avançar unes setmanes. Abans de trasplantar-les, espera que no hi hagi risc de glaçada.</p>' + fontPrev(P) + '</div>'; }
-  // Hores de fred
-  if (P.fred !== undefined && P.fred_des) h += '<div class="bloc" id="fred"><h2>Hores de fred</h2><div class="xifra"><b data-compte="' + P.fred + '">0</b><span>hores per sota de 7 °C des del ' + esc(fmtData(P.fred_des)) + '</span></div>' +
-    '<p>L\'avellaner, l\'ametller i molts fruiters necessiten acumular fred a l\'hivern per brotar i florir bé. Si en falten, la brotada és irregular i hi ha menys flor. L\'ametller i les varietats primerenques de presseguer en necessiten poques; la pomera, el cirerer i l\'avellaner, moltes més. Cada varietat té la seva xifra: consulta-la al viver.</p><p class="m">Càlcul d\'Aura amb dades horàries del model, orientatiu.</p>' + font('Open-Meteo, temperatura horària', 'https://open-meteo.com/') + '</div>';
-  h += blocLlunaCamp(k);
-  // Normes i eines
-  const nitr = indDe(k).nitr, cat = esCat(k), mes = new Date().getMonth() + 1, dia = new Date().getDate(), focProhibit = (mes > 3 || (mes === 3 && dia >= 15)) && (mes < 10 || (mes === 10 && dia <= 15));
-  h += '<div class="bloc"><h2>Normes i eines</h2><ul class="com-llista">' +
-    '<li>' + ico('fons') + '<div><b>Productes fitosanitaris</b>: ' + (pf.escala === 'casa' ? 'a l\'hort o al jardí de casa només pots fer servir productes autoritzats per a usuaris no professionals (a l\'etiqueta diu «jardineria exterior domèstica»).' : 'per fer servir productes d\'ús professional cal el carnet d\'aplicador, anotar cada tractament al quadern d\'explotació i aplicar la gestió integrada de plagues.') + ' Comprova que el producte està autoritzat per al teu cultiu al ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/registro-productos', 'Registre de productes fitosanitaris') + '.</div></li>' +
-    '<li>' + ico('aigua') + '<div><b>Nitrats</b>: ' + (!cat ? 'cada comunitat autònoma designa les seves zones vulnerables a nitrats i el seu programa d\'actuació: consulta-ho a la conselleria d\'agricultura.' : nitr ? esc(m.n) + ' és zona vulnerable per nitrats d\'origen agrari (' + esc(nitr) + '). Hi ha límits per als adobs i els fems i calendaris d\'aplicació. <a href="#/fons">Més informació</a>.' : esc(m.n) + ' no és zona vulnerable per nitrats, però les bones pràctiques d\'adobat també hi compten.') + '</div></li>' +
-    '<li>' + ico('foc') + '<div><b>Cremes</b>: ' + (!cat ? 'cada comunitat fixa l\'època de perill d\'incendi i com es comuniquen les cremes de restes agrícoles.' : focProhibit ? 'del 15 de març al 15 d\'octubre no es pot encendre foc als terrenys forestals ni a la franja que els envolta.' : 'ara som fora del període del 15 de març al 15 d\'octubre en què no es pot encendre foc als terrenys forestals ni a la franja que els envolta.') + ' Abans de cremar restes de poda, informa\'t a l\'ajuntament, i no cremis mai amb vent.</div></li>' +
-    '<li>' + ico('camp') + '<div><b>Avisos de plagues</b>: ' + (cat ? enllac('https://ruralcat.gencat.cat/web/guest/sanitat_vegetal', 'Sanitat Vegetal (RuralCat)') : 'el servei de sanitat vegetal de la teva comunitat autònoma') + ' · ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/guias-gestion-plagas', 'Guies de gestió integrada de plagues per cultiu (Ministeri d\'Agricultura)') + '.</div></li>' +
-    '<li>' + ico('gota') + '<div><b>Reg</b>: ' + (cat ? enllac('https://ruralcat.gencat.cat/web/guest/oficina-del-regant', 'Oficina del Regant (RuralCat)') + ' · ' + enllac('https://ruralcat.gencat.cat/agrometeo', 'Agrometeorologia (RuralCat)') : enllac('https://servicio.mapa.gob.es/websiar/', 'SiAR, Sistema d\'Informació Agroclimàtica per al Regadiu (Ministeri d\'Agricultura)')) + '.</div></li>' +
-    '<li>' + ico('vent') + '<div><b>Avisos meteorològics oficials</b>: ' + (cat ? enllac('https://www.meteo.cat/', 'Meteocat') : enllac('https://www.aemet.es/', 'AEMET')) + '.</div></li></ul></div>';
-  return h + '</section>';
+// ------------------------------------------------------------------ Dades del dia per al camp (un sol càlcul per a anells, llista i setmana)
+function dadesCamp(k, pf) {
+  const P = previsio(k), ds = diesPrev(P).slice(0, 7), hs = horesPrev(P, 72), c = cultDe(pf), avui = isoLocal(new Date());
+  const D = { P, ds, hs, c, anells: [], fer: [] };
+  // Tractar
+  D.fin = hs.length ? finestres(hs) : [];
+  const fa = D.fin.filter(([a]) => isoLocal(a) === avui), dema = isoLocal(new Date(Date.now() + 864e5)), ara = hs.length ? condTractar(hs[0], hs.slice(1, 3)) : null;
+  if (!hs.length) D.anells.push({ id: 'tractar', ic: 'vent', titol: 'Tractar', href: '#/camp-tractar', estat: 'sense', score: null, centre: '–', gran: 'Sense previsió', frase: 'Cal la previsió hora a hora.', mes: 'Més detall' });
+  else { const f0 = D.fin[0], quan = f0 ? isoLocal(f0[0]) : null;
+    D.anells.push({ id: 'tractar', ic: 'vent', titol: 'Tractar', href: '#/camp-tractar', estat: fa.length ? 'be' : f0 ? 'atencio' : 'alerta', score: fa.length ? 92 : quan === dema ? 55 : f0 ? 35 : 8,
+      centre: fa.length ? 'Sí' : quan === dema ? 'Demà' : f0 ? 'Espera' : 'No', gran: fa.length ? fmtTram(fa[0]).replace(/^avui /, '') : f0 ? fmtTram(f0) : 'en 3 dies', frase: fa.length ? 'Bon moment per ruixar' : 'Ara: ' + minuscula(ara[1]), mes: 'Hora a hora' });
+    D.fer.push(fa.length ? ['vent', 'Bon moment per tractar avui, ' + fmtTram(fa[0]).replace(/^avui /, '') + '.', 'be', '#/camp-tractar'] : ['vent', 'Avui no tractis (' + minuscula(ara[1]) + ').' + (f0 ? ' Millor ' + fmtTram(f0) + '.' : ' No hi ha bones finestres en 3 dies.'), 'atencio', '#/camp-tractar']); }
+  // Regar
+  D.N = necessitatAigua(k, pf); D.Rs = reservaSol(k, pf);
+  if (pf.reg === 'seca' && D.Rs) { const nv = nivReserva(D.Rs.ara);
+    D.anells.push({ id: 'reg', ic: 'gota', titol: 'Aigua al sòl', href: '#/camp-reg', estat: nv[1], score: Math.round(D.Rs.ara), centre: nf(D.Rs.ara, 0) + '%', gran: nv[0], frase: 'Secà · en 7 dies, ' + nf(D.Rs.fi, 0) + '%', mes: 'Com ho calculem' });
+    D.fer.push(['gota', 'Aigua al sòl: ' + nv[0].toLowerCase() + ' (' + nf(D.Rs.ara, 0) + '%). ' + nv[2], nv[1], '#/camp-reg']); }
+  else if (D.N) { const F = fraseReg(D.N, pf); if (F) {
+    D.anells.push({ id: 'reg', ic: 'gota', titol: 'Regar', href: '#/camp-reg', estat: F.estat, score: F.score, centre: F.centre, gran: F.gran, frase: F.centre === 'Rega' ? 'en 7 dies, ' + D.N.n + ' ' + pl(D.N.n, 'reg', 'regs') : F.centre === '?' ? 'tria el cultiu' : F.centre === 'Testos' ? 'els testos' : 'aquesta setmana', mes: 'Dia a dia' });
+    D.fer.push(['gota', F.centre === 'Rega' ? 'Rega: ' + minuscula(F.que) : F.centre === 'No cal' ? 'No cal regar: ' + minuscula(F.que) : F.que, F.estat === 'sense' ? 'info' : F.estat, '#/camp-reg']); } }
+  // Plagues i malalties
+  D.act = plaguesActives(k, c ? c.g : '', false, c ? c.id : '');
+  const alt = D.act.filter(x => x.r && x.r[0] === 'alt'), mit = D.act.filter(x => x.r && x.r[0] === 'mitja'), top = alt[0] || mit[0];
+  D.anells.push({ id: 'salut', ic: 'fons', titol: 'Plagues i malalties', href: '#/camp-salut', estat: alt.length ? 'alerta' : mit.length ? 'atencio' : 'be', score: alt.length ? 15 : mit.length ? 50 : 90,
+    centre: alt.length ? 'Alt' : mit.length ? 'Vigila' : 'Baix', gran: top ? top.p.n.replace(/ \(.*\)$/, '') : 'Res a destacar', frase: alt.length + mit.length > 1 ? 'i ' + (alt.length + mit.length - 1) + ' més per vigilar' : top ? 'aquesta setmana' : (c ? 'per a ' + c.n.toLowerCase().replace(/ \(.*\)$/, '') : 'aquesta setmana'), mes: 'Què vigilar' });
+  [...alt, ...mit].slice(0, 2).forEach(x => D.fer.push(['fons', x.p.n + ': ' + minuscula(x.r[1]), x.r[0] === 'alt' ? 'alerta' : 'atencio', '#/camp-salut']));
+  // Temps per al camp: glaçada, vent, calor i pluja forta
+  const R = [];
+  ds.forEach(d => {
+    if (d.tn !== null && d.tn <= 2) R.push([d.tn <= 0 ? 3 : 2, 'gel', d.tn <= 0 ? 'Glaçada ' + nomDia(d.d) : 'Gebrada ' + nomDia(d.d), (d.tn <= 0 ? 'Glaçada ' : 'Possible gebrada ') + nomDia(d.d) + ' (' + nf(d.tn, 1) + ' °C): tapa el planter i entra els testos delicats.', d.d]);
+    if (d.r >= 50) R.push([d.r >= 70 ? 3 : 2, 'vent', 'Ratxes ' + nomDia(d.d), 'Ratxes de ' + nf(d.r) + ' km/h ' + nomDia(d.d) + ': lliga els tutors, revisa els hivernacles i recull el que pugui volar.', d.d]);
+    if (d.tx >= 32) R.push([d.tx >= 35 ? 3 : 2, 'calor', 'Calor ' + nomDia(d.d), nf(d.tx) + ' °C ' + nomDia(d.d) + ': rega a primera hora i posa malla d\'ombreig a l\'hort.', d.d]);
+    if ((d.p || 0) >= 20) R.push([d.p >= 40 ? 3 : 2, 'pluja', 'Pluja forta ' + nomDia(d.d), 'Pluja forta ' + nomDia(d.d) + ' (' + nf(d.p) + ' l/m²): no hi entris amb màquines i vigila els entollaments.', d.d]);
+  });
+  R.sort((a, b) => b[0] - a[0] || (a[4] < b[4] ? -1 : 1));
+  // Un avís per tipus (el més fort; si són iguals, el primer)
+  const vist = new Set(); D.riscos = R.filter(r => !vist.has(r[1]) && vist.add(r[1]));
+  const R1 = D.riscos, r0 = R1[0], nivT = r0 ? r0[0] : 0;
+  D.anells.push({ id: 'temps', ic: r0 ? r0[1] : 'sol', titol: 'Temps per al camp', href: '#/temps', estat: nivT >= 3 ? 'alerta' : nivT === 2 ? 'atencio' : 'be', score: nivT >= 3 ? 15 : nivT === 2 ? 50 : 90,
+    centre: nivT >= 3 ? 'Alerta' : nivT === 2 ? 'Atenció' : 'Bo', gran: r0 ? r0[2] : 'Sense riscos', frase: R1.length > 1 ? 'i ' + (R1.length - 1) + ' ' + pl(R1.length - 1, 'avís', 'avisos') + ' més' : r0 ? 'propers 7 dies' : 'ni glaçades ni ratxes fortes', mes: 'El temps' });
+  R1.slice(0, 2).forEach(r => D.fer.push([r[1], r[3], r[0] >= 3 ? 'alerta' : 'atencio', '#/temps']));
+  // Sembrar
+  const tn7 = ds.filter(d => d.tn !== null).reduce((a, d) => Math.min(a, d.tn), 99);
+  D.TS = tempSembra(k);
+  if (D.TS) { D.S = estatSembra(D.TS, tn7 === 99 ? null : tn7); const be = D.S.filter(x => x.e === 'be').map(x => x.n.toLowerCase());
+    if (be.length) D.fer.push(['camp', 'Pots sembrar ' + (be.length > 4 ? be.slice(0, 4).join(', ') + ' i més' : llistaY(be)) + ' (' + (D.TS.sol ? 'terra' : 'aire') + ' a ' + nf(D.TS.v, 0) + ' °C).', 'be', '#/camp-sembra']); }
+  return D;
 }
 const llistaY = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1];
-function postCamp() {
-  lligarPerfil();
-  document.querySelectorAll('.tl[href^="#"]:not([href^="#/"])').forEach(a => a.addEventListener('click', ev => { const el = $(a.getAttribute('href')); if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: movimentReduit() ? 'auto' : 'smooth', block: 'start' }); } }));
+const anellCamp = a => '<a class="tanell" href="' + a.href + '" style="--c:' + ESTAT[a.estat][1] + '"><div class="tanell-cap">' + ico(a.ic) + '<span>' + esc(a.titol) + '</span></div>' +
+  '<div class="tanell-anell petit">' + anellSVG(a.score, ESTAT[a.estat][1], 104, 10) + '<div class="centre"><b>' + esc(a.centre) + '</b></div></div>' +
+  '<div class="tanell-gran">' + esc(a.gran) + '</div><div class="tanell-frase">' + esc(a.frase) + '</div><span class="tanell-mes">' + esc(a.mes) + ' ' + ico('fletxa') + '</span></a>';
+
+// ------------------------------------------------------------------ Pàgina: Avui al camp
+function pgCamp() {
+  const k = E.muni, m = perK.get(k), pf = perfilCamp(), P = previsio(k);
+  let h = '<section class="pg detall">' + navCamp('camp');
+  if (!P) return h + '<h1>Sense previsió</h1><p>Aquest fitxer no porta la previsió per al camp.</p></section>';
+  const D = dadesCamp(k, pf), avui = isoLocal(new Date());
+  h += capCamp('camp', 'Al camp · ' + m.n, 'Avui al camp', '');
+  h += barraPerfil();
+  h += '<div class="anells anells-camp">' + D.anells.map(anellCamp).join('') + '</div>';
+  h += '<div class="bloc"><h2>Què fer avui</h2><ul class="fer-avui">' + D.fer.slice(0, 7).map(([ic, t, e, href]) => '<li class="' + e + '"><span class="fa-ico">' + ico(ic) + '</span><span class="fa-t">' + esc(t) + '</span>' + (href ? '<a href="' + href + '" aria-label="Més detall">' + ico('fletxa') + '</a>' : '') + '</li>').join('') + '</ul></div>';
+  // La setmana d'un cop d'ull
+  const ultHora = D.hs.length ? isoLocal(D.hs[D.hs.length - 1].t) : null, finDia = new Set(D.fin.map(([a]) => isoLocal(a)));
+  h += '<div class="bloc"><h2>La setmana al camp</h2><div class="setmana-c">' + D.ds.map(d => {
+    const mk = [d.tn !== null && d.tn <= 2 ? '<span class="mk ' + (d.tn <= 0 ? 'alerta' : 'atencio') + '" title="Glaçada">' + ico('gel') + '</span>' : '', d.r >= 50 ? '<span class="mk ' + (d.r >= 70 ? 'alerta' : 'atencio') + '" title="Ratxes fortes">' + ico('vent') + '</span>' : '', d.tx >= 32 ? '<span class="mk ' + (d.tx >= 35 ? 'alerta' : 'atencio') + '" title="Calor">' + ico('calor') + '</span>' : ''].join('');
+    const tr = ultHora && d.d <= ultHora ? (finDia.has(d.d) ? '<span class="tr si">Tractar</span>' : '<span class="tr no">No tractar</span>') : '<span class="tr">–</span>';
+    return '<div class="sd' + (d.d === avui ? ' avui' : '') + '"><b>' + esc(majus(nomDia(d.d, true))) + '</b>' + ico(celDe(d)) + '<span class="sd-t">' + nf(d.tx) + '° <small>' + nf(d.tn) + '°</small></span><span class="sd-p">' + ((d.p || 0) >= .5 ? nf(d.p) + ' l/m²' : '<small>sec</small>') + '</span><span class="sd-mk">' + mk + '</span>' + tr + '</div>'; }).join('') + '</div>' +
+    '<p class="m">«Tractar»: hi ha una finestra bona de 2 hores o més aquell dia (previsió hora a hora fins a 3 dies). Icones: glaçada, ratxes de 50 km/h o més i calor de 32 °C o més.</p>' + fontPrev(D.P) + '</div>';
+  h += '<p class="m nota-camp">Orientatiu: l\'etiqueta dels productes, els avisos de Sanitat Vegetal i el teu tècnic manen. <a href="#/camp-normes">Normes i enllaços</a>.</p>';
+  return h + '</section>';
 }
+function postCamp() { lligarPerfil(); }
 
 // ------------------------------------------------------------------ Pàgina: Quan pots tractar?
 // Diferència psicromètrica (ΔT): temperatura menys la del termòmetre humit (fórmula de Stull). Bona entre 2 i 8 °C
@@ -2740,56 +2822,62 @@ function deltaT(T, RH) {
 }
 function pgCampTractar() {
   const k = E.muni, P = previsio(k), hs = horesPrev(P, 72), pf = perfilCamp(), c = cultDe(pf);
-  let h = '<section class="pg detall">' + tornaCamp();
-  if (!hs.length) return h + '<h1>Quan pots tractar?</h1><p class="sub">Cal la previsió hora a hora, que Aura carrega en directe quan obres la web. Torna-ho a provar en uns minuts.</p></section>';
+  let h = '<section class="pg detall">' + navCamp('camp-tractar');
+  if (!hs.length) return h + capCamp('vent', 'Quan pots tractar?', 'Sense previsió hora a hora', 'Cal la previsió hora a hora, que Aura carrega en directe quan obres la web. Torna-ho a provar en uns minuts.') + '</section>';
   const fin = finestres(hs), avui = isoLocal(new Date()), fa = fin.filter(([a]) => isoLocal(a) === avui), ara = condTractar(hs[0], hs.slice(1, 3));
-  h += '<div class="cap-detall" style="--c:' + COLORS_ANELL.camp + '"><div class="cap-ico">' + ico('camp') + '</div><div><p class="eyebrow">' + ico('camp') + 'Quan pots tractar?</p><h1>' + esc(fa.length ? 'Avui, ' + fmtTram(fa[0]).replace(/^avui /, '') : fin.length ? 'Millor ' + fmtTram(fin[0]) : 'Cap bona finestra en 3 dies') + '</h1>' +
-    '<p class="sub">Ara mateix: ' + esc(ara[1].toLowerCase()) + '. Les finestres bones són de dia (de 7 a 20 h), de 2 hores o més, amb vent fluix, sense pluja i amb temperatura i humitat adequades.</p></div></div>';
-  h += '<div class="bloc"><h2>Properes finestres bones</h2>' + (fin.length ? '<ul class="finestres">' + fin.slice(0, 6).map(t => '<li>' + ico('camp') + '<b>' + esc(fmtTram(t)) + '</b><span class="m">' + t[2].length + ' hores · vent ' + nf(Math.min(...t[2].map(x => x.v))) + '–' + nf(Math.max(...t[2].map(x => x.v))) + ' km/h · ' + nf(Math.min(...t[2].map(x => x.temp))) + '–' + nf(Math.max(...t[2].map(x => x.temp))) + ' °C</span></li>').join('') + '</ul>' : '<p>Cap finestra de 2 hores seguides amb bones condicions de dia en les properes 72 hores.</p>') +
+  h += capCamp('vent', 'Quan pots tractar?', fa.length ? 'Avui, ' + fmtTram(fa[0]).replace(/^avui /, '') : fin.length ? 'Millor ' + fmtTram(fin[0]) : 'Cap bona finestra en 3 dies',
+    'Ara mateix: ' + esc(minuscula(ara[1])) + '. Una finestra bona és de dia, de 2 hores o més, amb vent fluix, sense pluja i amb temperatura i humitat adequades.');
+  h += '<div class="bloc"><h2>Properes finestres bones</h2>' + (fin.length ? '<ul class="finestres">' + fin.slice(0, 5).map(t => '<li>' + ico('vent') + '<b>' + esc(fmtTram(t)) + '</b><span class="m">' + t[2].length + ' hores · vent ' + nf(Math.min(...t[2].map(x => x.v))) + '–' + nf(Math.max(...t[2].map(x => x.v))) + ' km/h · ' + nf(Math.min(...t[2].map(x => x.temp))) + '–' + nf(Math.max(...t[2].map(x => x.temp))) + ' °C</span></li>').join('') + '</ul>' : '<p>Cap finestra de 2 hores seguides amb bones condicions de dia en les properes 72 hores.</p>') +
     '<div class="franja f72" role="img" aria-label="Condicions per tractar hora a hora les properes 72 hores">' + hs.map((x, i) => { const [cc, t] = condTractar(x, hs.slice(i + 1, i + 3)); return '<i class="' + (x.t.getHours() < 7 || x.t.getHours() >= 20 ? 'nit' : '') + '" style="background-color:' + COND[cc][1] + '" data-tip="' + esc(nomDia(isoLocal(x.t)) + ', ' + horaH(x.t) + ': ' + t + ' · vent ' + nf(x.v) + ' km/h, ratxes ' + nf(x.r) + ', ' + nf(x.temp) + ' °C, humitat ' + x.hr + '%, pluja ' + x.pp + '%') + '"></i>'; }).join('') + '</div>' +
     '<div class="franja-d">' + marquesDia(hs.map(x => x.t)).map(([i, t]) => '<span style="left:' + (i / hs.length * 100).toFixed(1) + '%">' + esc(t) + '</span>').join('') + '</div>' +
     '<p class="llegenda-g">' + Object.values(COND).map(([t, col]) => '<span><i class="lg" style="background:' + col + '"></i>' + t + '</span>').join('') + '<span><i class="lg nitlg"></i>de nit</span></p>' + fontPrev(P) + '</div>';
   // Abans de la pluja que infecta
-  const grup = c ? c.g : '', infec = plaguesActives(k, grup, false, c ? c.id : '').filter(x => x.r && x.r[0] === 'alt' && x.r[2] && !['clima'].includes(x.p.tp));
-  if (infec.length) h += '<div class="bloc"><h2>Si vols protegir abans de la infecció</h2><p>Els tractaments contra els fongs funcionen sobretot <b>abans</b> de la pluja o la humitat que infecta. Segons la previsió:</p><ul class="com-llista">' + infec.slice(0, 5).map(({ p, r }) => {
+  const infec = plaguesActives(k, c ? c.g : '', false, c ? c.id : '').filter(x => x.r && x.r[0] === 'alt' && x.r[2] && !['clima', 'maneig'].includes(x.p.tp));
+  if (infec.length) h += '<div class="bloc"><h2>Si vols protegir abans de la infecció</h2><p>Els tractaments contra els fongs funcionen sobretot <b>abans</b> de la pluja o la humitat que infecta.</p><ul class="fer-avui">' + infec.slice(0, 4).map(({ p, r }) => {
     const lim = r[2], ab = fin.filter(([a]) => isoLocal(a) < lim || (isoLocal(a) === lim && a.getHours() < 10));
-    return '<li>' + ico('fons') + '<div><b>' + esc(p.n) + '</b> · infecció possible ' + esc(nomDia(lim)) + '. ' + (ab.length ? 'Finestra bona abans: <b>' + esc(fmtTram(ab[ab.length - 1])) + '</b>.' : lim <= avui ? 'Ja hi som: si cal, consulta un tècnic sobre tractaments curatius.' : 'No hi ha cap finestra bona abans: la previsió hora a hora arriba fins a ' + esc(nomDia(isoLocal(hs[hs.length - 1].t))) + '.') + '</div></li>'; }).join('') + '</ul><p class="m">Detall de cada malaltia a <a href="#/camp-salut">Plagues i malalties</a>.</p></div>';
-  // Taula hora a hora (dies)
+    return '<li class="' + (ab.length ? 'be' : 'atencio') + '"><span class="fa-ico">' + ico('fons') + '</span><span class="fa-t"><b>' + esc(p.n) + '</b>: infecció possible ' + esc(nomDia(lim)) + '. ' + esc(ab.length ? 'Finestra bona abans: ' + fmtTram(ab[ab.length - 1]) + '.' : lim <= avui ? 'Ja hi som: si cal, consulta un tècnic sobre tractaments curatius.' : 'No hi ha cap finestra bona abans.') + '</span></li>'; }).join('') + '</ul></div>';
+  // Hora a hora (plegat)
   const H = horesPerDia(hs.filter(x => x.t.getHours() >= 7 && x.t.getHours() < 21));
-  h += '<div class="bloc"><h2>Hora a hora, de dia</h2><p class="m">ΔT és la diferència entre la temperatura i la del termòmetre humit: diu com de ràpid s\'evaporen les gotes. Entre 2 i 8 °C és l\'ideal; per sobre de 10 °C les gotes s\'evaporen abans d\'arribar a la planta; per sota de 2 °C, amb calma, hi pot haver inversió tèrmica.</p>' +
+  h += plegable('Hora a hora, de dia', '<p class="m">ΔT és la diferència entre la temperatura i la del termòmetre humit: diu com de ràpid s\'evaporen les gotes. Entre 2 i 8 °C és l\'ideal; per sobre de 10 °C s\'evaporen abans d\'arribar a la planta; per sota de 2 °C, amb calma, hi pot haver inversió tèrmica.</p>' +
     Object.entries(H).slice(0, 3).map(([d, xs]) => '<h3>' + esc(majus(nomDia(d))) + '</h3><div class="taula"><table class="hores"><thead><tr><th>Hora</th><th>Vent (ratxes)</th><th>°C</th><th>Humitat</th><th>ΔT</th><th>Pluja</th><th>Per tractar</th></tr></thead><tbody>' +
       xs.map(x => { const i = hs.indexOf(x), [cc, t] = condTractar(x, hs.slice(i + 1, i + 3)), dt = deltaT(x.temp, x.hr);
-        return '<tr><td>' + x.t.getHours() + ' h</td><td>' + nf(x.v) + ' (' + nf(x.r) + ') km/h</td><td>' + nf(x.temp) + '</td><td>' + (x.hr ?? '–') + '%</td><td' + (dt !== null && (dt > 10 || dt < 2) ? ' class="av"' : '') + '>' + (dt === null ? '–' : nf(dt, 1)) + '</td><td>' + (x.pp ?? '–') + '%</td><td><span class="punt" style="background:' + COND[cc][1] + '"></span> ' + esc(t) + '</td></tr>'; }).join('') + '</tbody></table></div>').join('') + '</div>';
-  // Què vol dir cada condició
-  h += '<div class="bloc"><h2>Per què importa el temps quan tractes</h2><ul class="com-llista">' +
+        return '<tr><td>' + x.t.getHours() + ' h</td><td>' + nf(x.v) + ' (' + nf(x.r) + ') km/h</td><td>' + nf(x.temp) + '</td><td>' + (x.hr ?? '–') + '%</td><td' + (dt !== null && (dt > 10 || dt < 2) ? ' class="av"' : '') + '>' + (dt === null ? '–' : nf(dt, 1)) + '</td><td>' + (x.pp ?? '–') + '%</td><td><span class="punt" style="background:' + COND[cc][1] + '"></span> ' + esc(t) + '</td></tr>'; }).join('') + '</tbody></table></div>').join(''));
+  h += plegable('Per què importa el temps quan tractes', '<ul class="com-llista">' +
     '<li>' + ico('vent') + '<div><b>Vent</b>: amb més de 15 km/h (o ratxes de més de 25) el producte va a parar on no toca (deriva): perds eficàcia i pots afectar veïns, rius o abelles. L\'ideal és entre 2 i 11 km/h.</div></li>' +
     '<li>' + ico('vent') + '<div><b>Calma total</b>: sembla ideal, però sovint hi ha inversió tèrmica (aire fred a terra, sobretot a la matinada i al vespre) i les gotes fines queden suspeses i se\'n van lluny.</div></li>' +
     '<li>' + ico('pluja') + '<div><b>Pluja</b>: renta el producte. Cada etiqueta diu quantes hores sense pluja necessita (sovint, d\'1 a 6). Aura demana que no plogui ni aquella hora ni les dues següents.</div></li>' +
     '<li>' + ico('calor') + '<div><b>Calor</b>: amb més de 25 °C les gotes s\'evaporen, l\'eficàcia baixa i alguns productes cremen les fulles (el sofre i els olis, per sobre de 30 °C). Tracta a primera hora del matí o al vespre.</div></li>' +
     '<li>' + ico('gel') + '<div><b>Fred</b>: per sota de 4 °C molts productes gairebé no fan efecte i la planta no els absorbeix. No tractis abans d\'una glaçada.</div></li>' +
-    '<li>' + ico('gota') + '<div><b>Aire sec</b>: amb menys del 40% d\'humitat (o ΔT de més de 10 °C) les gotes s\'evaporen abans d\'arribar.</div></li></ul>' +
-    '<details><summary>Segons el tipus de producte</summary><ul class="llista"><li><b>Fungicides preventius</b> (coure, sofre…): abans de la pluja que pot infectar; necessiten assecar-se sobre la fulla. El sofre, mai amb més de 30 °C.</li><li><b>Fungicides sistèmics</b>: entren dins la planta en unes hores; l\'etiqueta diu quantes hores sense pluja necessiten.</li>' +
-    '<li><b>Insecticides</b>: quan els avisos o les trampes diuen que la plaga és al seu moment feble. Mai amb flors obertes i abelles: si cal, al vespre, quan no volen.</li><li><b>Herbicides</b>: sense vent, amb l\'herba creixent (ni seca ni glaçada) i sense pluja en unes 6 hores.</li><li><b>Adobs foliars</b>: a primera hora o al vespre, amb menys de 25 °C.</li><li><b>Olis</b>: ni amb més de 30 °C ni amb risc de glaçada, i mai barrejats amb sofre.</li></ul></details></div>';
-  h += '<div class="bloc"><h2>Seguretat</h2><ul class="llista"><li>Llegeix l\'etiqueta: la dosi, el termini de seguretat (dies entre tractar i collir) i l\'equip de protecció.</li><li>No tractis a prop de pous, rius o basses, i respecta la franja sense tractar que digui l\'etiqueta.</li><li>' + (pf.escala === 'casa' ? 'A casa, només productes d\'ús no professional («jardineria exterior domèstica»).' : 'Anota cada tractament al quadern d\'explotació.') + '</li><li>Renta l\'equip lluny de l\'aigua i porta els envasos buits al punt de recollida.</li></ul>' +
-    '<p class="m">Criteris generals de bones pràctiques per reduir la deriva i perdre menys producte; no substitueixen l\'etiqueta ni els avisos de Sanitat Vegetal.</p></div>';
+    '<li>' + ico('gota') + '<div><b>Aire sec</b>: amb menys del 40% d\'humitat (o ΔT de més de 10 °C) les gotes s\'evaporen abans d\'arribar.</div></li></ul>');
+  h += plegable('Segons el tipus de producte', '<ul class="llista"><li><b>Fungicides preventius</b> (coure, sofre…): abans de la pluja que pot infectar; necessiten assecar-se sobre la fulla. El sofre, mai amb més de 30 °C.</li><li><b>Fungicides sistèmics</b>: entren dins la planta en unes hores; l\'etiqueta diu quantes hores sense pluja necessiten.</li>' +
+    '<li><b>Insecticides</b>: quan els avisos o les trampes diuen que la plaga és al seu moment feble. Mai amb flors obertes i abelles: si cal, al vespre, quan no volen.</li><li><b>Herbicides</b>: sense vent, amb l\'herba creixent (ni seca ni glaçada) i sense pluja en unes 6 hores.</li><li><b>Adobs foliars</b>: a primera hora o al vespre, amb menys de 25 °C.</li><li><b>Olis</b>: ni amb més de 30 °C ni amb risc de glaçada, i mai barrejats amb sofre.</li></ul>');
+  h += plegable('Seguretat', '<ul class="llista"><li>Llegeix l\'etiqueta: la dosi, el termini de seguretat (dies entre tractar i collir) i l\'equip de protecció.</li><li>No tractis a prop de pous, rius o basses, i respecta la franja sense tractar que digui l\'etiqueta.</li><li>' + (pf.escala === 'casa' ? 'A casa, només productes d\'ús no professional («jardineria exterior domèstica»).' : 'Anota cada tractament al quadern d\'explotació.') + '</li><li>Renta l\'equip lluny de l\'aigua i porta els envasos buits al punt de recollida.</li></ul>' +
+    '<p class="m">Criteris generals de bones pràctiques per reduir la deriva i perdre menys producte; no substitueixen l\'etiqueta ni els avisos de Sanitat Vegetal.</p>');
   return h + '</section>';
 }
 
 // ------------------------------------------------------------------ Pàgina: Plagues i malalties
+const targetaPlaga = ({ p, r }) => '<div class="plaga ' + NIV[r[0]][1] + '"><div class="plaga-cap"><span class="tag">' + esc(TIPUS_P[p.tp] || '') + '</span><span class="niv ' + NIV[r[0]][1] + '">' + NIV[r[0]][0] + '</span></div>' +
+  '<b>' + esc(p.n) + '</b>' + (p.s ? ' <i class="m">' + esc(p.s) + '</i>' : '') + (p.obl ? '<p class="obl">' + ico('reporta') + 'Control oficial: si la sospites, avisa Sanitat Vegetal</p>' : '') + '<p class="per">' + esc(r[1]) + '</p>' + detallPlaga(p) + '</div>';
+const detallPlaga = p => '<details><summary>Com reconèixer-la i què fer</summary>' + (p.sim ? '<p><b>Com es veu.</b> ' + esc(p.sim) + '</p>' : '') + (p.fav ? '<p><b>Quan apareix.</b> ' + esc(p.fav) + '</p>' : '') + (p.fer.length ? '<p><b>Què fer.</b></p><ul class="llista">' + p.fer.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') + (p.tr ? '<p><b>Si cal tractar.</b> ' + esc(p.tr) + '</p>' : '') +
+  '<div class="mesos" aria-label="Mesos de risc">' + MESOS.map((x, i) => '<i class="' + (p.m.includes(i + 1) ? 'on' : '') + (i + 1 === new Date().getMonth() + 1 ? ' ara' : '') + '" title="' + esc(x) + '"></i>').join('') + '</div><p class="m">Cultius: ' + esc(p.c.map(g => (GRUPS.find(x => x[0] === g) || ['', g])[1].toLowerCase()).join(', ')) + '.</p></details>';
 function pgCampSalut() {
   const k = E.muni, pf = perfilCamp(), c = cultDe(pf), mes = new Date().getMonth() + 1, seg = mes % 12 + 1;
   if (E.fc === undefined) E.fc = c ? c.g : '';
-  const grup = E.fc, totes = !!E.fcTot, nomesMeu = c && grup === c.g, act = plaguesActives(k, grup, totes, nomesMeu ? c.id : ''), alt = act.filter(x => x.r && x.r[0] === 'alt').length;
-  let h = '<section class="pg detall">' + tornaCamp() + '<div class="cap-detall" style="--c:' + COLORS_ANELL.camp + '"><div class="cap-ico">' + ico('fons') + '</div><div><p class="eyebrow">' + ico('fons') + 'Plagues i malalties</p><h1>' + (alt ? alt + ' amb risc alt aquesta setmana' : 'Què vigilar ' + esc(MESOS_DE[mes - 1])) + '</h1>' +
-    '<p class="sub">El que toca vigilar ' + esc(MESOS_DE[mes - 1]) + ' i ' + esc(MESOS_DE[seg - 1]) + '. Quan el risc depèn del temps, Aura el calcula amb la previsió: hores de fulla mullada, temperatura i pluja.</p></div></div>';
-  h += '<div class="chips">' + GRUPS.map(([g, t]) => { const q = PLAGUES.filter(p => (!g || p.c.includes(g)) && (!(c && g === c.g) || !p.cu || p.cu.includes(c.id)) && (totes || p.m.includes(mes) || p.m.includes(seg))).length; return q ? '<button class="chip" data-fc="' + g + '" aria-pressed="' + (grup === g) + '">' + esc(c && g === c.g ? c.n : t) + ' <small>' + q + '</small></button>' : ''; }).join('') +
-    '<button class="chip" id="fcTot" aria-pressed="' + totes + '">' + ico('fons') + (totes ? 'Totes les de l\'any' : 'Veure totes les de l\'any') + '</button></div>';
-  h += '<div class="plagues pl-g">' + act.map(({ p, r, ara }) => '<div class="plaga' + (r ? ' ' + NIV[r[0]][1] : '') + '"><div class="plaga-cap"><span class="tag">' + esc(TIPUS_P[p.tp] || '') + '</span>' + (r ? '<span class="niv ' + NIV[r[0]][1] + '">' + NIV[r[0]][0] + '</span>' : ara ? '' : '<span class="niv info">' + (p.m.includes(seg) ? 'El mes que ve' : 'Fora d\'època') + '</span>') + '</div>' +
-    '<b>' + esc(p.n) + '</b>' + (p.s ? ' <i class="m">' + esc(p.s) + '</i>' : '') + (p.obl ? '<p class="obl">' + ico('reporta') + 'Control oficial: si la sospites, avisa Sanitat Vegetal</p>' : '') + (r ? '<p class="per">' + esc(r[1]) + '</p>' : '') + '<p class="m">' + esc(p.q) + '</p>' +
-    '<details><summary>Com reconèixer-la i què fer</summary>' + (p.sim ? '<p><b>Com es veu.</b> ' + esc(p.sim) + '</p>' : '') + (p.fav ? '<p><b>Quan apareix.</b> ' + esc(p.fav) + '</p>' : '') + (p.fer.length ? '<p><b>Què fer.</b></p><ul class="llista">' + p.fer.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') + (p.tr ? '<p><b>Si cal tractar.</b> ' + esc(p.tr) + '</p>' : '') + '<p class="m">Cultius: ' + esc(p.c.map(g => (GRUPS.find(x => x[0] === g) || ['', g])[1].toLowerCase()).join(', ')) + '.</p></details>' +
-    '<div class="mesos" aria-label="Mesos de risc">' + MESOS.map((x, i) => '<i class="' + (p.m.includes(i + 1) ? 'on' : '') + (i + 1 === mes ? ' ara' : '') + '" title="' + esc(x) + '"></i>').join('') + '</div></div>').join('') + '</div>';
-  h += '<div class="bloc"><h2>Abans de fer res</h2><ul class="llista"><li><b>Observa</b>: mira les plantes un cop per setmana (el revers de les fulles, els brots, els fruits). Les trampes diuen quan arriba una plaga.</li><li><b>Prevé</b>: poda per airejar, rega a peu de planta, no et passis d\'adob nitrogenat i treu les restes malaltes.</li><li><b>Deixa treballar els aliats</b>: marietes, crisopes, sírfids, ocells i ratpenats se\'n mengen moltes. Els insecticides també els maten.</li><li><b>Tracta només si cal</b> i amb el producte adequat: ' + (pf.escala === 'casa' ? 'a casa, només els d\'ús no professional («jardineria exterior domèstica»).' : 'amb carnet d\'aplicador i anotant-ho al quadern d\'explotació.') + ' Mira el millor moment a <a href="#/camp-tractar">Quan pots tractar</a>.</li></ul>' +
-    '<p class="m">Orientatiu: els riscos surten de regles de sanitat vegetal aplicades a la previsió (taula de Mills, regla dels tres deus, criteri Hutton, índex de Gubler i Thomas…), no de l\'observació del teu camp. Avisos oficials: ' + (esCat(k) ? enllac('https://ruralcat.gencat.cat/web/guest/sanitat_vegetal', 'Sanitat Vegetal (RuralCat)') : 'servei de sanitat vegetal de la teva comunitat') + ' · ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/guias-gestion-plagas', 'guies de gestió integrada de plagues') + '.</p></div>';
+  const grup = E.fc, totes = !!E.fcTot, meu = c && grup === c.g, act = plaguesActives(k, grup, totes, meu ? c.id : '');
+  const alt = act.filter(x => x.r && x.r[0] === 'alt'), mit = act.filter(x => x.r && x.r[0] === 'mitja'), resta = act.filter(x => !x.r || !['alt', 'mitja'].includes(x.r[0]));
+  let h = '<section class="pg detall">' + navCamp('camp-salut') + capCamp('fons', 'Plagues i malalties', alt.length ? alt.length + ' amb risc alt aquesta setmana' : mit.length ? mit.length + ' per vigilar aquesta setmana' : 'Setmana tranquil·la',
+    'El que toca vigilar ' + esc(MESOS_DE[mes - 1]) + ' i ' + esc(MESOS_DE[seg - 1]) + (meu ? ' per a ' + esc(c.n.toLowerCase()) : '') + '. El risc es calcula amb la previsió: hores de fulla mullada, temperatura i pluja.');
+  h += '<div class="chips">' + GRUPS.map(([g, t]) => { const q = PLAGUES.filter(p => (!g || p.c.includes(g)) && (!(c && g === c.g) || !p.cu || p.cu.includes(c.id)) && (totes || p.m.includes(mes) || p.m.includes(seg))).length; return q ? '<button class="chip" data-fc="' + g + '" aria-pressed="' + (grup === g) + '">' + esc(c && g === c.g ? c.n.replace(/ \(.*\)$/, '') : t) + ' <small>' + q + '</small></button>' : ''; }).join('') +
+    '<button class="chip" id="fcTot" aria-pressed="' + totes + '">' + (totes ? 'Només aquesta època' : 'Totes les de l\'any') + '</button></div>';
+  if (alt.length) h += '<h2 class="sec-t alerta">' + ico('fons') + 'Risc alt</h2><div class="plagues pl-g">' + alt.map(targetaPlaga).join('') + '</div>';
+  if (mit.length) h += '<h2 class="sec-t atencio">' + ico('fons') + 'Per vigilar</h2><div class="plagues pl-g">' + mit.map(targetaPlaga).join('') + '</div>';
+  if (!alt.length && !mit.length) h += '<p class="be-txt">Cap plaga ni malaltia amb condicions favorables aquesta setmana' + (meu ? ' per a ' + esc(c.n.toLowerCase()) : '') + '.</p>';
+  if (resta.length) h += '<h2 class="sec-t">' + (totes ? 'La resta de l\'any' : 'També d\'aquesta època') + '</h2><div class="pl-llista">' + resta.map(({ p, r, ara }) =>
+    '<details class="pl-fila"><summary><span class="tag">' + esc(TIPUS_P[p.tp] || '') + '</span><b>' + esc(p.n) + '</b><span class="m">' + esc(r ? r[1] : ara ? p.q : p.m.includes(seg) ? 'El mes que ve' : 'Fora d\'època') + '</span>' + (p.obl ? '<span class="obl-mini" title="Control oficial">' + ico('reporta') + '</span>' : '') + ico('fletxa') + '</summary>' +
+    (p.obl ? '<p class="obl">' + ico('reporta') + 'Control oficial: si la sospites, avisa Sanitat Vegetal</p>' : '') + '<p>' + esc(p.q) + '</p>' + detallPlaga(p).replace('<details><summary>Com reconèixer-la i què fer</summary>', '').replace(/<\/details>$/, '') + '</details>').join('') + '</div>';
+  h += plegable('Abans de fer res', '<ul class="llista"><li><b>Observa</b>: mira les plantes un cop per setmana (el revers de les fulles, els brots, els fruits). Les trampes diuen quan arriba una plaga.</li><li><b>Prevé</b>: poda per airejar, rega a peu de planta, no et passis d\'adob nitrogenat i treu les restes malaltes.</li><li><b>Deixa treballar els aliats</b>: marietes, crisopes, sírfids, ocells i ratpenats se\'n mengen moltes. Els insecticides també els maten.</li><li><b>Tracta només si cal</b> i amb el producte adequat: ' + (pf.escala === 'casa' ? 'a casa, només els d\'ús no professional («jardineria exterior domèstica»).' : 'amb carnet d\'aplicador i anotant-ho al quadern d\'explotació.') + ' Mira el millor moment a <a href="#/camp-tractar">Tractar</a>.</li></ul>' +
+    '<p class="m">Orientatiu: els riscos surten de regles de sanitat vegetal aplicades a la previsió (taula de Mills, regla dels tres deus, criteri Hutton, índex de Gubler i Thomas…), no de l\'observació del teu camp. Avisos oficials: ' + (esCat(k) ? enllac('https://ruralcat.gencat.cat/web/guest/sanitat_vegetal', 'Sanitat Vegetal (RuralCat)') : 'servei de sanitat vegetal de la teva comunitat') + ' · ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/guias-gestion-plagas', 'guies de gestió integrada de plagues') + '.</p>');
   return h + '</section>';
 }
 function postCampSalut() {
@@ -2797,53 +2885,85 @@ function postCampSalut() {
   const t = $('#fcTot'); if (t) t.addEventListener('click', () => { E.fcTot = !E.fcTot; renderitzar(true); });
 }
 
-// ------------------------------------------------------------------ Pàgina: Reg
+// ------------------------------------------------------------------ Pàgina: Regar
 function pgCampReg() {
   const k = E.muni, pf = perfilCamp(), c = cultDe(pf), N = necessitatAigua(k, pf), Rs = reservaSol(k, pf), P = previsio(k), sol = SOLS[pf.sol] || SOLS.nosap, marc = marcDe(pf);
-  let h = '<section class="pg detall">' + tornaCamp();
-  if (!N) return h + '<h1>Quant has de regar?</h1><p class="sub">No tenim la previsió per a aquest municipi.</p></section>';
+  let h = '<section class="pg detall">' + navCamp('camp-reg');
+  if (!N) return h + capCamp('gota', 'Regar', 'Sense previsió', 'No tenim la previsió per a aquest municipi.', COLORS_ANELL.aigua) + '</section>';
   const F = pf.reg === 'seca' ? null : fraseReg(N, pf), nv = Rs ? nivReserva(Rs.ara) : null;
-  h += '<div class="cap-detall" style="--c:' + COLORS_ANELL.aigua + '"><div class="cap-ico">' + ico('gota') + '</div><div><p class="eyebrow">' + ico('gota') + (pf.reg === 'seca' ? 'Aigua al sòl' : 'Quant has de regar?') + '</p><h1>' + esc(F ? F.gran : Rs ? nf(Rs.ara, 0) + '% d\'aigua útil al sòl' : 'Secà') + '</h1>' +
-    '<p class="sub">' + esc(F ? F.que : nv ? nv[2] : '') + '</p></div></div>';
+  h += capCamp('gota', pf.reg === 'seca' ? 'Aigua al sòl' : 'Quant has de regar?', F ? (F.centre === 'Rega' ? F.gran + ' aquesta setmana' : F.gran === 'Plou prou' ? 'No cal regar: plou prou' : F.gran) : Rs ? nf(Rs.ara, 0) + '% d\'aigua al sòl' : 'Secà', esc(F ? F.que : nv ? nv[2] : ''), COLORS_ANELL.aigua);
   h += barraPerfil();
-  // Números clau
-  h += '<div class="bloc"><h2>Els propers 7 dies' + (c ? ' per a ' + esc(c.n.toLowerCase()) : '') + '</h2><div class="quatre">' +
-    [['sol', l2(N.sEtc) + ' l/m²', 'aigua que gastarà ' + (c ? 'el cultiu' : 'una gespa') + ' (ET0 × Kc)'], ['pluja', l2(N.sP) + ' l/m²', 'pluja prevista que aprofitarà'], ['gota', l2(N.net) + ' l/m²', 'el que falta (necessitat neta)'],
-      ['camp', pf.reg === 'seca' ? '—' : l2(N.brut) + ' l/m²', pf.reg === 'seca' ? 'secà: no regues' : 'a aplicar amb ' + REGS[pf.reg].n.toLowerCase() + ' (eficiència ' + nf(REGS[pf.reg].ef * 100, 0) + '%)']].map(([ic, v, t]) => '<div class="q">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
-  if (c && c.t !== 'test' && pf.reg !== 'seca' && N.net >= 1 && N.kcAra > 0) h += '<p><b>Com repartir-ho</b>: ' + esc(F.que) + ' Cada reg, com a màxim ' + l2(N.raw / REGS[pf.reg].ef) + ' l/m²: més aigua de cop se n\'aniria per sota de les arrels en un sòl ' + esc(nomSol(sol)) + '.' + (marc ? ' Amb un marc de ' + nf(marc) + ' m² per arbre, 1 l/m² són ' + nf(marc) + ' litres per arbre.' : '') + (pf.escala === 'finca' ? ' A la finca: 1 l/m² = 10 m³/ha.' : ' A l\'hort: 1 l/m² és una ampolla d\'1 litre per cada metre quadrat.') + '</p>';
-  h += '<div class="taula"><table class="reg"><thead><tr><th>Dia</th><th>ET0</th><th>Kc</th><th>Gasta</th><th>Pluja</th><th>Aprofita</th></tr></thead><tbody>' + N.ds.map((d, i) => '<tr><td>' + esc(majus(nomDia(d.d))) + '</td><td>' + l2(d.et0 || 0) + '</td><td>' + nf(N.kcs[i], 2) + '</td><td>' + l2(N.etc[i]) + '</td><td>' + l2(d.p || 0) + '</td><td>' + l2(N.pef[i]) + '</td></tr>').join('') + '</tbody></table></div>' +
-    '<p class="m">Tot en litres per m² (= mm). Kc d\'aquest mes per a ' + esc(c ? c.n.toLowerCase() : 'gespa de referència') + ': ' + (N.kcAra ? nf(N.kcAra, 2) : '0 (' + (c && ['hort', 'extensiu'].includes(c.t) ? 'fora de temporada' : 'en repòs') + ')') + (c && c.aprox ? ' (aproximat: la FAO no en dona valors propis)' : '') + '. Aura no compta les pluges de menys de 2 l/m² (s\'evaporen) i de la resta en compta el 80%.</p>' + fontPrev(P) + '</div>';
-  // Reserva del sòl
-  if (Rs) { h += '<div class="bloc"><h2>Aigua al sòl si no regues</h2><div class="xifra"><span class="sw gran" style="background:' + ESTAT[nv[1]][1] + '"></span><b>' + nf(Rs.ara, 0) + '%</b><span>de l\'aigua útil que hi cap a l\'abast de les arrels (' + nf(Rs.taw, 0) + ' l/m² en un sòl ' + esc(nomSol(sol)) + ')</span></div>' +
-      '<p>' + esc(nv[2]) + ' Si les previsions es compleixen, d\'aquí a 7 dies quedarà el <b>' + nf(Rs.fi, 0) + '%</b>.' + (pf.reg !== 'seca' ? ' Si has regat, el sòl en té més: aquest càlcul només compta la pluja.' : '') + '</p>' +
-      '<div class="graf" id="gReserva"></div>' + llegendaS([{ nom: 'aigua útil al sòl (%)', color: 'var(--c-aigua)' }]) +
-      '<p class="m">Balanç diari: la pluja aprofitable entra i el que gasta el cultiu surt, fins a la capacitat del sòl. Comença fa ' + Rs.B.dies.length + ' dies a mitges (no sabem com estava abans); una pluja forta l\'omple. La zona ombrejada és la previsió. Per sota del ' + nf(100 - (c ? c.p : .5) * 100, 0) + '% el cultiu comença a patir.</p>' +
-      (Rs.B.font === 'xema' ? font('Meteocat, estació de ' + nomEst(Rs.B.est.nome) + (Rs.B.dist >= 1 ? ' (a ' + nf(Rs.B.dist) + ' km)' : ''), 'https://analisi.transparenciacatalunya.cat/d/7bvh-jvq2') : fontPrev(P)) + '</div>'; }
-  // ET0 explicada
-  h += '<div class="bloc"><h2>Què és l\'evapotranspiració (ET0)?</h2><p>És l\'aigua que perd en un dia una gespa ben regada, entre el que s\'evapora de la terra i el que transpiren les fulles. Es mesura en mil·límetres, i <b>1 mm és 1 litre per m²</b>. Depèn del sol, la calor, el vent i la sequedat de l\'aire.</p>' +
-    '<p>Cada cultiu en gasta una part, que és el seu <b>coeficient de cultiu (Kc)</b>: un enciam en plena creixença, gairebé tant com la gespa (0,85); una olivera adulta, el 65–70%; una vinya en repòs, gens. <b>Aigua del cultiu = ET0 × Kc</b>.</p>' +
-    '<ul class="llista"><li>Menys d\'1 mm al dia: hivern, gairebé no cal regar.</li><li>D\'1 a 2,5: poc.</li><li>De 2,5 a 4: primavera o tardor.</li><li>De 4 a 6: estiu, rega sovint.</li><li>Més de 6: calor i vent, les plantes pateixen de seguida.</li></ul></div>';
-  // Sòls
-  h += '<div class="bloc"><h2>El teu sòl</h2><p>La terra és com una esponja: com més fina, més aigua guarda, però més a poc a poc l\'absorbeix. Fes la <b>prova de la bola</b>: agafa terra humida i prem-la amb la mà.</p><div class="taula"><table class="sols"><thead><tr><th>Sòl</th><th>Com el reconeixes</th><th>Aigua útil</th><th>Absorbeix</th><th>Com regar</th></tr></thead><tbody>' +
-    ['sorrenc', 'franc', 'argilos'].map(s => '<tr' + (pf.sol === s ? ' class="sel"' : '') + '><td><b>' + esc(SOLS[s].n) + '</b></td><td>' + esc(SOLS[s].bola) + '</td><td>' + nf(SOLS[s].taw / 10, 0) + ' l/m² per cada 10 cm</td><td>' + esc(SOLS[s].inf) + ' mm/h</td><td>' + esc(SOLS[s].rec) + '</td></tr>').join('') + '</tbody></table></div>' +
-    '<p class="m">Aigua útil: la que la planta pot treure entre la terra ben amarada (capacitat de camp) i quan es pansiria (punt de marciment). Valors mitjans de la FAO-56; la matèria orgànica i les pedres els canvien.</p></div>';
-  // Cultius
+  h += '<div class="bloc"><h2>Els propers 7 dies' + (c ? ' · ' + esc(c.n.replace(/ \(.*\)$/, '').toLowerCase()) : '') + '</h2><div class="quatre">' +
+    [['sol', l2(N.sEtc) + ' l/m²', 'gastarà ' + (c ? 'el cultiu' : 'una gespa')], ['pluja', l2(N.sP) + ' l/m²', 'aportarà la pluja'], ['gota', l2(N.net) + ' l/m²', 'falta'],
+      ['camp', pf.reg === 'seca' ? '—' : l2(N.brut) + ' l/m²', pf.reg === 'seca' ? 'secà: no regues' : 'a regar (' + REGS[pf.reg].n.toLowerCase() + ')']].map(([ic, v, t]) => '<div class="q">' + ico(ic) + '<b>' + esc(v) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
+  if (c && c.t !== 'test' && pf.reg !== 'seca' && N.net >= 1 && N.kcAra > 0) h += '<p><b>Com repartir-ho</b>: ' + esc(F.que.replace(/^En 7 dies: /, '')) + ' Cada reg, com a màxim ' + l2(N.raw / REGS[pf.reg].ef) + ' l/m²: més aigua de cop se n\'aniria per sota de les arrels.' + (marc ? ' Amb ' + nf(marc) + ' m² per arbre, 1 l/m² són ' + nf(marc) + ' litres per arbre.' : '') + (pf.escala === 'finca' ? ' 1 l/m² = 10 m³/ha.' : ' 1 l/m² és una ampolla d\'1 litre per cada metre quadrat.') + '</p>';
+  h += '<details class="sub-pleg"><summary>Dia a dia ' + ico('fletxa') + '</summary><div class="taula"><table class="reg"><thead><tr><th>Dia</th><th>ET0</th><th>Kc</th><th>Gasta</th><th>Pluja</th><th>Aprofita</th></tr></thead><tbody>' + N.ds.map((d, i) => '<tr><td>' + esc(majus(nomDia(d.d))) + '</td><td>' + l2(d.et0 || 0) + '</td><td>' + nf(N.kcs[i], 2) + '</td><td>' + l2(N.etc[i]) + '</td><td>' + l2(d.p || 0) + '</td><td>' + l2(N.pef[i]) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="m">Tot en litres per m² (= mm). Kc d\'aquest mes per a ' + esc(c ? c.n.toLowerCase() : 'gespa de referència') + ': ' + (N.kcAra ? nf(N.kcAra, 2) : '0 (' + (c && ['hort', 'extensiu'].includes(c.t) ? 'fora de temporada' : 'en repòs') + ')') + (c && c.aprox ? ' (aproximat: la FAO no en dona valors propis)' : '') + '. No es compten les pluges de menys de 2 l/m² (s\'evaporen) i de la resta se\'n compta el 80%.</p></details>' + fontPrev(P) + '</div>';
+  if (Rs) h += '<div class="bloc"><h2>Aigua al sòl si no regues</h2><div class="xifra"><span class="sw gran" style="background:' + ESTAT[nv[1]][1] + '"></span><b>' + nf(Rs.ara, 0) + '%</b><span>' + esc(nv[0].toLowerCase()) + ' · d\'aquí a 7 dies, ' + nf(Rs.fi, 0) + '%</span></div>' +
+    '<div class="graf" id="gReserva"></div>' + llegendaS([{ nom: 'aigua útil al sòl (%)', color: 'var(--c-aigua)' }]) +
+    '<p class="m">Percentatge de l\'aigua que hi cap a l\'abast de les arrels (' + nf(Rs.taw, 0) + ' l/m² en un sòl ' + esc(nomSol(sol)) + '). Només compta la pluja' + (pf.reg !== 'seca' ? ': si has regat, n\'hi ha més' : '') + '. Comença fa ' + Rs.B.dies.length + ' dies a mitges; la zona ombrejada és la previsió. Per sota del ' + nf(100 - (c ? c.p : .5) * 100, 0) + '%, el cultiu comença a patir.</p>' +
+    (Rs.B.font === 'xema' ? font('Meteocat, estació de ' + nomEst(Rs.B.est.nome) + (Rs.B.dist >= 1 ? ' (a ' + nf(Rs.B.dist) + ' km)' : ''), 'https://analisi.transparenciacatalunya.cat/d/7bvh-jvq2') : fontPrev(P)) + '</div>';
+  // El teu sòl i el teu cultiu (fitxes curtes; la resta, plegada)
   const mi = new Date().getMonth();
-  h += '<div class="bloc"><h2>Cada cultiu</h2><div class="taula"><table class="cultius"><thead><tr><th>Cultiu</th><th>Kc ara</th><th>Arrels</th><th>Quan no li pot faltar l\'aigua</th></tr></thead><tbody>' +
+  h += '<div class="dues fitxes"><div class="bloc"><p class="eyebrow">' + ico('camp') + 'El teu sòl</p><h3>' + esc(sol.n) + '</h3><p>' + esc(sol.rec) + '</p><p class="m">Aigua útil: ' + nf(sol.taw / 10, 0) + ' l/m² per cada 10 cm · absorbeix ' + esc(sol.inf) + ' mm/h' + (sol.bola ? ' · ' + esc(sol.bola) : '') + '</p></div>' +
+    '<div class="bloc"><p class="eyebrow">' + ico('gota') + 'El teu cultiu</p><h3>' + esc(c ? c.n : 'Encara no l\'has triat') + '</h3>' + (c ? '<p><b>Quan no li pot faltar l\'aigua.</b> ' + esc(c.crit) + '</p><p class="m">Kc ara: ' + (c.kc[mi] ? nf(c.kc[mi], 2) : 'repòs') + ' · arrels a regar: ' + nf(c.zr * 100, 0) + ' cm</p>' : '<p>Tria\'l a «El teu camp» per saber quant i quan regar.</p>') + '</div></div>';
+  h += plegable('Tots els sòls i la prova de la bola', '<p>La terra és com una esponja: com més fina, més aigua guarda, però més a poc a poc l\'absorbeix. Agafa terra humida i prem-la amb la mà.</p><div class="taula"><table class="sols"><thead><tr><th>Sòl</th><th>Com el reconeixes</th><th>Aigua útil</th><th>Absorbeix</th><th>Com regar</th></tr></thead><tbody>' +
+    ['sorrenc', 'franc', 'argilos'].map(s => '<tr' + (pf.sol === s ? ' class="sel"' : '') + '><td><b>' + esc(SOLS[s].n) + '</b></td><td>' + esc(SOLS[s].bola) + '</td><td>' + nf(SOLS[s].taw / 10, 0) + ' l/m² per 10 cm</td><td>' + esc(SOLS[s].inf) + ' mm/h</td><td>' + esc(SOLS[s].rec) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="m">Aigua útil: la que la planta pot treure entre la terra ben amarada (capacitat de camp) i quan es pansiria (punt de marciment). Valors mitjans de la FAO-56; la matèria orgànica i les pedres els canvien.</p>');
+  h += plegable('Tots els cultius', '<div class="taula"><table class="cultius"><thead><tr><th>Cultiu</th><th>Kc ara</th><th>Arrels</th><th>Quan no li pot faltar l\'aigua</th></tr></thead><tbody>' +
     CULT.filter(x => x.t !== 'test').map(x => '<tr' + (pf.cultiu === x.id ? ' class="sel"' : '') + '><td><b>' + esc(x.n) + '</b></td><td>' + (x.kc[mi] ? nf(x.kc[mi], 2) : 'repòs') + '</td><td>' + nf(x.zr * 100, 0) + ' cm</td><td>' + esc(x.crit) + '</td></tr>').join('') + '</tbody></table></div>' +
-    '<p class="m">Coeficients adaptats de la FAO-56 al calendari mediterrani, per a plantacions adultes que cobreixen bona part del terra; les joves en gasten menys. Arrels: la fondària que convé mullar.</p></div>';
-  h += '<div class="bloc"><h2>Consells</h2><ul class="llista">' + (pf.escala === 'casa' ? '<li>Rega a primera hora del matí: s\'evapora menys i les fulles s\'assequen de dia (menys fongs).</li><li>Fes la prova del dit: si els 3–5 primers cm són secs, toca regar.</li><li>Posa encoixinat (palla, fulles, restes de poda triturades): estalvia fins a la meitat de l\'aigua i frena les herbes.</li><li>Rega a peu de planta, sense mullar les fulles.</li><li>Recull l\'aigua de pluja de les teulades.</li>'
+    '<p class="m">Coeficients adaptats de la FAO-56 al calendari mediterrani, per a plantacions adultes; les joves en gasten menys. Per a avellaner, flors de tall i aromàtiques són aproximats: la FAO no en dona valors propis.</p>');
+  h += plegable('Què és l\'evapotranspiració (ET0)?', '<p>És l\'aigua que perd en un dia una gespa ben regada, entre el que s\'evapora de la terra i el que transpiren les fulles. Es mesura en mil·límetres, i <b>1 mm és 1 litre per m²</b>. Depèn del sol, la calor, el vent i la sequedat de l\'aire.</p>' +
+    '<p>Cada cultiu en gasta una part, que és el seu <b>coeficient de cultiu (Kc)</b>: un enciam en plena creixença, gairebé tant com la gespa (0,85); una olivera adulta, el 65–70%; una vinya en repòs, gens. <b>Aigua del cultiu = ET0 × Kc</b>.</p>' +
+    '<ul class="llista"><li>Menys d\'1 mm al dia: hivern, gairebé no cal regar.</li><li>D\'1 a 2,5: poc.</li><li>De 2,5 a 4: primavera o tardor.</li><li>De 4 a 6: estiu, rega sovint.</li><li>Més de 6: calor i vent, les plantes pateixen de seguida.</li></ul>');
+  h += plegable('Consells', '<ul class="llista">' + (pf.escala === 'casa' ? '<li>Rega a primera hora del matí: s\'evapora menys i les fulles s\'assequen de dia (menys fongs).</li><li>Fes la prova del dit: si els 3–5 primers cm són secs, toca regar.</li><li>Posa encoixinat (palla, fulles, restes de poda triturades): estalvia molta aigua i frena les herbes.</li><li>Rega a peu de planta, sense mullar les fulles.</li><li>Recull l\'aigua de pluja de les teulades.</li>'
     : '<li>Les sondes d\'humitat o els tensiòmetres diuen de veritat quanta aigua hi ha a les arrels: combina-ho amb aquest càlcul.</li><li>Revisa la uniformitat del reg (goters embussats, pressions).</li><li>En olivera, vinya i ametller, el reg deficitari controlat estalvia aigua en les fases que menys ho noten.</li><li>' + (esCat(k) ? 'L\'' + enllac('https://ruralcat.gencat.cat/web/guest/oficina-del-regant', 'Oficina del Regant') + ' publica recomanacions setmanals per comarca i cultiu.' : 'El ' + enllac('https://servicio.mapa.gob.es/websiar/', 'SiAR') + ' té estacions agroclimàtiques per calcular el reg.') + '</li>') + '</ul>' +
-    '<p class="m">Càlcul orientatiu amb el mètode de la FAO (Allen i altres, 1998, «Crop evapotranspiration», FAO Irrigation and Drainage Paper 56).</p></div>';
+    '<p class="m">Càlcul orientatiu amb el mètode de la FAO (Allen i altres, 1998, «Crop evapotranspiration», FAO Irrigation and Drainage Paper 56).</p>');
   return h + '</section>';
 }
 function postCampReg() {
   lligarPerfil();
   const el = $('#gReserva'), Rs = reservaSol(E.muni, perfilCamp()); if (!el || !Rs) return;
   const s = Rs.serie, i0 = s.findIndex(x => x.futur);
-  graficHores(el, { n: s.length, un: '%', dec: 0, alt: 140, fixa: [0, 100, [0, 25, 50, 75, 100]], etiqueta: 'Aigua útil al sòl, en percentatge', series: [{ nom: 'aigua útil al sòl', color: 'var(--c-aigua)', v: s.map(x => x.pct) }],
+  graficHores(el, { n: s.length, un: '%', dec: 0, alt: 130, fixa: [0, 100, [0, 50, 100]], etiqueta: 'Aigua útil al sòl, en percentatge', series: [{ nom: 'aigua útil al sòl', color: 'var(--c-aigua)', v: s.map(x => x.pct) }],
     bandes: i0 >= 0 ? [[i0, s.length - 1, 'var(--eix)']] : [], marques: s.map((x, i) => [i, fmtDM(x.d)]).filter(([i]) => i % 7 === 0), titol: i => fmtData(s[i].d) + (s[i].futur ? ' (previsió)' : ''), extra: i => 'Pluja ' + nf(s[i].p, 1) + ' l/m², ET0 ' + nf(s[i].e, 1) + ' mm' });
 }
+
+// ------------------------------------------------------------------ Pàgina: Sembrar
+function pgCampSembra() {
+  const k = E.muni, P = previsio(k), D = dadesCamp(k, perfilCamp());
+  let h = '<section class="pg detall">' + navCamp('camp-sembra');
+  if (!D.TS) return h + capCamp('camp', 'Sembrar', 'Sense previsió', '') + '</section>';
+  const EST = { be: ['Bon moment', 'be'], lent: ['Germina, però a poc a poc', 'atencio'], calor: ['Massa calor', 'atencio'], no: ['Massa fred', 'alerta'], gel: ['Nits massa fredes', 'alerta'] };
+  h += capCamp('camp', 'Què pots sembrar?', (D.TS.sol ? 'Terra a ' : 'Aire a ') + nf(D.TS.v, 0) + ' °C', D.TS.sol ? 'Temperatura mitjana de la terra a 6 cm de fondària els propers 3 dies (mínima de ' + nf(D.TS.min, 1) + ' °C). Cada llavor necessita una temperatura mínima per germinar.' : 'No tenim la temperatura de la terra: fem servir la mitjana de l\'aire els propers 3 dies. Cada llavor necessita una temperatura mínima per germinar.');
+  const grup = es => D.S.filter(x => es.includes(x.e)).map(x => '<span class="xs ' + EST[x.e][1] + '">' + esc(x.n) + '</span>').join('');
+  h += '<div class="bloc">' + [['Bon moment', ['be'], 'be'], ['Germinen, però a poc a poc', ['lent', 'calor'], 'atencio'], ['Encara no', ['no', 'gel'], 'alerta']].map(([t, es, e]) => { const g = grup(es); return g ? '<div class="sembra-g"><b class="' + e + '">' + t + '</b><div>' + g + '</div></div>' : ''; }).join('') +
+    '<p class="m">Les plantes que no aguanten el fred (tomàquet, pebrot, mongeta, carbassó, meló, alfàbrega, zínnia…) necessiten la terra a la temperatura bona i nits de més de 8 °C. Al planter, a cobert, et pots avançar unes setmanes; abans de trasplantar-les, espera que no hi hagi risc de glaçada.</p>' +
+    '<details class="sub-pleg"><summary>Temperatures de cada cultiu ' + ico('fletxa') + '</summary><div class="taula"><table class="sembra"><thead><tr><th>Cultiu</th><th>Mínima</th><th>Bona</th><th>Ara</th></tr></thead><tbody>' + D.S.map(x => '<tr><td>' + esc(x.n) + '</td><td>' + x.min + ' °C</td><td>' + x.a + '–' + x.b + ' °C</td><td><span class="niv ' + EST[x.e][1] + '">' + EST[x.e][0] + '</span></td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="m">Temperatures de germinació de referència (Harrington per a les hortalisses; guies de jardineria per a flors i aromàtiques).</p></details>' + fontPrev(P) + '</div>';
+  if (P.fred !== undefined && P.fred_des) h += '<div class="bloc" id="fred"><h2>Hores de fred</h2><div class="xifra"><b data-compte="' + P.fred + '">0</b><span>hores per sota de 7 °C des del ' + esc(fmtData(P.fred_des)) + '</span></div>' +
+    '<p>Molts fruiters necessiten acumular fred a l\'hivern per brotar i florir bé. L\'ametller i les varietats primerenques de presseguer en necessiten poques; la pomera, el cirerer i l\'avellaner, moltes més. Cada varietat té la seva xifra: consulta-la al viver.</p><p class="m">Càlcul d\'Aura amb dades horàries del model, orientatiu.</p>' + font('Open-Meteo, temperatura horària', 'https://open-meteo.com/') + '</div>';
+  h += blocLlunaCamp(k);
+  return h + '</section>';
+}
+
+// ------------------------------------------------------------------ Pàgina: Normes i enllaços
+function pgCampNormes() {
+  const k = E.muni, m = perK.get(k), pf = perfilCamp(), nitr = indDe(k).nitr, cat = esCat(k), mes = new Date().getMonth() + 1, dia = new Date().getDate(), focProhibit = (mes > 3 || (mes === 3 && dia >= 15)) && (mes < 10 || (mes === 10 && dia <= 15));
+  let h = '<section class="pg detall">' + navCamp('camp-normes') + capCamp('info', 'Normes i enllaços', 'El que cal saber', 'Normes bàsiques i on trobar els avisos oficials ' + esc(aMuni(m.n)) + '.');
+  h += '<div class="bloc"><ul class="com-llista">' +
+    '<li>' + ico('fons') + '<div><b>Productes fitosanitaris</b>: ' + (pf.escala === 'casa' ? 'a l\'hort o al jardí de casa només pots fer servir productes autoritzats per a usuaris no professionals (a l\'etiqueta diu «jardineria exterior domèstica»).' : 'per fer servir productes d\'ús professional cal el carnet d\'aplicador, anotar cada tractament al quadern d\'explotació i aplicar la gestió integrada de plagues.') + ' Comprova que el producte està autoritzat per al teu cultiu al ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/registro-productos', 'Registre de productes fitosanitaris') + '.</div></li>' +
+    '<li>' + ico('aigua') + '<div><b>Nitrats</b>: ' + (!cat ? 'cada comunitat autònoma designa les seves zones vulnerables a nitrats i el seu programa d\'actuació: consulta-ho a la conselleria d\'agricultura.' : nitr ? esc(m.n) + ' és zona vulnerable per nitrats d\'origen agrari (' + esc(nitr) + '). Hi ha límits per als adobs i els fems i calendaris d\'aplicació. <a href="#/fons">Més informació</a>.' : esc(m.n) + ' no és zona vulnerable per nitrats, però les bones pràctiques d\'adobat també hi compten.') + '</div></li>' +
+    '<li>' + ico('foc') + '<div><b>Cremes</b>: ' + (!cat ? 'cada comunitat fixa l\'època de perill d\'incendi i com es comuniquen les cremes de restes agrícoles.' : focProhibit ? 'del 15 de març al 15 d\'octubre no es pot encendre foc als terrenys forestals ni a la franja que els envolta.' : 'ara som fora del període del 15 de març al 15 d\'octubre en què no es pot encendre foc als terrenys forestals ni a la franja que els envolta.') + ' Abans de cremar restes de poda, informa\'t a l\'ajuntament, i no cremis mai amb vent.</div></li>' +
+    '<li>' + ico('reporta') + '<div><b>Plagues de control oficial</b> (Xylella, foc bacterià, flavescència daurada…): si en sospites alguna, avisa el servei de sanitat vegetal de la teva comunitat.</div></li></ul></div>';
+  h += '<div class="bloc"><h2>Avisos i eines oficials</h2><ul class="com-llista">' +
+    '<li>' + ico('fons') + '<div><b>Plagues</b>: ' + (cat ? enllac('https://ruralcat.gencat.cat/web/guest/sanitat_vegetal', 'Sanitat Vegetal (RuralCat)') : 'el servei de sanitat vegetal de la teva comunitat autònoma') + ' · ' + enllac('https://www.mapa.gob.es/ca/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/guias-gestion-plagas', 'Guies de gestió integrada de plagues per cultiu (Ministeri d\'Agricultura)') + '.</div></li>' +
+    '<li>' + ico('gota') + '<div><b>Reg</b>: ' + (cat ? enllac('https://ruralcat.gencat.cat/web/guest/oficina-del-regant', 'Oficina del Regant (RuralCat)') + ' · ' + enllac('https://ruralcat.gencat.cat/agrometeo', 'Agrometeorologia (RuralCat)') : enllac('https://servicio.mapa.gob.es/websiar/', 'SiAR, Sistema d\'Informació Agroclimàtica per al Regadiu (Ministeri d\'Agricultura)')) + '.</div></li>' +
+    '<li>' + ico('vent') + '<div><b>Avisos meteorològics</b>: ' + (cat ? enllac('https://www.meteo.cat/', 'Meteocat') : enllac('https://www.aemet.es/', 'AEMET')) + '.</div></li></ul></div>';
+  h += plegable('D\'on surten els càlculs d\'Aura', '<ul class="llista"><li><b>Previsió</b>: Open-Meteo (models meteorològics oberts), amb la temperatura de la terra a 6 cm quan es carrega en directe.</li><li><b>Reg</b>: mètode de la FAO-56 (ET0 × coeficient de cultiu, pluja aprofitable, aigua útil del sòl i eficiència del reg).</li><li><b>Plagues i malalties</b>: regles de sanitat vegetal aplicades a la previsió: taula de Mills revisada, regla dels tres deus, criteri Hutton, índex de Gubler i Thomas i les condicions de temperatura i humitat de cada una.</li><li><b>Tractar</b>: vent de 2 a 11 km/h, ratxes de menys de 25, sense pluja, entre 4 i 25 °C i humitat del 40% o més; ΔT amb la fórmula de Stull.</li><li><b>Sembra</b>: temperatures mínimes de germinació de Harrington.</li></ul><p class="m">Tot és orientatiu i no substitueix l\'etiqueta dels productes, els avisos oficials ni el consell d\'un tècnic.</p>');
+  return h + '</section>';
+}
+function postCampSembra() {}
 
 // ================================================================== Pàgina: Mapa (Leaflet, es crea la primera vegada)
 let mapa = null, capaMunis, capaEst, capaNot, capaFitxes, capaSat, capaRot, capaVent;
@@ -3194,7 +3314,7 @@ function pgInfo() {
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
 
 // ================================================================== Encaminador
-const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], 'camp-tractar': [pgCampTractar], 'camp-salut': [pgCampSalut, postCampSalut], 'camp-reg': [pgCampReg, postCampReg], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
+const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], 'camp-tractar': [pgCampTractar], 'camp-salut': [pgCampSalut, postCampSalut], 'camp-reg': [pgCampReg, postCampReg], 'camp-sembra': [pgCampSembra, postCampSembra], 'camp-normes': [pgCampNormes], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
 let rutaAnterior = '';
 function renderitzar(mateixa) {
   amagarTip();
@@ -3222,7 +3342,7 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', 'camp-tractar': 'Quan pots tractar', 'camp-salut': 'Plagues i malalties', 'camp-reg': 'Reg', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', 'camp-tractar': 'Quan pots tractar', 'camp-salut': 'Plagues i malalties', 'camp-reg': 'Regar', 'camp-sembra': 'Sembrar', 'camp-normes': 'Normes i enllaços', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
   document.title = r === 'inici' ? tit : tit + ' · Aura';
 }
 

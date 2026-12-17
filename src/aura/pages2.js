@@ -347,7 +347,7 @@ function pgInfo() {
 function postInfo() { const b = $('#actualitza'); if (b) b.addEventListener('click', carregarEnDirecte); }
 
 // ================================================================== Encaminador
-const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], 'camp-tractar': [pgCampTractar], 'camp-salut': [pgCampSalut, postCampSalut], 'camp-reg': [pgCampReg, postCampReg], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
+const PAGINES = { inici: [pgInici, postInici], avui: [pgAvui, postAvui], temps: [pgTemps, postTemps], vent: [pgVent, postVent], camp: [pgCamp, postCamp], 'camp-tractar': [pgCampTractar], 'camp-salut': [pgCampSalut, postCampSalut], 'camp-reg': [pgCampReg, postCampReg], 'camp-sembra': [pgCampSembra, postCampSembra], 'camp-normes': [pgCampNormes], noticies: [pgNoticies, postNoticies], legal: [pgLegal], aire: [pgAire, postAire], aigua: [pgAigua], calor: [pgCalor], foc: [pgFoc], fons: [pgFons], actua: [pgActua, postActua], reporta: [pgReporta, postReporta], info: [pgInfo, postInfo] };
 let rutaAnterior = '';
 function renderitzar(mateixa) {
   amagarTip();
@@ -375,7 +375,7 @@ function renderitzar(mateixa) {
   animarAnells(app); lligarTips(app);
   if (!mateixa && rutaAnterior !== r) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   rutaAnterior = r;
-  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', 'camp-tractar': 'Quan pots tractar', 'camp-salut': 'Plagues i malalties', 'camp-reg': 'Reg', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
+  const m = perK.get(E.muni), tit = { inici: 'Aura · Com està l\'entorn on vius?', avui: 'Avui' + (m ? ' a ' + m.n : ''), aire: 'Aire', aigua: 'Aigua', calor: 'Calor', foc: 'Foc', fons: 'A llarg termini', vent: 'El vent', camp: 'Al camp', 'camp-tractar': 'Quan pots tractar', 'camp-salut': 'Plagues i malalties', 'camp-reg': 'Regar', 'camp-sembra': 'Sembrar', 'camp-normes': 'Normes i enllaços', temps: 'El temps', noticies: 'Notícies', legal: 'Qui som i avís legal', actua: 'Qui hi actua', reporta: 'Reporta', info: 'Info' }[r];
   document.title = r === 'inici' ? tit : tit + ' · Aura';
 }
 
