@@ -1,6 +1,237 @@
 {
-"gerado": "2026-12-16T12:08+00:00",
+"gerado": "2026-12-21T03:09+00:00",
 "items": [
+{
+"d": "2026-12-20",
+"t": "El viento roza los 115 km/h en Tarragona: tumba un camión en la AP-7, derriba árboles y daña edificios",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278702/viento-supera-114-km-h-tarragona-tumba-camion-ap-7-dejando-tres-heridos.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-19",
+"t": "Un incendio en una empresa de Tarragona activa la prealerta del plan de emergencia química dos horas",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/sucesos/278657/incendio-empresa-tarragona-activa-prealerta-plan-emergencia-quimica.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-19",
+"t": "No hi ha pluja que amagui la màgia del Nadal a Cambrils",
+"fonte": "Canal Reus",
+"u": "https://canalreus.cat/noticies/nadal-a-canal-reus/fira-nadal-cambrils/",
+"k": "43038",
+"m": "Cambrils",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-19",
+"t": "Els Bombers atenen 120 avisos pel temporal de vent, la majoria a l’àrea de Barcelona",
+"fonte": "Ara",
+"u": "https://www.ara.cat/societat/bombers-atenen-120-avisos-pel-temporal-vent-majoria-l-area-barcelona_25_5949271.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-19",
+"t": "Domingo 20 de diciembre: El frío gana terreno con lluvias y nevadas en el Pirineo",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278617/domingo-20-diciembre-frio-gana-terreno-lluvias-nevadas-pirineo.html",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "El Govern cedeix l'antic institut, el Casalet i la pista poliesportiva a l'Espluga de Francolí durant 50 anys",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/camp/278562/govern-cedeix-l-antic-institut-casalet-i-pista-poliesportiva-l-espluga-francoli-durant-50-anys.html",
+"k": "43054",
+"m": "l'Espluga de Francolí",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "L’AEQT fixa per al 2027 el reconeixement del pol petroquímic com a ‘crític’",
+"fonte": "Canal Reus",
+"u": "https://canalreus.cat/noticies/economia/industria/aeqt-pol-critic-2027/",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Tarragona exige que el polo petroquímico sea Critical Chemical Site de la UE",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/economia/278543/quimica-tarragona-exige-adminsitraciones-proximo-ano-sea-decisiones.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Tarragona cierra la puerta a once nuevos almacenes de grano por el riesgo de atraer la plaga de palomas",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/tarragona/278514/tarragona-cierra-puerta-once-nuevos-almacenes-grano-riesgo-atraer-plaga-palomas.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Es ajuntaments aranesi renauíssen era delegacion dera competéncia entara remassada de residus municipaus ath Conselh Generau d’Aran",
+"fonte": "La Manyana",
+"u": "https://lamanyana.cat/es-ajuntaments-aranesi-renauissen-era-delegacion-dera-competencia-entara-remassada-de-residus-municipaus-ath-conselh-generau-daran/",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Sábado 19 de diciembre: El viento ganará fuerza en Tarragona y podrían llegar lluvias por la tarde",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278585/sabado-19-diciembre-viento-ganara-fuerza-tarragona-podrian-llegar-lluvias-tarde.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Una inundació en un geriàtric de Barcelona obliga a desallotjar uns 50 ancians",
+"fonte": "Ara",
+"u": "https://www.ara.cat/societat/successos/inundacio-geriatric-barcelona-obliga-desallotjar-50-ancians_25_5947393.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "Reus actualitza el pla d’emergències davant els riscos d’inundació i accidents químics",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/reus/278531/reus-actualitza-pla-emergencies-riscos-inundacio-accidents-quimics.html",
+"k": "43123",
+"m": "Reus",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "La Sentiu de Sió da licencia de obras a la mayor planta de biogás del sur de Europa promovida por el grupo danés CIP",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/lleida/20261217/11710811/sentiu-sio-da-licencia-obras-mayor-planta-biogas-sur-europa-promovida-grupo-danes-cip.html",
+"k": "25035",
+"m": "la Sentiu de Sió",
+"pr": "25",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "Tormenta política en Barcelona: el Ayuntamiento autoriza un nuevo hotel en la Rambla",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/barcelona/20261217/11711359/tormenta-politica-barcelona-ayuntamiento-autoriza-nuevo-hotel-rambla.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "La lluvia es generosa en las comarcas de Tarragona y el cambio de tiempo se prolonga hasta este viernes",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278487/lluvia-generosa-comarcas-tarragona-cambio-prolonga-viernes.html",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "L’ACA adjudica per 11,7 milions el sanejament d’aigües residuals al Segrià",
+"fonte": "La Manyana",
+"u": "https://lamanyana.cat/laca-adjudica-per-117-milions-el-sanejament-daigues-residuals-al-segria/",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "Rescatan un calamón común desorientado en el polígono industrial de Tarragona",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/costa/278465/rescatan-calamon-comun-desorientado-poligono-industrial-tarragona.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "Tortosa invierte 90.000 euros en modernizar tres pozos de suministro de agua potable",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/tarragona/20261216/11710080/tortosa-invierte-90-000-euros-modernizar-tres-pozos-suministro-agua-potable.html",
+"k": "43155",
+"m": "Tortosa",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "Tortosa modernitza tres dels pous de subministrament d’aigua potable amb una inversió de 90.000 euros",
+"fonte": "Ebredigital",
+"u": "https://ebredigital.cat/2026/12/16/tortosa-modernitza-tres-dels-pous-de-subministrament-daigua-potable-amb-una-inversio-de-90-000-euros/",
+"k": "43155",
+"m": "Tortosa",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "La planta de biogàs de la Sentiu ja té permís d’obres",
+"fonte": "La Manyana",
+"u": "https://lamanyana.cat/la-planta-de-biogas-de-la-sentiu-ja-te-permis-dobres/",
+"k": "",
+"m": "",
+"pr": "25",
+"tema": "territorio",
+"auto": 1
+},
 {
 "d": "2026-12-16",
 "t": "El canvi climàtic obliga a repensar la seguretat laboral",
@@ -10,6 +241,28 @@
 "m": "",
 "pr": "25",
 "tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "S’encarrila el parc fotovoltaic més gran de Reus: llum verda a les primeres 20.000 plaques solars",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/reus/278397/sencarrila-el-parc-fotovoltaic-mes-gran-de-reus-llum-verda-a-les-primeres-20000-plaques-solars.html",
+"k": "43123",
+"m": "Reus",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-16",
+"t": "Aigües de Tortosa inverteix 90.000 euros en la renovació de tres pous per millorar l'abastament d'aigua potable",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/ebre/278389/aigues-tortosa-inverteix-90-000-euros-renovacio-tres-pous-per-millorar-l-abastament-d-aigua-potable.html",
+"k": "43155",
+"m": "Tortosa",
+"pr": "43",
+"tema": "agua",
 "auto": 1
 },
 {
@@ -69,23 +322,23 @@
 },
 {
 "d": "2026-12-14",
-"t": "Arriba a judici el cas dels activistes del riu Siurana",
-"fonte": "Canal Reus",
-"u": "https://canalreus.cat/noticies/societat/medi-ambient/judici-siurana-reus/",
-"k": "",
-"m": "",
-"pr": "43",
-"tema": "agua",
-"auto": 1
-},
-{
-"d": "2026-12-14",
 "t": "La ACA mejora el cauce del río Tordera a su paso por cuatro municipios del Maresme y la Selva",
 "fonte": "La Vanguardia",
 "u": "https://www.lavanguardia.com/local/maresme/20261214/11708022/aca-mejora-cauce-rio-tordera-paso-cuatro-municipios-maresme-selva.html",
 "k": "",
 "m": "",
 "pr": "17",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-14",
+"t": "Arriba a judici el cas dels activistes del riu Siurana",
+"fonte": "Canal Reus",
+"u": "https://canalreus.cat/noticies/societat/medi-ambient/judici-siurana-reus/",
+"k": "",
+"m": "",
+"pr": "43",
 "tema": "agua",
 "auto": 1
 },
