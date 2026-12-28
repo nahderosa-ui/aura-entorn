@@ -1,6 +1,193 @@
 {
-"gerado": "2026-12-21T03:09+00:00",
+"gerado": "2026-12-28T03:08+00:00",
 "items": [
+{
+"d": "2026-12-26",
+"t": "Tarragona sanciona a ochenta vehículos al día por incumplir las limitaciones de la Zona de Bajas Emisiones",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/tarragona/278937/tarragona-sanciona-ochenta-vehiculos-dia-incumplir-limitaciones-zona-bajas-emisiones.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "ar",
+"auto": 1
+},
+{
+"d": "2026-12-25",
+"t": "Pulmones en riesgo por la plaga de palomas en Tarragona",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/tarragona/278981/pulmones-riesgo-plaga-palomas-tarragona.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-24",
+"t": "Inauguren la nova planta de selecció de residus de Mont-roig del Camp, orientada a l'economia circular",
+"fonte": "Tarragona Digital",
+"u": "https://tarragonadigital.com/societat/inauguren-nova-planta-seleccio-residus-mont-roig-camp-economia-circular.html",
+"k": "43092",
+"m": "Mont-roig del Camp",
+"pr": "43",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-24",
+"t": "Un incendi crema restes de residus sòlids a la deixalleria de Reus",
+"fonte": "Tarragona Digital",
+"u": "https://tarragonadigital.com/successos/incendi-crema-residus-solids-deixalleria-reus.html",
+"k": "43123",
+"m": "Reus",
+"pr": "43",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-24",
+"t": "Crema part dels residus de la planta de voluminosos de Reus",
+"fonte": "Canal Reus",
+"u": "https://canalreus.cat/noticies/successos/crema-part-dels-residus-de-la-planta-de-voluminosos-de-reus/",
+"k": "43123",
+"m": "Reus",
+"pr": "43",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-24",
+"t": "Els barrancs del Llop i dels Bandolers a Alcanar s’incorporen a la cartografia de les zones inundables de l’ACA",
+"fonte": "Ebredigital",
+"u": "https://ebredigital.cat/2026/12/24/els-barrancs-del-llop-dels-bandolers-a-alcanar/",
+"k": "43004",
+"m": "Alcanar",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-24",
+"t": "Tarragona, entre los municipios que suman más zonas inundables con los nuevos mapas de la ACA",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/tarragona/278953/tarragona-municipios-suman-zonas-inundables-nuevos-mapas-aca.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "La plaga de coloms de Tarragona provoca una malaltia pulmonar rara a una veïna de la ciutat",
+"fonte": "Tarragona Digital",
+"u": "https://tarragonadigital.com/societat/plaga-coloms-tarragona-provoca-malaltia-pulmonar-rara-veina-ciutat.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "La plaga de palomas causa una enfermedad pulmonar a una vecina de Tarragona",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/vida/20261223/11715202/plaga-palomas-causa-enfermedad-pulmonar-vecina-tarragona.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "Obren el nou pont del carrer Sant Josep de la Ràpita després que quedés malmès pels forts aiguats de 2025 (vídeo)",
+"fonte": "Ebredigital",
+"u": "https://ebredigital.cat/2026/12/23/obren-el-nou-pont-del-carrer-sant-josep-de-la-rapita-despres-que-quedes-malmes-pels-forts-aiguats-de-2025/",
+"k": "43136",
+"m": "la Ràpita",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "Arranca la Ecoteca de Miami Platja, un nuevo modelo de ‘deixalleria’ que se replicará en toda Catalunya",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/costa/278935/arranca-ecoteca-miami-platja-nuevo-modelo-deixalleria-replicara-toda-catalunya.html",
+"k": "43092",
+"m": "Mont-roig del Camp",
+"pr": "43",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "La Ràpita ja torna a estar connectada: inauguren i obre al trànsit el pont dels Sequesos, malmès pels aiguats",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/ebre/278902/rapita-ja-torna-connectada-inauguren-i-obre-transit-pont-dels-sequesos-malmes-pels-aiguats.html",
+"k": "43136",
+"m": "la Ràpita",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-23",
+"t": "Assumpció Castellví: «Tener dos almacenes de residuos nucleares es hipotecar el territorio»",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/costa/278873/assumpcio-castellvi-dos-almacenes-residuos-nucleares-hipotecar-territorio.html",
+"k": "43162",
+"m": "Vandellòs i l'Hospitalet de l'Infant",
+"pr": "43",
+"tema": "residuos",
+"auto": 1
+},
+{
+"d": "2026-12-22",
+"t": "Voluntariat ambiental: un compromís compartit amb la sostenibilitat",
+"fonte": "Ara",
+"u": "https://www.ara.cat/especials/voluntariat-ambiental-compromis-compartit-sostenibilitat_1_5938619.html",
+"k": "08019",
+"m": "Barcelona",
+"pr": "08",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-21",
+"t": "Uno de los parques eólicos más viejos de Catalunya pasará de 91 molinos a 7",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/barcelona/20261221/11714307/parques-eolicos-mas-viejos-catalunya-pasara-91-molinos-7.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-21",
+"t": "L'AEQT espera que la Generalitat desencalli el pla específic per a la descarbonització de la química el 2027",
+"fonte": "Tarragona Digital",
+"u": "https://tarragonadigital.com/economia/laeqt-espera-que-la-generalitat-desencalli-el-pla-especific-per-a-la-descarbonitzacio-de-la-quimica-el-2027.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-21",
+"t": "Martes 22 de diciembre: Viento fuerte y lluvia",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/el-tiempo/278734/martes-22-diciembre-viento-fuerte-lluvia.html",
+"k": "",
+"m": "",
+"pr": "43",
+"tema": "clima",
+"auto": 1
+},
 {
 "d": "2026-12-20",
 "t": "El viento roza los 115 km/h en Tarragona: tumba un camión en la AP-7, derriba árboles y daña edificios",
@@ -14,17 +201,6 @@
 },
 {
 "d": "2026-12-19",
-"t": "Un incendio en una empresa de Tarragona activa la prealerta del plan de emergencia química dos horas",
-"fonte": "Diari de Tarragona",
-"u": "https://www.diaridetarragona.com/sucesos/278657/incendio-empresa-tarragona-activa-prealerta-plan-emergencia-quimica.html",
-"k": "43148",
-"m": "Tarragona",
-"pr": "43",
-"tema": "industria",
-"auto": 1
-},
-{
-"d": "2026-12-19",
 "t": "No hi ha pluja que amagui la màgia del Nadal a Cambrils",
 "fonte": "Canal Reus",
 "u": "https://canalreus.cat/noticies/nadal-a-canal-reus/fira-nadal-cambrils/",
@@ -32,6 +208,17 @@
 "m": "Cambrils",
 "pr": "43",
 "tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-19",
+"t": "Un incendio en una empresa de Tarragona activa la prealerta del plan de emergencia química dos horas",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/sucesos/278657/incendio-empresa-tarragona-activa-prealerta-plan-emergencia-quimica.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
+"tema": "industria",
 "auto": 1
 },
 {
@@ -58,17 +245,6 @@
 },
 {
 "d": "2026-12-18",
-"t": "El Govern cedeix l'antic institut, el Casalet i la pista poliesportiva a l'Espluga de Francolí durant 50 anys",
-"fonte": "Diari de Tarragona",
-"u": "https://www.diaridetarragona.com/camp/278562/govern-cedeix-l-antic-institut-casalet-i-pista-poliesportiva-l-espluga-francoli-durant-50-anys.html",
-"k": "43054",
-"m": "l'Espluga de Francolí",
-"pr": "43",
-"tema": "agua",
-"auto": 1
-},
-{
-"d": "2026-12-18",
 "t": "L’AEQT fixa per al 2027 el reconeixement del pol petroquímic com a ‘crític’",
 "fonte": "Canal Reus",
 "u": "https://canalreus.cat/noticies/economia/industria/aeqt-pol-critic-2027/",
@@ -76,6 +252,17 @@
 "m": "",
 "pr": "43",
 "tema": "industria",
+"auto": 1
+},
+{
+"d": "2026-12-18",
+"t": "El Govern cedeix l'antic institut, el Casalet i la pista poliesportiva a l'Espluga de Francolí durant 50 anys",
+"fonte": "Diari de Tarragona",
+"u": "https://www.diaridetarragona.com/camp/278562/govern-cedeix-l-antic-institut-casalet-i-pista-poliesportiva-l-espluga-francoli-durant-50-anys.html",
+"k": "43054",
+"m": "l'Espluga de Francolí",
+"pr": "43",
+"tema": "agua",
 "auto": 1
 },
 {
@@ -146,17 +333,6 @@
 },
 {
 "d": "2026-12-17",
-"t": "La Sentiu de Sió da licencia de obras a la mayor planta de biogás del sur de Europa promovida por el grupo danés CIP",
-"fonte": "La Vanguardia",
-"u": "https://www.lavanguardia.com/local/lleida/20261217/11710811/sentiu-sio-da-licencia-obras-mayor-planta-biogas-sur-europa-promovida-grupo-danes-cip.html",
-"k": "25035",
-"m": "la Sentiu de Sió",
-"pr": "25",
-"tema": "territorio",
-"auto": 1
-},
-{
-"d": "2026-12-17",
 "t": "Tormenta política en Barcelona: el Ayuntamiento autoriza un nuevo hotel en la Rambla",
 "fonte": "La Vanguardia",
 "u": "https://www.lavanguardia.com/local/barcelona/20261217/11711359/tormenta-politica-barcelona-ayuntamiento-autoriza-nuevo-hotel-rambla.html",
@@ -164,6 +340,17 @@
 "m": "Barcelona",
 "pr": "08",
 "tema": "clima",
+"auto": 1
+},
+{
+"d": "2026-12-17",
+"t": "La Sentiu de Sió da licencia de obras a la mayor planta de biogás del sur de Europa promovida por el grupo danés CIP",
+"fonte": "La Vanguardia",
+"u": "https://www.lavanguardia.com/local/lleida/20261217/11710811/sentiu-sio-da-licencia-obras-mayor-planta-biogas-sur-europa-promovida-grupo-danes-cip.html",
+"k": "25035",
+"m": "la Sentiu de Sió",
+"pr": "25",
+"tema": "territorio",
 "auto": 1
 },
 {
@@ -311,23 +498,23 @@
 },
 {
 "d": "2026-12-14",
-"t": "Viñuales carrega contra Exolum pels terrenys a tocar del Francolí: «A Tarragona no la condicionarà cap empresa»",
-"fonte": "Tarragona Digital",
-"u": "https://tarragonadigital.com/societat/vinuales-carrega-exolum-terrenys-riu-francoli-tarragona-no-condicionara-cap-empresa.html",
-"k": "43148",
-"m": "Tarragona",
-"pr": "43",
-"tema": "agua",
-"auto": 1
-},
-{
-"d": "2026-12-14",
 "t": "La ACA mejora el cauce del río Tordera a su paso por cuatro municipios del Maresme y la Selva",
 "fonte": "La Vanguardia",
 "u": "https://www.lavanguardia.com/local/maresme/20261214/11708022/aca-mejora-cauce-rio-tordera-paso-cuatro-municipios-maresme-selva.html",
 "k": "",
 "m": "",
 "pr": "17",
+"tema": "agua",
+"auto": 1
+},
+{
+"d": "2026-12-14",
+"t": "Viñuales carrega contra Exolum pels terrenys a tocar del Francolí: «A Tarragona no la condicionarà cap empresa»",
+"fonte": "Tarragona Digital",
+"u": "https://tarragonadigital.com/societat/vinuales-carrega-exolum-terrenys-riu-francoli-tarragona-no-condicionara-cap-empresa.html",
+"k": "43148",
+"m": "Tarragona",
+"pr": "43",
 "tema": "agua",
 "auto": 1
 },
@@ -405,6 +592,17 @@
 "k": "",
 "m": "",
 "pr": "25",
+"tema": "territorio",
+"auto": 1
+},
+{
+"d": "2026-12-01",
+"t": "“L’alimentació ecològica ha de convertir-se en un dret bàsic a totes les escoles del país”",
+"fonte": "Ara",
+"u": "https://criatures.ara.cat/criatures/l-alimentacio-ecologica-convertir-dret-basic-totes-escoles-pais_130_5920333.html",
+"k": "17130",
+"m": "la Pera",
+"pr": "17",
 "tema": "territorio",
 "auto": 1
 },
